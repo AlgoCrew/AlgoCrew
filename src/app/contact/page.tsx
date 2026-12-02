@@ -65,7 +65,11 @@ export default function ContactPage() {
                     <a href={`mailto:${site.email}`}>{site.email}</a>
                   </p>
                 )}
-                {site.phone && <p>{site.phone}</p>}
+                {site.phone && (
+                  <p>
+                    <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}>{site.phone}</a>
+                  </p>
+                )}
                 {site.city && <p>{site.city}</p>}
               </div>
             )}

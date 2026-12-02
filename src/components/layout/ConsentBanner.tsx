@@ -8,7 +8,7 @@ import s from "./layout.module.scss";
 /**
  * Cookie consent and the consent-gated third-party scripts (roadmap T3.08, 07 §10).
  *
- * Nothing from Google Analytics or Tawk.to is requested until the visitor accepts.
+ * Nothing from Google Analytics is requested until the visitor accepts.
  * No choice and "decline" behave the same: essential only. The choice is stored in
  * localStorage (itself strictly necessary, so it needs no consent).
  *
@@ -16,7 +16,6 @@ import s from "./layout.module.scss";
  * its id here and its entry in the privacy policy.
  */
 const GA_ID = "G-WPN816FH63";
-const TAWK_SRC = "https://embed.tawk.to/6a103fe562b0761c3d8d5803/1jp7nj6c4";
 
 const KEY = "ac-consent";
 const OPEN_EVENT = "ac-consent-open";
@@ -77,29 +76,14 @@ export function ConsentBanner() {
             gtag('js',new Date());
             gtag('config','${GA_ID}');
           `}</Script>
-          {/* Loaded on first interaction, as before: loading it eagerly caused a layout shift. */}
-          <Script id="tawkto" strategy="lazyOnload">{`
-            (function(){
-              var loaded=false, events=['scroll','pointerdown','keydown','touchstart'];
-              function load(){
-                if(loaded) return; loaded=true;
-                window.Tawk_API=window.Tawk_API||{}; window.Tawk_LoadStart=new Date();
-                var s1=document.createElement('script'), s0=document.getElementsByTagName('script')[0];
-                s1.async=true; s1.src='${TAWK_SRC}'; s1.charset='UTF-8'; s1.setAttribute('crossorigin','*');
-                s0.parentNode.insertBefore(s1,s0);
-                events.forEach(function(e){ window.removeEventListener(e,load); });
-              }
-              events.forEach(function(e){ window.addEventListener(e,load,{passive:true}); });
-            })();
-          `}</Script>
         </>
       )}
       {open && (
         <div ref={banner} className={s.consent} role="region" aria-labelledby="consent-title" tabIndex={-1}>
-          <h2 id="consent-title">Cookies and chat</h2>
+          <h2 id="consent-title">Cookies</h2>
           <p>
-            We would like to use Google Analytics to understand how the site is used, and Tawk.to for live chat. Both
-            set cookies and send data to those providers. Neither loads unless you accept. See our{" "}
+            We would like to use Google Analytics to understand how the site is used. It sets cookies and sends data to
+            Google. It does not load unless you accept. See our{" "}
             <Link href="/privacy-policy">privacy policy</Link>.
           </p>
           <div className={s.consentActions}>
@@ -107,7 +91,7 @@ export function ConsentBanner() {
               Essential only
             </button>
             <button type="button" onClick={() => decide("granted")}>
-              Accept analytics and chat
+              Accept analytics
             </button>
           </div>
         </div>

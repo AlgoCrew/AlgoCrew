@@ -17,12 +17,12 @@ export const site = {
   /** V-08 */
   foundingYear: undefined as number | undefined,
   /** V-10: one public enquiry address, phone, city, booking link. */
-  email: undefined as string | undefined,
-  phone: undefined as string | undefined,
+  email: "query@algocrew.io" as string | undefined, // owner request 2026-12-02: chat widget removed, direct channels shown
+  phone: "+1 (437) 450-9656" as string | undefined,
   city: "Brampton, Ontario" as string | undefined, // owner's change request, 2026-11-18
-  bookingUrl: undefined as string | undefined,
+  bookingUrl: "https://cal.com/info-algocrew/30min" as string | undefined,
   /** V-10: only if the business commits to one. */
-  responseTime: undefined as string | undefined,
+  responseTime: "We reply within one business day." as string | undefined,
   /** V-11: only profiles the business confirms it owns. */
   social: {} as Partial<Record<"linkedin" | "github" | "x", string>>,
   /**

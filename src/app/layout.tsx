@@ -218,7 +218,7 @@ export default async function RootLayout({
             </Flex>
             <Footer/>
 
-            {/* Google Analytics and Tawk.to load only after consent (roadmap T3.08). */}
+            {/* Google Analytics loads only after consent (roadmap T3.08). */}
             <ConsentBanner />
             <MotionScope />
 
