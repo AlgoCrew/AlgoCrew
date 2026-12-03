@@ -4,7 +4,7 @@ import { canonical } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections";
 import { ContactForm } from "@/components/sections/ContactForm";
 import sec from "@/components/sections/sections.module.scss";
-import { Eyebrow, Page, Section, TextLink } from "@/components/ui";
+import { Button, Eyebrow, Page, Section } from "@/components/ui";
 import { site } from "@/resources/site";
 
 /**
@@ -37,7 +37,7 @@ export default function ContactPage() {
         <div className={sec.contactSplit}>
           <ContactForm />
           <aside aria-label="About contacting us">
-            <div>
+            <div className={sec.asideBlock}>
               <Eyebrow>What happens next</Eyebrow>
               <ol className={sec.next}>
                 <li>
@@ -50,30 +50,43 @@ export default function ContactPage() {
                   <strong>We agree a scope.</strong>Before any work starts.
                 </li>
               </ol>
-              {site.responseTime && <p>{site.responseTime}</p>}
+              {site.responseTime && <p className={sec.replyNote}>{site.responseTime}</p>}
             </div>
             {(direct || site.bookingUrl) && (
-              <div>
+              <div className={sec.reach}>
                 <Eyebrow>Other ways to reach us</Eyebrow>
                 {site.bookingUrl && (
-                  <p>
-                    <TextLink href={site.bookingUrl}>Book a 30-minute call</TextLink>
-                  </p>
+                  <Button href={site.bookingUrl} arrow>
+                    Book a 30-minute call
+                  </Button>
                 )}
-                {site.email && (
-                  <p>
-                    <a href={`mailto:${site.email}`}>{site.email}</a>
-                  </p>
-                )}
-                {site.phone && (
-                  <p>
-                    <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}>{site.phone}</a>
-                  </p>
-                )}
-                {site.city && <p>{site.city}</p>}
+                <dl>
+                  {site.email && (
+                    <div>
+                      <dt>Email</dt>
+                      <dd>
+                        <a href={`mailto:${site.email}`}>{site.email}</a>
+                      </dd>
+                    </div>
+                  )}
+                  {site.phone && (
+                    <div>
+                      <dt>Phone</dt>
+                      <dd>
+                        <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}>{site.phone}</a>
+                      </dd>
+                    </div>
+                  )}
+                  {site.city && (
+                    <div>
+                      <dt>Office</dt>
+                      <dd>{site.city}</dd>
+                    </div>
+                  )}
+                </dl>
               </div>
             )}
-            <p>
+            <p className={sec.asideNote}>
               Looking for a job? See <Link href="/careers">Careers</Link>.
             </p>
           </aside>
