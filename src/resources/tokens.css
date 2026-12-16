@@ -30,6 +30,10 @@
   --sky: #7dd3fc;          /* 11.3:1 */
   --sky-strong: #38bdf8;
   --dark-glow: rgba(29, 78, 216, 0.45);
+  /* Cloud provider hues: soft background glows only. Never text, logos or claims of partnership. */
+  --glow-aws: #ff9900;
+  --glow-azure: #0078d4;
+  --glow-gcp: #34a853;
 
   /* Status: forms only, always paired with text or an icon */
   --ok: #15803d;

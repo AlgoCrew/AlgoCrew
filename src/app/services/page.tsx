@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd, canonical, serviceSchema } from "@/components/seo/JsonLd";
-import { FrameworkQuickLinks, PageHero } from "@/components/sections";
+import { FrameworkQuickLinks, PageHero, PracticeRows } from "@/components/sections";
 import sec from "@/components/sections/sections.module.scss";
-import { Button, ButtonRow, CtaBlock, Ledger, LedgerRow, Page, Section, SectionHead, Split } from "@/components/ui";
+import { Button, ButtonRow, CtaBlock, Page, Section, SectionHead, Split } from "@/components/ui";
 import { liveFrameworks } from "@/resources/frameworks";
 import { liveServices, pillars, servicePath, services } from "@/resources/pillars";
+import { practiceRow } from "@/resources/practice-rows";
 import { livePlatforms } from "@/resources/platforms";
 
 /**
@@ -49,34 +50,18 @@ export default function ServicesPage() {
 
       <Section id="practices">
         <SectionHead eyebrow="Practices" title="Find the practice that fits your problem." />
-        <Ledger>
-          {livePillars.map((pillar, i) => {
-            const links = pillar.capabilities
+        <PracticeRows
+          anchors
+          practices={livePillars.map((pillar) => ({
+            ...practiceRow(pillar),
+            links: pillar.capabilities
               .filter((c) => c.inMenu && c.body)
               .map((c) => {
                 const page = c.page ? services.find((s) => s.slug === c.page && live.includes(s)) : undefined;
                 return { label: page?.title ?? c.title, href: page ? servicePath(page) : `${servicePath(pillar)}#${c.id}` };
-              });
-            return (
-              <LedgerRow key={pillar.slug} id={pillar.slug} title={`0${i + 1} ${pillar.title}`}>
-                <p className={sec.pillarLine}>
-                  {pillar.line}{" "}
-                  <Link href={servicePath(pillar)}>
-                    {pillar.title}
-                    <span aria-hidden="true"> →</span>
-                  </Link>
-                </p>
-                <ul className={sec.linkList} aria-label={`${pillar.title} capabilities`}>
-                  {links.map((l) => (
-                    <li key={l.href}>
-                      <Link href={l.href}>{l.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </LedgerRow>
-            );
-          })}
-        </Ledger>
+              }),
+          }))}
+        />
       </Section>
 
       {(platforms.length > 0 || frameworks.length > 0) && (

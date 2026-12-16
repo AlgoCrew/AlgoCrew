@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { canonical } from "@/components/seo/JsonLd";
-import { PageHero, PracticeBento } from "@/components/sections";
+import { PageHero, PracticeRows } from "@/components/sections";
 import {
   BoundaryStatement, Button, ButtonRow, CtaBlock, DefinitionCard, LogoRow, Page, Section, SectionHead, Split, TextLink,
 } from "@/components/ui";
-import { liveServices, pillars, servicePath } from "@/resources/pillars";
+import { liveServices, pillars } from "@/resources/pillars";
+import { practiceRow } from "@/resources/practice-rows";
 import { site, showClientLogos } from "@/resources/site";
 
 /**
@@ -55,7 +56,7 @@ export default function AboutPage() {
 
       <Section id="what-we-do">
         <SectionHead eyebrow="What we do" title="Five practices, one accountable team." />
-        <PracticeBento practices={practices.map((p) => ({ slug: p.slug, href: servicePath(p), title: p.title, text: p.line }))} />
+        <PracticeRows practices={practices.map(practiceRow)} />
       </Section>
 
       <Section tone="soft" id="what-we-do-not">

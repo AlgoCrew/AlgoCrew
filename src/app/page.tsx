@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Lifecycle } from "@/components/diagrams/Lifecycle";
 import { canonical } from "@/components/seo/JsonLd";
 import {
-  ComplianceSplit, EngagementPanels, FrameworkCards, HomeHero, InsightsFeature, OutputArtifacts, PracticeBento,
+  ComplianceSplit, EngagementPanels, FrameworkCards, HomeHero, InsightsFeature, OutputArtifacts, PracticeRows,
   ScopeStrip, homeStyles,
 } from "@/components/sections";
 import {
@@ -12,7 +12,8 @@ import { blogPosts } from "@/resources/blog";
 import { ENGAGEMENT_FAQ, ENGAGEMENT_MODELS } from "@/resources/engagement";
 import { liveFrameworks } from "@/resources/frameworks";
 import { sentenceList } from "@/resources/gating";
-import { liveServices, pillars, servicePath } from "@/resources/pillars";
+import { liveServices, pillars } from "@/resources/pillars";
+import { practiceRow } from "@/resources/practice-rows";
 import { livePlatforms } from "@/resources/platforms";
 import { site } from "@/resources/site";
 
@@ -34,21 +35,6 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: canonical("/"), type: "website" },
 };
 
-/** Three short capability tags per pillar card, as in the prototype. */
-const CHIPS: Record<string, string[]> = {
-  "cloud-consulting": ["Architecture", "Migration", "Multi-cloud"],
-  devops: ["CI/CD", "IaC", "Kubernetes"],
-  "cloud-security": ["Zero Trust", "IAM", "Detection"],
-  compliance: ["Governance", "Audit readiness"],
-  "managed-cloud-services": ["Monitoring", "Cost", "Backup & DR"],
-};
-const CARD_LINES: Record<string, string> = {
-  "cloud-consulting": "The right foundation, designed and built. Strategy, architecture, landing zones and migration in planned waves.",
-  devops: "Delivery that is repeatable, observable and secure by default. Pipelines, infrastructure as code and platform engineering.",
-  "cloud-security": "Controls that fit how your cloud actually works: identity, segmentation, detection and remediation.",
-  compliance: "Requirements turned into controls and evidence your assessor can use.",
-  "managed-cloud-services": "Operations with a defined scope and clear reporting.",
-};
 /** Three retained Insights posts, one per category (07 §9). */
 const INSIGHTS = ["supply-chain-security-software", "zero-trust-security-architecture-guide", "terraform-infrastructure-as-code-patterns"];
 const INSIGHT_CATEGORY: Record<string, string> = {
@@ -99,14 +85,8 @@ export default function HomePage() {
           title="Five practices. One accountable team."
           lead="Each practice has its own method and its own list of deliverables."
         />
-        <PracticeBento
-          practices={practices.map((p) => ({
-            slug: p.slug,
-            href: servicePath(p),
-            title: p.title,
-            text: CARD_LINES[p.slug] ?? p.line,
-            chips: CHIPS[p.slug],
-          }))}
+        <PracticeRows
+          practices={practices.map(practiceRow)}
         />
       </Section>
 
