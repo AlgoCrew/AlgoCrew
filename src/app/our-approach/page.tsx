@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { JumpLinks } from "@/components/layout";
 import { canonical } from "@/components/seo/JsonLd";
-import { EngagementPanels, PageHero } from "@/components/sections";
+import { EngagementPanels, OutputArtifacts, PageHero, homeStyles } from "@/components/sections";
 import {
-  Button, ButtonRow, Card, CtaBlock, Faq, Grid, Ledger, LedgerRow, Page, Section, SectionHead, Split, Steps, Checklist,
+  Button, ButtonRow, Card, CtaBlock, Faq, Grid, Inset, Ledger, LedgerRow, Page, Section, SectionHead, Split, Steps, Checklist, TextLink,
 } from "@/components/ui";
 import { ENGAGEMENT_FAQ, ENGAGEMENT_MODELS } from "@/resources/engagement";
+import { site } from "@/resources/site";
 
 /**
  * /our-approach (docs/website-transformation/07 §6.9; method section of prototypes/index.html).
@@ -83,6 +84,7 @@ export default function OurApproachPage() {
         items={[
           { id: "method", label: "Method" },
           { id: "steps", label: "Each step" },
+          { id: "outputs", label: "What you get" },
           { id: "engagement-models", label: "Engagement models" },
           { id: "working-together", label: "Working together" },
           { id: "faq", label: "FAQ" },
@@ -103,6 +105,32 @@ export default function OurApproachPage() {
             </LedgerRow>
           ))}
         </Ledger>
+      </Section>
+
+      {/* What you get (moved from the homepage, 2026-12-17) */}
+      <Section id="outputs" tight>
+        <Inset>
+          <div className={homeStyles.insetGrid}>
+          <div>
+            <SectionHead
+              eyebrow="What you get"
+              title="Specific outputs, not slideware."
+              lead="Typical outputs of our engagements."
+            />
+            {site.trustPageVerified && (
+              <TextLink href="/trust">Trust &amp; Security: how we handle access to your environment</TextLink>
+            )}
+          </div>
+          <OutputArtifacts
+            items={[
+              { label: "Design", title: "Landing-zone design", text: "Account or subscription structure, network, identity and guardrails, as diagrams and code." },
+              { label: "Controls", title: "Control map", text: "Framework requirements mapped to cloud configuration and the checks that enforce it." },
+              { label: "Evidence", title: "Evidence index", text: "Where each piece of audit evidence lives and how it is produced." },
+              { label: "Operations", title: "Operations report", text: "Incidents, changes, cost and posture, on an agreed schedule." },
+            ]}
+          />
+          </div>
+        </Inset>
       </Section>
 
       <Section tone="soft" id="engagement-models">

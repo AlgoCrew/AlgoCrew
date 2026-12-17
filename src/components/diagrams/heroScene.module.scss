@@ -14,3 +14,12 @@
   display: block;
 }
 .hidden { display: none; }
+/* Practice rows: fills the art box, which already reserves its 4:3 space. */
+.fill {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  > div:first-child { width: 100%; height: 100%; }
+}
+/* Soft oval edge, like the static image's mask. */
+.fill .canvas { mask-image: radial-gradient(ellipse 50% 48% at 50% 52%, var(--ink) 62%, transparent 100%); }

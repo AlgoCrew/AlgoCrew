@@ -1,7 +1,12 @@
 "use client";
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import type { SceneHandle } from "./layeredPlatformScene";
 import s from "./heroScene.module.scss";
+
+/** Loads a scene's mount function; the import inside keeps three.js in its own chunk. */
+export type SceneLoader = () => Promise<(canvas: HTMLCanvasElement, host: HTMLElement) => SceneHandle>;
+const loadLayeredPlatform: SceneLoader = () => import("./layeredPlatformScene").then((m) => m.mountLayeredPlatform);
 
 /**
  * Wraps the CSS layer stack and swaps in the WebGL scene when it is worth it
@@ -23,7 +28,17 @@ function webglAvailable(): boolean {
   }
 }
 
-export function HeroScene({ fallback }: { fallback: ReactNode }) {
+export function HeroScene({
+  fallback,
+  load = loadLayeredPlatform,
+  className,
+}: {
+  fallback: ReactNode;
+  /** Which scene to mount; the hero's layered platform by default. */
+  load?: SceneLoader;
+  /** Overrides the host's fixed hero height. */
+  className?: string;
+}) {
   const host = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
@@ -44,9 +59,9 @@ export function HeroScene({ fallback }: { fallback: ReactNode }) {
       if (handle || starting || !wide.matches || reduced.matches || !webglAvailable()) return;
       starting = true;
       try {
-        const { mountLayeredPlatform } = await import("./layeredPlatformScene");
+        const mount = await load();
         if (cancelled || !canvas.current || !host.current || !wide.matches || reduced.matches) return;
-        handle = mountLayeredPlatform(canvas.current, host.current);
+        handle = mount(canvas.current, host.current);
         setReady(true);
       } finally {
         starting = false;
@@ -65,10 +80,10 @@ export function HeroScene({ fallback }: { fallback: ReactNode }) {
       reduced.removeEventListener("change", sync);
       stop();
     };
-  }, []);
+  }, [load]);
 
   return (
-    <div ref={host} className={s.host} aria-hidden="true">
+    <div ref={host} className={className ?? s.host} aria-hidden="true" data-scene-ready={ready || undefined}>
       <div className={ready ? s.hidden : undefined}>{fallback}</div>
       <canvas ref={canvas} className={ready ? s.canvas : s.hidden} />
     </div>

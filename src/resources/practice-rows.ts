@@ -2,16 +2,9 @@ import { type Service, servicePath } from "./pillars";
 
 /**
  * Copy for the large practice rows (homepage, /about, /services).
- * The pillar's own line is the tagline; these add the sentence and tags under the name.
+ * The pillar's own line is the tagline; these add the sentence under the name.
+ * Outcomes are the first three deliverables from the practice page: rows sell results; the menu and the practice page carry navigation.
  */
-/** Capability tags shown as pills on each practice row. */
-const CHIPS: Record<string, string[]> = {
-  "cloud-consulting": ["Architecture", "Landing zones", "Migration", "Multi-cloud"],
-  devops: ["CI/CD", "Infrastructure as code", "Kubernetes", "Platform engineering"],
-  "cloud-security": ["Zero Trust", "IAM", "Segmentation", "Detection"],
-  compliance: ["Governance", "Control mapping", "Evidence", "Audit readiness"],
-  "managed-cloud-services": ["Monitoring", "Cost", "Backup & DR", "Reporting"],
-};
 /** The sentence under each practice name; the pillar's own line is the tagline above it. */
 const ROW_TEXT: Record<string, string> = {
   "cloud-consulting": "Strategy, target architecture and landing zones, then migration in planned waves, with every decision written down.",
@@ -27,5 +20,5 @@ export const practiceRow = (p: Service) => ({
   title: p.title,
   tagline: p.line,
   text: ROW_TEXT[p.slug] ?? p.line,
-  chips: CHIPS[p.slug],
+  outcomes: p.deliverables.slice(0, 3),
 });

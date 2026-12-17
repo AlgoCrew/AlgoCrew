@@ -60,7 +60,13 @@ export function HomeHero({
               <li>
                 <span>01</span> Cloud foundation{platformNames.length ? `: ${platformNames.join(" · ")}` : ""}
               </li>
-              <li className={s.layerSecure}>Security controls and evidence at every layer</li>
+              <li className={s.layerSecure}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+                Security controls and evidence at every layer
+              </li>
             </ol>
           </figcaption>
         </figure>
@@ -70,21 +76,74 @@ export function HomeHero({
 }
 
 /** Scope, method and role: proof that needs nobody's permission (07 §7, amended). */
+const SCOPE = [
+  {
+    title: "Focused scope",
+    text: "Cloud engineering, DevOps and DevSecOps, cloud security, compliance and governance. Nothing else.",
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="8" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="12" cy="12" r="0.8" />
+      </>
+    ),
+  },
+  {
+    title: "One method",
+    text: "Assess, architect, implement, manage, optimize, with security applied at every step.",
+    icon: <path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4" />,
+  },
+  {
+    title: "Clear role",
+    text: "We implement and evidence technical controls. Your auditor or assessor certifies.",
+    icon: (
+      <>
+        <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" />
+        <path d="M9 12l2 2 4-4" />
+      </>
+    ),
+  },
+];
+
 export function ScopeStrip() {
   return (
-    <div className={s.strip} role="list" aria-label="Scope, method and role">
-      <div role="listitem">
-        <b>Scope</b>
-        <p>Cloud engineering, DevOps and DevSecOps, cloud security, compliance and governance. Nothing else.</p>
-      </div>
-      <div role="listitem">
-        <b>Method</b>
-        <p>Assess, architect, implement, manage, optimize, with security applied at every step.</p>
-      </div>
-      <div role="listitem">
-        <b>Our role</b>
-        <p>We implement and evidence technical controls. Your auditor or assessor certifies.</p>
-      </div>
+    <ul className={s.scope} aria-label="Scope, method and role">
+      {SCOPE.map((c) => (
+        <li key={c.title} className={s.scopeCard}>
+          <span className={s.scopeIcon} aria-hidden="true">
+            <svg viewBox="0 0 24 24">{c.icon}</svg>
+          </span>
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** One period of a smooth wave across 1440 units; drawn twice so a -50% slide loops seamlessly. */
+function wavePath(mid: number, amp: number, shift: number) {
+  let d = `M0,${mid}`;
+  for (let x = 0; x < 2880; x += 720) {
+    const up = ((x / 720 + shift) % 2) === 0 ? -amp : amp;
+    d += ` C${x + 240},${mid + up} ${x + 480},${mid + up} ${x + 720},${mid}`;
+  }
+  return `${d} L2880,120 L0,120 Z`;
+}
+const WAVES = [wavePath(44, 40, 1), wavePath(64, 34, 0), wavePath(82, 28, 1)];
+
+/**
+ * Layered wavy divider drawn over the bottom of the section above it, in the next section's colour:
+ * dark by default, `soft` for a tinted section, `light` for white. Decorative.
+ */
+export function Wave({ soft, light }: { soft?: boolean; light?: boolean }) {
+  return (
+    <div className={[s.wave, soft && s.waveSoft, light && s.waveLight].filter(Boolean).join(" ")} aria-hidden="true">
+      <svg viewBox="0 0 2880 120" preserveAspectRatio="none">
+        {WAVES.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </svg>
     </div>
   );
 }

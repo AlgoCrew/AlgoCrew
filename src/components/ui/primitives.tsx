@@ -19,8 +19,13 @@ type HeadingTag = "h1" | "h2" | "h3" | "h4";
  * Root element of every site-v2 page. The root layout places pages inside a flex row,
  * so a page must be one full-width block or its sections would sit side by side.
  */
-export function Page({ children }: { children: ReactNode }) {
-  return <div className={s.page}>{children}</div>;
+/** `energetic` turns on the brighter treatment (mint pills, glows); homepage first, then rolled out. */
+export function Page({ children, energetic }: { children: ReactNode; energetic?: boolean }) {
+  return (
+    <div className={s.page} data-energy={energetic || undefined}>
+      {children}
+    </div>
+  );
 }
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {

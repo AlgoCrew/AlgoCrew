@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Lifecycle } from "@/components/diagrams/Lifecycle";
 import { canonical } from "@/components/seo/JsonLd";
 import {
-  ComplianceSplit, EngagementPanels, FrameworkCards, HomeHero, InsightsFeature, OutputArtifacts, PracticeRows,
-  ScopeStrip, homeStyles,
+  ComplianceSplit, EngagementPanels, FrameworkCards, HomeHero, InsightsFeature, PracticeRows,
+  ScopeStrip, Wave, homeStyles,
 } from "@/components/sections";
 import {
-  BoundaryStatement, Button, ButtonRow, Card, CtaBlock, Faq, Grid, Inset, Page, Section, SectionHead, Split, Steps, TextLink,
+  BoundaryStatement, Button, ButtonRow, Card, CtaBlock, Faq, Grid, Page, Section, SectionHead, Split, Steps, TextLink,
 } from "@/components/ui";
 import { blogPosts } from "@/resources/blog";
 import { ENGAGEMENT_FAQ, ENGAGEMENT_MODELS } from "@/resources/engagement";
@@ -36,6 +36,13 @@ export const metadata: Metadata = {
 };
 
 /** Three retained Insights posts, one per category (07 §9). */
+/**
+ * Secondary sections, hidden on the homepage to shorten it (owner review, 2026-12-17).
+ * Approach, Engagement models and FAQ live on /our-approach; "What you get" moved there (#outputs).
+ * Set to true to bring them back.
+ */
+const SHOW_SECONDARY = false;
+
 const INSIGHTS = ["supply-chain-security-software", "zero-trust-security-architecture-guide", "terraform-infrastructure-as-code-patterns"];
 const INSIGHT_CATEGORY: Record<string, string> = {
   "supply-chain-security-software": "DevOps & DevSecOps",
@@ -48,11 +55,10 @@ export default function HomePage() {
   const practices = pillars().filter((p) => live.includes(p));
   const platforms = livePlatforms();
   const frameworks = liveFrameworks();
-  const devsecopsLive = live.some((s) => s.slug === "devsecops");
   const posts = INSIGHTS.map((slug) => blogPosts.find((p) => p.slug === slug)).filter((p) => p !== undefined);
 
   return (
-    <Page>
+    <Page energetic>
       {/* 1. Hero */}
       <HomeHero
         eyebrow="Cloud · DevSecOps · Security · Compliance"
@@ -66,9 +72,8 @@ export default function HomePage() {
             <Button href="/contact" arrow>
               Discuss Your Cloud Strategy
             </Button>
-            <Button href="#capabilities" variant="outline">
-              Explore Our Capabilities
-            </Button>
+            {/* Secondary as a quiet link so the primary CTA is the only button competing for the click. */}
+            <TextLink href="#capabilities">See what we do</TextLink>
           </ButtonRow>
         }
       />
@@ -77,6 +82,7 @@ export default function HomePage() {
       <Section tight>
         <ScopeStrip />
       </Section>
+      <Wave soft />
 
       {/* 3. Capabilities */}
       <Section tone="soft" id="capabilities">
@@ -88,7 +94,15 @@ export default function HomePage() {
         <PracticeRows
           practices={practices.map(practiceRow)}
         />
+        {/* Mid-page conversion point: the next CTA was otherwise at the end of the page. */}
+        <div className={homeStyles.midCta}>
+          <p>Not sure which practice fits your environment?</p>
+          <Button href="/contact" arrow>
+            Discuss Your Cloud Strategy
+          </Button>
+        </div>
       </Section>
+      <Wave />
 
       {/* 4. Cloud platforms: only verified platforms */}
       {platforms.length > 0 && (
@@ -101,11 +115,10 @@ export default function HomePage() {
             </p>
           </Split>
           <Grid cols="fit">
-            {platforms.map((p, i) => (
+            {platforms.map((p) => (
               <Card
                 key={p.slug}
                 href={`/cloud-platforms/${p.slug}`}
-                label={`0${i + 1}`}
                 title={p.name}
                 chips={p.highlights}
                 more={`${p.shortName} capabilities`}
@@ -125,12 +138,8 @@ export default function HomePage() {
           lead="Select a stage to see the controls we build into it."
         />
         <Lifecycle />
-        {devsecopsLive && (
-          <p>
-            <TextLink href="/services/devsecops">Explore DevSecOps</TextLink>
-          </p>
-        )}
       </Section>
+      <Wave light />
 
       {/* 6. Security & compliance */}
       {frameworks.length > 0 ? (
@@ -156,7 +165,9 @@ export default function HomePage() {
         </Section>
       )}
 
-      {/* 7. Our approach */}
+      {SHOW_SECONDARY && (
+      <>
+      {/* 7. Our approach (also on /our-approach) */}
       <Section tone="soft" id="approach">
         <SectionHead eyebrow="Our approach" title="A method you can picture before you sign." />
         <Steps
@@ -174,32 +185,6 @@ export default function HomePage() {
         </p>
       </Section>
 
-      {/* 8. What you get */}
-      <Section id="outputs" tight>
-        <Inset>
-          <div className={homeStyles.insetGrid}>
-          <div>
-            <SectionHead
-              eyebrow="What you get"
-              title="Specific outputs, not slideware."
-              lead="Typical outputs of our engagements."
-            />
-            {site.trustPageVerified && (
-              <TextLink href="/trust">Trust &amp; Security: how we handle access to your environment</TextLink>
-            )}
-          </div>
-          <OutputArtifacts
-            items={[
-              { label: "Design", title: "Landing-zone design", text: "Account or subscription structure, network, identity and guardrails, as diagrams and code." },
-              { label: "Controls", title: "Control map", text: "Framework requirements mapped to cloud configuration and the checks that enforce it." },
-              { label: "Evidence", title: "Evidence index", text: "Where each piece of audit evidence lives and how it is produced." },
-              { label: "Operations", title: "Operations report", text: "Incidents, changes, cost and posture, on an agreed schedule." },
-            ]}
-          />
-          </div>
-        </Inset>
-      </Section>
-
       {/* 8b. Engagement models (copy shared with /our-approach) */}
       <Section tone="soft" id="engagement">
         <SectionHead
@@ -212,6 +197,9 @@ export default function HomePage() {
           <TextLink href="/our-approach#engagement-models">How engagements run</TextLink>
         </p>
       </Section>
+
+      </>
+      )}
 
       {/* 9. Insights */}
       {posts.length > 0 && (
@@ -227,12 +215,14 @@ export default function HomePage() {
       )}
 
       {/* 9b. FAQ (copy shared with /our-approach, which carries the FAQ schema) */}
-      <Section tone="soft" id="faq" tight>
-        <Split>
-          <SectionHead eyebrow="FAQ" title="Questions about working with us." />
-          <Faq items={ENGAGEMENT_FAQ} />
-        </Split>
-      </Section>
+      {SHOW_SECONDARY && (
+        <Section tone="soft" id="faq" tight>
+          <Split>
+            <SectionHead eyebrow="FAQ" title="Questions about working with us." />
+            <Faq items={ENGAGEMENT_FAQ} />
+          </Split>
+        </Section>
+      )}
 
       {/* 10. Final CTA */}
       <Section id="contact">

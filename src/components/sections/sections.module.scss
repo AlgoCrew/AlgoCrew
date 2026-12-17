@@ -193,8 +193,8 @@
     line-height: 1;
     color: var(--brand);
   }
-  ol { list-style: none; margin: 0; padding: 0; counter-reset: i; }
-  li { counter-increment: i; border-top: 1px solid var(--line); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { border-top: 1px solid var(--line); }
   a {
     display: flex;
     align-items: baseline;
@@ -205,11 +205,6 @@
     color: var(--ink);
     text-decoration: none;
 
-    &::before {
-      content: "0" counter(i);
-      font: 500 var(--text-meta)/1 var(--font-mono);
-      color: var(--ink-3);
-    }
     &:hover { background: var(--bg-soft); color: var(--brand); }
     &:focus-visible { outline: var(--focus-ring); outline-offset: -3px; }
   }

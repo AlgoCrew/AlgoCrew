@@ -5,13 +5,13 @@ export function CapabilityIndex({ label, items }: { label: string; items: readon
   return (
     <nav className={s.index} aria-label={label}>
       <p>{label}</p>
-      <ol>
+      <ul>
         {items.map((item) => (
           <li key={item.id}>
             <a href={`#${item.id}`}>{item.title}</a>
           </li>
         ))}
-      </ol>
+      </ul>
     </nav>
   );
 }

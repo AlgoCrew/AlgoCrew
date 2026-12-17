@@ -5,7 +5,7 @@ import { FrameworkQuickLinks, PageHero, PracticeRows } from "@/components/sectio
 import sec from "@/components/sections/sections.module.scss";
 import { Button, ButtonRow, CtaBlock, Page, Section, SectionHead, Split } from "@/components/ui";
 import { liveFrameworks } from "@/resources/frameworks";
-import { liveServices, pillars, servicePath, services } from "@/resources/pillars";
+import { liveServices, pillars } from "@/resources/pillars";
 import { practiceRow } from "@/resources/practice-rows";
 import { livePlatforms } from "@/resources/platforms";
 
@@ -52,15 +52,7 @@ export default function ServicesPage() {
         <SectionHead eyebrow="Practices" title="Find the practice that fits your problem." />
         <PracticeRows
           anchors
-          practices={livePillars.map((pillar) => ({
-            ...practiceRow(pillar),
-            links: pillar.capabilities
-              .filter((c) => c.inMenu && c.body)
-              .map((c) => {
-                const page = c.page ? services.find((s) => s.slug === c.page && live.includes(s)) : undefined;
-                return { label: page?.title ?? c.title, href: page ? servicePath(page) : `${servicePath(pillar)}#${c.id}` };
-              }),
-          }))}
+          practices={livePillars.map(practiceRow)}
         />
       </Section>
 

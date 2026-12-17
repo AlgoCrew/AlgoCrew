@@ -1,0 +1,16 @@
+.tilt {
+  perspective: 1200px;
+
+  > * {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
+  }
+  &:hover > * { box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--brand) 45%, transparent); }
+  /* Layers inside lift towards the viewer. */
+  [data-depth] { transform: translateZ(24px); transition: transform 500ms var(--ease-out); }
+  [data-depth="2"] { transform: translateZ(40px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt > *, .tilt [data-depth] { transform: none; transition: none; }
+}

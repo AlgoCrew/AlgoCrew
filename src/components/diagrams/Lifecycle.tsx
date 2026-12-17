@@ -135,13 +135,10 @@ export function Lifecycle() {
     return () => io.disconnect();
   }, [hydrated]);
 
-  const band = <p className={s.secBand}>Security controls and evidence across all seven stages</p>;
-
   if (!hydrated) {
     return (
       <div>
         <Timeline />
-        {band}
       </div>
     );
   }
@@ -189,6 +186,9 @@ export function Lifecycle() {
                 <path d="M1 1l7 4-7 4" className={s.arrowHead} />
               </marker>
             </defs>
+            {/* Orbit the stages sit on, and a slow dashed ring around the hub. */}
+            <circle cx="50" cy="50" r={R} className={s.orbit} />
+            <circle cx="50" cy="50" r="21" className={s.hubOrbit} pathLength={100} />
             {LIFECYCLE.map((_, i) => (
               <path key={i} d={arc(i)} className={s.arcBase} data-done={i < selected || undefined} markerEnd="url(#life-arrow)" />
             ))}
@@ -281,6 +281,9 @@ export function Lifecycle() {
             tabIndex={0}
             style={tone(selected)}
           >
+            {/* Time until the next stage; re-keyed so it restarts with each stage, pauses with the loop.
+                Kept outside panelBody: its slide-in transform would otherwise anchor the line under the text. */}
+            <span key={`p${selected}`} className={s.progress} aria-hidden="true" />
             {/* Re-keyed so the new stage slides in. */}
             <div key={selected} className={s.panelBody}>
               <div className={s.panelHead}>
@@ -302,7 +305,6 @@ export function Lifecycle() {
           </div>
         </div>
       </div>
-      {band}
     </div>
   );
 }

@@ -34,6 +34,11 @@
   --glow-aws: #ff9900;
   --glow-azure: #0078d4;
   --glow-gcp: #34a853;
+  /* Energy accent (homepage first): mint glows and pills, next to the brand blue. */
+  --mint: #6ee7b7;
+  --mint-strong: #10b981;  /* glows and dots only, never text */
+  --mint-soft: #d1fae5;
+  --mint-ink: #065f46;     /* 7.4:1 on --mint-soft */
 
   /* Status: forms only, always paired with text or an icon */
   --ok: #15803d;

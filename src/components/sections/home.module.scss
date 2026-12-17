@@ -17,6 +17,8 @@
 
 /* ---------- Hero ---------- */
 .hero {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   overflow: hidden;
   padding: clamp(48px, 8vw, 104px) 0 clamp(48px, 7vw, 88px);
@@ -24,6 +26,43 @@
   color: var(--ink);
   font-family: var(--font-sans);
 }
+/* Soft colour orbs drifting behind the hero copy: the page's first burst of energy. */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+}
+.hero::before {
+  width: min(720px, 80vw);
+  aspect-ratio: 1;
+  top: -18%;
+  right: -8%;
+  background:
+    radial-gradient(circle at 35% 40%, color-mix(in srgb, var(--brand) 75%, transparent), transparent 58%),
+    radial-gradient(circle at 70% 65%, color-mix(in srgb, var(--mint) 35%, transparent), transparent 55%),
+    radial-gradient(circle at 60% 25%, var(--sky), transparent 58%);
+  opacity: 0.8;
+  animation: heroOrb 18s ease-in-out infinite alternate;
+}
+.hero::after {
+  width: min(460px, 60vw);
+  aspect-ratio: 1;
+  bottom: -20%;
+  left: -10%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--sky) 70%, transparent), transparent 65%);
+  opacity: 0.5;
+  animation: heroOrb 22s ease-in-out infinite alternate-reverse;
+}
+@keyframes heroOrb {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate(-6%, 8%) scale(1.12) rotate(40deg); }
+  100% { transform: translate(5%, -4%) scale(0.95) rotate(80deg); }
+}
+
 .heroInner {
   @include wrap;
   display: grid;
@@ -37,6 +76,9 @@
   display: grid;
   gap: 28px;
   justify-items: start;
+
+  /* Three lines instead of four at desktop, so the CTA sits higher in the first screen. */
+  h1 { font-size: clamp(2.5rem, 4.4vw, 4rem); text-wrap: balance; }
 }
 
 /* Layered infrastructure: CSS 3D. Also the fallback for the WebGL scene (roadmap T4.03). */
@@ -91,48 +133,173 @@
   b:nth-child(2) { left: 64%; top: 30%; background: var(--cyan); }
   b:nth-child(3) { left: 40%; top: 66%; }
 }
+/* Layer legend: a glass card; numbered badges echo the planes, security wraps them all. */
 .layers {
   list-style: none;
   margin: 0;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--bg);
+  padding: 6px;
+  display: grid;
+  gap: 2px;
+  border: 1px solid color-mix(in srgb, var(--brand) 14%, var(--line));
+  border-radius: calc(var(--radius) + 4px);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 48px -30px color-mix(in srgb, var(--brand) 45%, transparent);
 
   li {
     display: flex;
-    gap: 12px;
-    align-items: baseline;
-    padding: 12px 16px;
-    font-size: 0.875rem;
+    gap: 14px;
+    align-items: center;
+    margin: 0;
+    min-height: 48px;
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    color: var(--ink);
+    transition: background var(--dur-2);
   }
-  li + li { border-top: 1px solid var(--line); }
-  span { @include mono; color: var(--brand); min-width: 22px; }
+  li:not(.layerSecure):hover { background: var(--bg-tint); }
+  li.layerSecure:hover { border-color: color-mix(in srgb, var(--brand) 40%, transparent); }
+  span {
+    @include mono(var(--text-meta), 0.04em);
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--brand-tint-hover);
+    color: var(--brand-strong);
+  }
 }
-.layerSecure {
-  background: var(--bg-tint);
+.layerSecure.layerSecure {
+  margin-top: 4px;
+  /* Tinted, not filled: the card stays calm next to the hero's primary button. */
+  border: 1px solid color-mix(in srgb, var(--brand) 18%, transparent);
+  background: linear-gradient(90deg, var(--bg-tint), color-mix(in srgb, var(--sky) 16%, var(--bg)));
   color: var(--brand-strong);
-  font-weight: 550;
-  border-radius: 0 0 var(--radius) var(--radius);
+  font-weight: 600;
+  transition: border-color var(--dur-2);
+
+  svg { flex: none; width: 22px; height: 22px; margin-left: 4px; color: var(--brand); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 }
 
 /* ---------- Scope, method, role ---------- */
-.strip {
+/* Scope, method, role: three glass cards that overlap the hero's bottom edge. */
+.scope {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(-96px, -8vw, -48px);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--bg);
+  gap: 20px;
+  list-style: none;
+  padding: 0;
 
-  div { padding: 24px 28px; display: grid; gap: 8px; align-content: start; }
-  div + div { border-left: 1px solid var(--line); }
-  b { @include mono(var(--text-meta), 0.08em); color: var(--brand); }
-  p { margin: 0; font-size: var(--text-small); color: var(--ink-2); }
+  @include bp.down(lg) { grid-template-columns: minmax(0, 1fr); margin-top: -32px; }
+}
+.scopeCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 16px;
+  align-items: start;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, var(--brand) 14%, var(--line));
+  box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--brand) 45%, transparent);
+  overflow: hidden;
+  transition: border-color var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out);
 
-  @include bp.down(lg) {
-    grid-template-columns: minmax(0, 1fr);
-    div + div { border-left: 0; border-top: 1px solid var(--line); }
+  /* Gradient hairline along the top edge. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, var(--brand), var(--sky-strong));
   }
+  &:hover {
+    border-color: color-mix(in srgb, var(--brand) 35%, var(--line));
+    box-shadow: 0 30px 60px -28px color-mix(in srgb, var(--brand) 60%, transparent);
+  }
+
+  h3 { grid-column: 2; margin: 0; font: 650 var(--text-h3) / 1.3 var(--font-sans); color: var(--ink); }
+  p { grid-column: 2; margin: 0; font-size: var(--text-small); line-height: 1.55; color: var(--ink-2); }
+}
+.scopeIcon {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--brand), var(--sky-strong));
+  color: var(--on-brand);
+  box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--brand) 70%, transparent);
+
+  svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+}
+
+/* Mid-page CTA after the practices: one line and the primary button, on a tinted band. */
+.midCta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: clamp(48px, 6vw, 80px);
+  padding: clamp(20px, 3vw, 28px) clamp(20px, 3vw, 36px);
+  border: 1px solid color-mix(in srgb, var(--brand) 14%, transparent);
+  border-radius: calc(var(--radius) + 4px);
+  background: linear-gradient(90deg, var(--bg-tint), color-mix(in srgb, var(--sky) 12%, var(--bg)));
+
+  p { margin: 0; color: var(--ink); font-size: var(--text-lead); font-weight: 600; }
+}
+
+/* ---------- Wavy divider: layered waves that drift sideways ---------- */
+.wave {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  --wave-h: clamp(56px, 8vw, 120px);
+  /* Reaches 2px into the next section so neither section's sub-pixel edge shows as a line. */
+  height: calc(var(--wave-h) + 2px);
+  margin-top: calc(-1 * var(--wave-h));
+  margin-bottom: -2px;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--dark);
+  /* A solid strip along the bottom edge, where it meets the next section, hides sub-pixel seams. */
+  background: linear-gradient(to top, currentColor 4px, transparent 4px);
+
+  svg { position: absolute; inset: 0; width: 200%; height: 100%; }
+  path { animation: waveDrift 18s linear infinite; }
+  path:nth-child(1) { fill: color-mix(in srgb, var(--sky) 35%, transparent); animation-duration: 26s; }
+  path:nth-child(2) { fill: color-mix(in srgb, var(--brand) 45%, transparent); animation-duration: 20s; animation-direction: reverse; }
+  path:nth-child(3) { fill: currentColor; }
+}
+/* White variant: rises out of the dark section into the next white one. */
+.waveLight {
+  color: var(--bg);
+
+  path:nth-child(1) { fill: color-mix(in srgb, var(--sky) 30%, transparent); }
+  path:nth-child(2) { fill: color-mix(in srgb, var(--brand) 40%, transparent); }
+}
+/* Light variant: a lower, quieter swell from white into the tinted Capabilities section. */
+.waveSoft {
+  --wave-h: clamp(40px, 5vw, 72px);
+  color: var(--bg-soft);
+
+  path:nth-child(1) { fill: color-mix(in srgb, var(--sky) 22%, transparent); }
+  path:nth-child(2) { fill: color-mix(in srgb, var(--brand) 10%, transparent); }
+}
+@keyframes waveDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 /* ---------- Five pillars: first two wide ---------- */
@@ -400,10 +567,25 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
     linear-gradient(160deg, var(--bg-tint), var(--bg));
   color: var(--ink);
   text-decoration: none;
+  position: relative;
+  /* No lift here: the Tilt wrapper moves the card, and a hover transform would override it. */
   @include focus;
-  @include lift;
 
   .index { color: var(--brand); }
+  /* Room on the right for the 3D supply-chain model on wide screens. */
+  @include bp.up(lg) {
+    padding-right: 42%;
+    h3 { font-size: clamp(1.6rem, 2.3vw, 2.1rem); }
+  }
+}
+.insightArt {
+  position: absolute;
+  top: 6%;
+  right: 0;
+  bottom: 6%;
+  width: 44%;
+  pointer-events: none;
+  @include bp.down(lg) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -421,12 +603,12 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   margin: 0;
   padding: 0;
   display: grid;
-  gap: clamp(56px, 8vw, 112px);
+  gap: clamp(40px, 5vw, 72px);
 }
 .prow {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(32px, 6vw, 88px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
   align-items: center;
 
   /* Every second practice puts the drawing first. */
@@ -443,99 +625,209 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   gap: 16px;
   justify-items: start;
 
-  h3 { margin: 0; }
+  /* A step below the section's h2 so the hierarchy reads: section, then practice. */
+  h3 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; }
   p { margin: 0; color: var(--ink-2); font-size: var(--text-lead); line-height: 1.55; max-width: 46ch; }
 }
-.prowIndex { @include mono(var(--text-meta), 0.1em); color: var(--ink-3); }
-.prowTag {
-  display: inline-block;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: var(--bg);
-  border: 1px solid color-mix(in srgb, var(--brand) 28%, var(--line));
-  color: var(--brand-strong);
-  font-size: var(--text-small);
-  font-weight: 600;
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--brand) 8%, transparent);
-}
-.prowChips {
-  list-style: none;
-  margin: 4px 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-
-  li {
-    padding: 8px 14px;
-    border-radius: 999px;
-    background: var(--bg-tint);
-    border: 1px solid color-mix(in srgb, var(--sky-strong) 45%, transparent);
-    color: var(--brand-strong);
-    font-size: var(--text-small);
-    font-weight: 550;
-  }
-  li a { color: inherit; text-decoration: none; }
-  li:has(a) { transition: background var(--dur-2), border-color var(--dur-2); }
-  li:has(a):hover { background: var(--brand-tint-hover); border-color: var(--brand); }
-  a:focus-visible { outline: var(--focus-ring); outline-offset: 4px; border-radius: 999px; }
-}
 .prow[id] { scroll-margin-top: 96px; }
+/* "What you get": three concrete deliverables with checks; outcomes, not another set of links. */
+.prowGet {
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+
+  > span { @include mono(var(--text-meta), 0.1em); color: var(--ink-3); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  li {
+    position: relative;
+    padding-left: 30px;
+    color: var(--ink);
+    font-size: var(--text-small);
+    line-height: 1.5;
+    max-width: 56ch;
+
+    /* Check mark in a tinted disc. */
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--brand-tint-hover);
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 5px;
+      width: 5px;
+      height: 9px;
+      border: solid var(--brand);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+}
+/* Practice CTA: filled primary button at the 44px minimum touch target (hero buttons are 48px). */
 .prowLink.prowLink {
   display: inline-flex;
+  align-items: center;
   gap: 8px;
-  margin-top: 8px;
-  color: var(--brand);
-  font-weight: 600;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 16px 0 18px;
+  border-radius: 10px;
+  border: 1px solid var(--brand);
+  /* Solid colours only: a gradient can't transition and snaps, which reads as a blink. */
+  background-color: var(--brand);
+  color: var(--on-brand);
+  font: 600 var(--text-small) / 1 var(--font-sans);
   text-decoration: none;
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--brand) 70%, transparent);
+  transition: background-color var(--dur-2), border-color var(--dur-2), box-shadow var(--dur-2);
   @include focus;
 
-  &:hover { text-decoration: underline; text-underline-offset: 4px; }
-  &:hover .arrow { transform: translateX(4px); }
+  /* No lift: moving the button out from under the cursor makes hover flicker at its edge. */
+  &:hover {
+    background-color: var(--brand-strong);
+    border-color: var(--brand-strong);
+    color: var(--on-brand);
+    box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--brand) 70%, transparent);
+  }
+  &:hover > :last-child { transform: translateX(3px); }
+  > :last-child { transition: transform var(--dur-2); }
 }
+/* Frameless: the illustration floats on the section with a soft colour aura behind it. */
 .prowArt {
   position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 3 / 2;
-  padding: clamp(16px, 3vw, 32px);
-  border-radius: calc(var(--radius-lg) * 1.5);
-  border: 1px solid color-mix(in srgb, var(--brand) 14%, var(--line));
-  background:
-    radial-gradient(60% 70% at 82% 12%, color-mix(in srgb, var(--sky) 75%, transparent), transparent 72%),
-    radial-gradient(55% 65% at 12% 92%, color-mix(in srgb, var(--brand) 32%, transparent), transparent 72%),
-    linear-gradient(160deg, var(--bg-tint), var(--bg));
-  box-shadow: var(--shadow);
+  isolation: isolate;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  perspective: 1000px;
+  /* Keeps the floor grid's perspective spread from causing sideways scroll on phones. */
+  overflow-x: clip;
 
-  /* Faint grid behind the drawing. */
+  /* Aura: breathes slowly behind the art. */
   &::before {
     content: "";
     position: absolute;
+    z-index: -1;
+    inset: 16% 14%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 40% 45%, color-mix(in srgb, var(--brand) 32%, transparent), transparent 65%),
+      radial-gradient(circle at 65% 60%, color-mix(in srgb, var(--sky) 55%, transparent), transparent 65%);
+    filter: blur(48px);
+    animation: prowAura 6s ease-in-out infinite;
+  }
+  /* Light sweep across the glass, clipped to the same soft oval as the art. */
+  &::after {
+    content: "";
+    position: absolute;
     inset: 0;
-    background-image:
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 32px 32px;
-    mask-image: radial-gradient(closest-side, var(--bg), transparent);
     pointer-events: none;
+    background: linear-gradient(105deg, transparent 38%, color-mix(in srgb, var(--bg) 70%, transparent) 50%, transparent 62%);
+    background-size: 250% 100%;
+    mix-blend-mode: soft-light;
+    mask-image: radial-gradient(ellipse 46% 44% at 50% 52%, var(--ink) 55%, transparent 100%);
+    animation: prowSheen 5.5s ease-in-out infinite;
   }
 }
-.prowSvg { position: relative; width: 100%; max-width: 560px; height: auto; transition: transform var(--dur-3) var(--ease-out); }
-.prow:hover .prowSvg { transform: translateY(-4px); }
+.prow:nth-child(even) .prowArt::before {
+  background:
+    radial-gradient(circle at 60% 45%, color-mix(in srgb, var(--sky) 60%, transparent), transparent 65%),
+    radial-gradient(circle at 35% 62%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 65%);
+}
+.prow:nth-child(even) .prowArt::after { animation-delay: -2.7s; }
+/* Wrapper takes the hover tilt so it doesn't fight the float animation on the image. */
+.prowTilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 600ms var(--ease-out);
+  /* No preserve-3d: it flattens mix-blend-mode, which hid the aura and floor behind the art. */
 
-.artFlow { stroke: var(--brand); stroke-width: 2; stroke-dasharray: 6 10; animation: prowFlow 2.4s linear infinite; }
-.artShield { fill: var(--bg); stroke: var(--brand); stroke-width: 1.6; }
-.artRing { fill: none; stroke: color-mix(in srgb, var(--brand) 30%, var(--bg)); stroke-width: 1.5; }
-.artRingOuter { fill: color-mix(in srgb, var(--sky) 14%, transparent); stroke: var(--cyan); stroke-width: 1.5; stroke-dasharray: 4 6; }
-.artLock { fill: none; stroke: var(--brand); stroke-width: 3; stroke-linecap: round; }
-.artTrend { fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-.artArea { fill: color-mix(in srgb, var(--sky) 30%, transparent); }
+  /* Perspective floor grid: gives the object a ground to stand on and fills the empty column. */
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -10%;
+    right: -10%;
+    top: 38%;
+    bottom: -14%;
+    background:
+      linear-gradient(color-mix(in srgb, var(--brand) 26%, transparent) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, color-mix(in srgb, var(--brand) 26%, transparent) 1px, transparent 1px) 0 0 / 40px 40px;
+    transform: perspective(700px) rotateX(58deg);
+    transform-origin: 50% 0;
+    mask-image: radial-gradient(ellipse 48% 55% at 50% 35%, var(--ink) 25%, transparent 80%);
+  }
+  /* Contact shadow under the object so it reads as sitting in space, not pasted flat. */
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 22%;
+    right: 22%;
+    bottom: 12%;
+    height: 12%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--brand-strong) 30%, transparent), transparent);
+    filter: blur(10px);
+    animation: prowShadow 7s ease-in-out infinite;
+  }
+}
+.prow:nth-child(2n) .prowTilt::after { animation-delay: -2.3s; }
+/* With the three.js scene running, it draws its own floor, depth and parallax. */
+.prowTilt:has([data-scene-ready]) {
+  &::before, &::after { display: none; }
+}
+.prowArt:hover .prowTilt:has([data-scene-ready]) { transform: none; }
+.prow:nth-child(3n) .prowTilt::after { animation-delay: -4.6s; }
+.prowArt:hover .prowTilt { transform: rotateX(6deg) rotateY(-8deg) scale(1.03); }
+.prow:nth-child(even) .prowArt:hover .prowTilt { transform: rotateX(6deg) rotateY(8deg) scale(1.03); }
+/* Multiply drops the art's off-white backdrop into the page; the mask fades its edges. */
+.prowImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  /* Slight scale crops the art's empty margins; a little extra saturation and contrast for depth. */
+  scale: 1.12;
+  filter: saturate(1.15) contrast(1.06);
+  mask-image: radial-gradient(ellipse 50% 48% at 50% 52%, var(--ink) 62%, transparent 100%);
+  animation: prowFloat 7s ease-in-out infinite;
+}
+.prow:nth-child(2n) .prowImg { animation-delay: -2.3s; }
+.prow:nth-child(3n) .prowImg { animation-delay: -4.6s; }
+@keyframes prowAura {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+@keyframes prowSheen {
+  0%, 15% { background-position: 120% 0; }
+  65%, 100% { background-position: -20% 0; }
+}
 
-@keyframes prowFlow { to { stroke-dashoffset: -32; } }
+/* Shadow shrinks as the object floats up, in step with prowFloat. */
+@keyframes prowShadow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.85); opacity: 0.7; }
+}
+@keyframes prowFloat {
+  0%, 100% { transform: translateY(1.5%); }
+  50% { transform: translateY(-1.5%); }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .artFlow { animation: none; }
-  .prowSvg { transition: none; }
-  .prow:hover .prowSvg { transform: none; }
+  .hero::before, .hero::after { animation: none; }
+  .prowImg, .prowArt::before, .prowArt::after, .prowTilt::after, .wave path { animation: none; }
+  .prowTilt { transition: none; }
+  .prowArt:hover .prowTilt { transform: none; }
+  .scopeCard, .layers li { transition: none; }
+  .prowLink.prowLink, .prowLink.prowLink > :last-child { transition: none; }
 }

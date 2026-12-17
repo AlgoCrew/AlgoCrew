@@ -47,11 +47,10 @@ export default function CloudPlatformsPage() {
         <Section id="platforms">
           <SectionHead eyebrow="Platforms" title="Choose your platform." />
           <Grid cols="fit">
-            {platforms.map((p, i) => (
+            {platforms.map((p) => (
               <Card
                 key={p.slug}
                 href={`/cloud-platforms/${p.slug}`}
-                label={`0${i + 1}`}
                 title={p.name}
                 chips={p.highlights}
                 more={`${p.shortName} capabilities`}

@@ -86,8 +86,8 @@ export function CapabilityTemplate({
         <Section id="who">
           <SectionHead eyebrow="Who it's for" title="Teams that recognize at least one of these." />
           <Grid cols={3}>
-            {c.problems.map((problem, i) => (
-              <Card key={problem} label={`0${i + 1}`} title={problem} as="h3" />
+            {c.problems.map((problem) => (
+              <Card key={problem} title={problem} as="h3" />
             ))}
           </Grid>
         </Section>
