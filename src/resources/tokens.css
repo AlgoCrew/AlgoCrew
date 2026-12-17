@@ -60,8 +60,9 @@
   --text-lead: clamp(1.0625rem, 1.6vw, 1.3125rem);
   --text-body: 1.0625rem;
   --text-small: 0.9375rem;
-  --text-label: 0.75rem;
-  --text-meta: 0.6875rem;
+  /* 12px floor for any text: mono labels below that are hard to read. */
+  --text-label: 0.8125rem;
+  --text-meta: 0.75rem;
 
   /* Space and shape */
   --wrap: 1200px;
@@ -86,13 +87,7 @@
   --grid-line: rgba(29, 78, 216, 0.05);
 }
 
-/* Phones: small mono labels were 11px and 12px, hard to read on a small screen. */
-@media (max-width: 639px) {
-  :root {
-    --text-label: 0.8125rem;
-    --text-meta: 0.75rem;
-  }
-}
+
 
 /* Once UI shrinks the root font to 15px below 1024px; the prototypes keep 16px at every width,
    so every rem size (headings, text, spacing) matches them on phones and tablets too. */

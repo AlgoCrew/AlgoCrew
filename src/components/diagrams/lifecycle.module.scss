@@ -9,10 +9,8 @@
   text-transform: uppercase;
 }
 
-/* Each stage's colour: a step from bright blue (stage 1) to cyan (stage 7), set by --t on the element. */
-.timeline > li, .node, .panel {
-  --c: color-mix(in oklch, var(--sky-strong) var(--t, 0%), color-mix(in oklab, var(--brand) 55%, var(--sky)));
-}
+/* One accent for every stage: calmer than a colour per stage. */
+.timeline > li, .node, .panel { --c: var(--sky); }
 
 /* ---------- Shared pieces ---------- */
 .ring {
@@ -25,10 +23,7 @@
   border-radius: 50%;
   color: var(--c);
   background: color-mix(in srgb, var(--c) 14%, var(--dark-2));
-  border: 2px solid var(--c);
-  box-shadow:
-    0 0 0 6px color-mix(in srgb, var(--c) 12%, transparent),
-    0 0 0 12px color-mix(in srgb, var(--c) 6%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent);
 }
 .icon {
   width: 28px;
@@ -58,7 +53,7 @@
   display: grid;
   gap: 10px;
   color: var(--dark-ink);
-  font-size: var(--text-small);
+  font-size: var(--text-body);
 
   li { position: relative; padding-left: 28px; line-height: 1.45; }
   /* Round tick in the stage colour. */
@@ -107,6 +102,8 @@
   }
   > li {
     position: relative;
+    padding: 0; /* the global `ol li` indent would move the rings off the line */
+    margin: 0;
     display: grid;
     grid-template-columns: 64px minmax(0, 1fr);
     gap: 24px;
@@ -125,116 +122,76 @@
 }
 .mobileOnly { @include bp.up(lg) { display: none; } }
 
-/* ---------- Loop: 1024px and wider ---------- */
+/* ---------- Track: 1024px and wider ---------- */
 .loop {
   display: none;
   @include bp.up(lg) {
     display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    gap: clamp(32px, 4vw, 64px);
-    align-items: center;
+    gap: clamp(24px, 3vw, 40px);
   }
 }
-.ringBox {
+/* Stages left to right on a wave, the security rail underneath. Sized by width: the SVG and the
+   absolutely placed nodes share one 1000×320 coordinate box. */
+.track {
   position: relative;
   width: 100%;
-  max-width: 580px;
-  aspect-ratio: 1;
-  justify-self: center;
-  /* Soft glow behind the ring. */
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%);
-
-  /* AWS, Azure and Google Cloud hues as blurred light that drifts slowly round the loop. */
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 2%;
-    border-radius: 50%;
-    background:
-      radial-gradient(32% 32% at 24% 22%, color-mix(in srgb, var(--glow-aws) 38%, transparent), transparent),
-      radial-gradient(36% 36% at 82% 40%, color-mix(in srgb, var(--glow-azure) 55%, transparent), transparent),
-      radial-gradient(32% 32% at 38% 84%, color-mix(in srgb, var(--glow-gcp) 50%, transparent), transparent);
-    filter: blur(48px);
-    animation: drift 48s linear infinite;
-    pointer-events: none;
-  }
+  aspect-ratio: 1000 / 320;
 }
-@keyframes drift { to { transform: rotate(360deg); } }
-@keyframes flow { to { stroke-dashoffset: -3; } }
 .arcs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.orbit { fill: none; stroke: color-mix(in srgb, var(--sky) 10%, transparent); stroke-width: 7; }
-.hubOrbit {
-  fill: none;
-  stroke: color-mix(in srgb, var(--sky) 45%, transparent);
-  stroke-width: 0.35;
-  stroke-dasharray: 0.6 2.2;
-  stroke-linecap: round;
-  transform-origin: 50px 50px;
-  animation: drift 60s linear infinite;
-}
 .arcBase {
   fill: none;
-  stroke: var(--dark-line);
-  stroke-width: 0.6;
-  stroke-dasharray: 1.4 1.6;
+  stroke: color-mix(in srgb, var(--sky) 18%, var(--dark-line));
+  stroke-width: 2;
   stroke-linecap: round;
-  transition: stroke var(--dur-3);
-  animation: flow 3s linear infinite;
-  &[data-done] { stroke: color-mix(in srgb, var(--sky-strong) 55%, var(--dark-line)); stroke-dasharray: none; }
 }
-.arrowHead { fill: none; stroke: var(--dark-ink-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.arcDone {
+  fill: none;
+  stroke: color-mix(in srgb, var(--sky) 55%, var(--dark-line));
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.rail {
+  fill: none;
+  stroke: color-mix(in srgb, var(--sky) 30%, var(--dark-line));
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.tick {
+  stroke: color-mix(in srgb, var(--sky) 25%, var(--dark-line));
+  stroke-width: 2;
+  stroke-dasharray: 1 7;
+  stroke-linecap: round;
+}
+.shield {
+  fill: var(--dark-2);
+  stroke: var(--sky);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.railLabel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  text-align: center;
+  @include mono(var(--text-meta), 0.08em);
+  color: var(--dark-ink-2);
+}
+.arrowHead { fill: none; stroke: color-mix(in srgb, var(--sky) 60%, var(--dark-line)); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .arcLive {
   fill: none;
   stroke: var(--sky);
-  stroke-width: 0.9;
+  stroke-width: 3;
   stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  filter: drop-shadow(0 0 1.2px var(--sky-strong));
+  filter: drop-shadow(0 0 3px var(--sky-strong));
   animation: draw var(--advance, 6s) linear forwards;
   animation-play-state: paused;
 }
 .loop[data-running] .arcLive { animation-play-state: running; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-
-.hub {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 34%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 4px;
-  border-radius: 50%;
-  border: 1px solid var(--dark-line);
-  border-color: color-mix(in srgb, var(--sky) 25%, var(--dark-line));
-  background:
-    radial-gradient(60% 40% at 50% 8%, color-mix(in srgb, var(--sky) 22%, transparent), transparent),
-    radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--brand) 45%, var(--dark-2)), var(--dark));
-  box-shadow: 0 0 60px color-mix(in srgb, var(--brand) 35%, transparent), inset 0 1px 0 color-mix(in srgb, var(--sky) 30%, transparent), inset 0 0 30px color-mix(in srgb, var(--sky) 10%, transparent);
-  text-align: center;
-  animation: breathe 6s var(--ease-out) infinite alternate;
-
-  b { font: 600 1.375rem/1.1 var(--font-sans); letter-spacing: -0.01em; color: var(--dark-ink); }
-  span { @include mono(var(--text-meta), 0.1em); color: var(--sky); }
-}
-@keyframes breathe {
-  to { box-shadow: 0 0 90px color-mix(in srgb, var(--brand) 50%, transparent), inset 0 1px 0 color-mix(in srgb, var(--sky) 30%, transparent), inset 0 0 36px color-mix(in srgb, var(--sky) 16%, transparent); }
-}
-.hubIcon {
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--sky) 60%, transparent));
-  width: 30px;
-  height: 30px;
-  margin-bottom: 4px;
-  fill: none;
-  stroke: var(--sky);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 
 .node {
   all: unset;
@@ -247,33 +204,11 @@
   justify-items: center;
   gap: 4px;
   border-radius: 50%;
-  border: 2px solid color-mix(in srgb, var(--c) 55%, var(--dark-line));
-  /* Glass: a soft highlight on top, the stage colour pooling at the bottom. */
-  background:
-    radial-gradient(70% 45% at 50% 12%, color-mix(in srgb, var(--dark-ink) 10%, transparent), transparent),
-    radial-gradient(80% 60% at 50% 100%, color-mix(in srgb, var(--c) 22%, transparent), transparent),
-    color-mix(in srgb, var(--c) 8%, var(--dark-2));
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--dark-ink) 14%, transparent), 0 10px 30px color-mix(in srgb, var(--dark) 70%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--c) 30%, var(--dark-line));
+  background: var(--dark-2);
   color: var(--dark-ink-2);
   cursor: pointer;
-  /* Slight overshoot so selection feels physical, not snapped. */
-  transition:
-    transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1),
-    border-color 0.5s ease,
-    color 0.5s ease,
-    box-shadow 0.6s ease;
-
-  /* Soft pulse ring on the selected stage. */
-  &::after {
-    content: "";
-    position: absolute;
-    inset: -2px;
-    border-radius: 50%;
-    border: 2px solid var(--c);
-    opacity: 0;
-    pointer-events: none;
-  }
-  &[aria-selected="true"]::after { animation: pulse 2.4s ease-out infinite; }
+  transition: transform 0.4s var(--ease-out), border-color 0.4s ease, background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
 
   &:hover {
     border-color: var(--c);
@@ -283,24 +218,14 @@
   &[data-done] { border-color: color-mix(in srgb, var(--c) 70%, var(--dark-line)); }
   &[aria-selected="true"] {
     border-color: var(--c);
-    background:
-      radial-gradient(70% 45% at 50% 12%, color-mix(in srgb, var(--dark-ink) 16%, transparent), transparent),
-      radial-gradient(80% 60% at 50% 100%, color-mix(in srgb, var(--c) 40%, transparent), transparent),
-      color-mix(in srgb, var(--c) 22%, var(--dark-2));
+    background: color-mix(in srgb, var(--c) 12%, var(--dark-2));
     color: var(--dark-ink);
-    transform: translate(-50%, -50%) scale(1.12);
-    box-shadow:
-      0 0 0 6px color-mix(in srgb, var(--c) 20%, transparent),
-      0 0 44px color-mix(in srgb, var(--c) 60%, transparent);
+    transform: translate(-50%, -50%) scale(1.08);
+    box-shadow: 0 0 32px color-mix(in srgb, var(--c) 30%, transparent);
   }
   &:focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
 }
-@keyframes pulse {
-  0% { transform: scale(1); opacity: 0.7; }
-  100% { transform: scale(1.35); opacity: 0; }
-}
 .nodeIcon {
-  transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
   width: 26px;
   height: 26px;
   fill: none;
@@ -319,15 +244,23 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--dark-ink) 30%, var(--c)), var(--c));
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 45%, transparent);
+  background: var(--c);
   color: var(--dark);
   font: 600 var(--text-meta)/1 var(--font-mono);
 }
-.node[aria-selected="true"] .nodeIcon { transform: translateY(-2px) scale(1.1); }
 
-/* Detail column: controls bar, then the stage panel. */
+
+/* Detail area under the track: controls bar, then the stage panel. */
 .side { display: grid; gap: 16px; align-content: center; }
+.loop .panel { min-height: 0; }
+.loop .panelBody {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+  > .checks { margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
+  .purpose { margin-top: 16px; }
+}
 .bar { display: flex; align-items: center; gap: 16px; }
 .ctrl {
   all: unset;
@@ -373,11 +306,9 @@
   /* Gradient border in the stage colour. */
   border: 1px solid transparent;
   background:
-    radial-gradient(70% 60% at 100% 0%, color-mix(in srgb, var(--glow-azure) 16%, transparent), transparent) padding-box,
-    radial-gradient(60% 50% at 0% 100%, color-mix(in srgb, var(--glow-aws) 7%, transparent), transparent) padding-box,
     linear-gradient(var(--dark-2), var(--dark-2)) padding-box,
     linear-gradient(140deg, var(--c), var(--dark-line) 55%) border-box;
-  box-shadow: 0 24px 60px color-mix(in srgb, var(--dark) 60%, transparent), 0 0 80px color-mix(in srgb, var(--c) 14%, transparent);
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--dark) 60%, transparent);
   color: var(--dark-ink);
   min-height: 360px;
 
@@ -417,5 +348,4 @@
   .node:hover { transform: translate(-50%, -50%); }
   .node[aria-selected="true"] { transform: translate(-50%, -50%); }
   .panelBody { animation: none; }
-  .ringBox::before, .hub, .hubOrbit, .arcBase, .node::after { animation: none; }
 }

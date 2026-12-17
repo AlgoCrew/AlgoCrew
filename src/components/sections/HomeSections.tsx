@@ -85,12 +85,12 @@ export function PracticeRows({
             <div className={s.prowArt}>
               <div className={s.prowTilt}>
                 <PracticeScene
-                  src={`/images/practices/${img}.webp`}
+                  src={`/images/practices/${img}-model.webp`}
                   slug={p.slug}
                   fallback={
                     <Image
                       className={s.prowImg}
-                      src={`/images/practices/${img}.webp`}
+                      src={`/images/practices/${img}-model.webp`}
                       alt=""
                       width={1600}
                       height={1200}

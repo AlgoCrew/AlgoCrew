@@ -28,11 +28,6 @@ const nextConfig = {
   // ── Security + performance headers ─────────────────────────────────────
   async headers() {
     return [
-      // Dev only: chunks used to be sent as immutable, and Chrome kept serving those stale copies
-      // (lazy-loaded chunks even survive a hard reload). Clearing the cache on each page load fixes it.
-      ...(process.env.NODE_ENV === "production"
-        ? []
-        : [{ source: "/((?!_next|images|api).*)", headers: [{ key: "Clear-Site-Data", value: '"cache"' }] }]),
       {
         source: "/(.*)",
         headers: [

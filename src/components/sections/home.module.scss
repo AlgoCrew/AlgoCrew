@@ -575,7 +575,7 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   /* Room on the right for the 3D supply-chain model on wide screens. */
   @include bp.up(lg) {
     padding-right: 42%;
-    h3 { font-size: clamp(1.6rem, 2.3vw, 2.1rem); }
+    h3 { font-size: 2rem; } /* same as the practice titles */
   }
 }
 .insightArt {
@@ -606,6 +606,8 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   gap: clamp(40px, 5vw, 72px);
 }
 .prow {
+  padding: 0; /* the global `ol li` indent would push the row off the page edge */
+  margin: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 72px);
@@ -642,7 +644,7 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
     position: relative;
     padding-left: 30px;
     color: var(--ink);
-    font-size: var(--text-small);
+    font-size: var(--text-body); /* the deliverables: same size as body copy, not smaller */
     line-height: 1.5;
     max-width: 56ch;
 
