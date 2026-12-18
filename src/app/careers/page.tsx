@@ -35,7 +35,7 @@ export default function CareersPage() {
           </ButtonRow>
         }
       />
-      <Section id="who">
+      <Section tone="dark" id="who">
         <Split>
           <SectionHead eyebrow="Who we hire" title="Cloud, DevOps and security engineers." />
           <Checklist

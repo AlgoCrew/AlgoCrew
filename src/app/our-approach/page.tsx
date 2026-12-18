@@ -69,6 +69,7 @@ export default function OurApproachPage() {
   return (
     <Page>
       <PageHero
+        art="devops"
         trail={[{ label: "Our Approach", href: PATH }]}
         title="How we work: assess, architect, implement, manage, optimize."
         lead="A method you can picture before you sign. Security is not a step of its own: it is applied at every one."

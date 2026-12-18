@@ -47,6 +47,7 @@ export function CapabilityTemplate({
     <Page>
       <JsonLd data={serviceSchema({ name: c.seo.title, description: c.seo.description, path })} />
       <PageHero
+        art={parent?.slug}
         trail={[
           { label: "Services", href: "/services" },
           ...(parent ? [{ label: parent.title, href: servicePath(parent) }] : []),
@@ -83,7 +84,7 @@ export function CapabilityTemplate({
       <JumpLinks items={jump} />
 
       {c.problems.length > 0 && (
-        <Section id="who">
+        <Section tone="dark" id="who">
           <SectionHead eyebrow="Who it's for" title="Teams that recognize at least one of these." />
           <Grid cols={3}>
             {c.problems.map((problem) => (

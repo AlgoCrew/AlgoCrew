@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Lifecycle } from "@/components/diagrams/Lifecycle";
 import { canonical } from "@/components/seo/JsonLd";
 import {
-  ComplianceSplit, EngagementPanels, FrameworkCards, HomeHero, InsightsFeature, PracticeRows,
+  ComplianceSplit, EngagementPanels, FrameworkCards, FrameworkList, HomeHero, InsightsFeature, PracticeRows,
   ScopeStrip, Wave, homeStyles,
 } from "@/components/sections";
 import {
@@ -58,7 +58,7 @@ export default function HomePage() {
   const posts = INSIGHTS.map((slug) => blogPosts.find((p) => p.slug === slug)).filter((p) => p !== undefined);
 
   return (
-    <Page energetic>
+    <Page>
       {/* 1. Hero */}
       <HomeHero
         eyebrow="Cloud · DevSecOps · Security · Compliance"
@@ -160,7 +160,12 @@ export default function HomePage() {
               { href: "/compliance#policy-controls", title: "Policy and control implementation", text: "Controls written as code and checked continuously." },
               { href: "/compliance#audit-readiness", title: "Audit readiness", text: "Organized, current evidence your assessor can use." },
             ]}
-            foot={<BoundaryStatement />}
+            foot={
+              <>
+                <FrameworkList compact />
+                <BoundaryStatement />
+              </>
+            }
           />
         </Section>
       )}

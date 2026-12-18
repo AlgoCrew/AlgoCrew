@@ -1,5 +1,5 @@
 export { PageHero, FactRow } from "./PageHero";
-export { FrameworkCards, FrameworkQuickLinks } from "./FrameworkCards";
+export { FrameworkCards, FrameworkList, FrameworkQuickLinks } from "./FrameworkCards";
 export { CapabilityIndex } from "./CapabilityIndex";
 export { ProblemsList, GlanceRow } from "./ServiceBits";
 export { HomeHero, ScopeStrip, Wave, PillarIcon, pillarsClass } from "./HomeHero";

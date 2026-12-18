@@ -1,4 +1,6 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
+import { PracticeScene } from "@/components/diagrams/PracticeScene";
 import { Breadcrumbs } from "@/components/layout";
 import { Heading, Lead } from "@/components/ui";
 import s from "./sections.module.scss";
@@ -19,6 +21,7 @@ export function PageHero({
   tinted,
   plain,
   titleSize = "h1",
+  art,
 }: {
   trail: readonly { label: string; href: string }[];
   tag?: string;
@@ -32,20 +35,50 @@ export function PageHero({
   plain?: boolean;
   /** Framework pages use the larger display size, as in the prototype. */
   titleSize?: "h1" | "display";
+  /** A practice slug: its 3D model fills the right side (snapshot on phones). Ignored when `aside` is set. */
+  art?: string;
 }) {
+  const side =
+    aside ??
+    (art && (
+      <div className={s.heroArt} aria-hidden="true">
+        <PracticeScene
+          slug={art}
+          src={`/images/practices/${art}-model.webp`}
+          fallback={
+            <Image
+              className={s.heroArtImg}
+              src={`/images/practices/${art}-model.webp`}
+              alt=""
+              width={1112}
+              height={834}
+              priority
+              sizes="(max-width: 1023px) 90vw, 40vw"
+            />
+          }
+        />
+      </div>
+    ));
   return (
-    <div className={[s.hero, tinted ? s.tinted : "", plain ? s.plain : ""].join(" ")}>
-      <div className={[s.heroInner, aside ? s.withAside : ""].join(" ")}>
-        <div className={[s.heroCopy, titleSize === "display" ? s.bigTitle : ""].join(" ")}>
+    <div
+      className={[s.hero, tinted ? s.tinted : "", plain ? s.plain : ""].join(
+        " ",
+      )}
+    >
+      <div className={[s.heroInner, side ? s.withAside : ""].join(" ")}>
+        <div
+          className={[
+            s.heroCopy,
+            titleSize === "display" ? s.bigTitle : "",
+          ].join(" ")}
+        >
           <Breadcrumbs trail={trail} />
           {tag && <p className={s.tag}>{tag}</p>}
-          <Heading as="h1">
-            {title}
-          </Heading>
+          <Heading as="h1">{title}</Heading>
           {lead && <Lead>{lead}</Lead>}
           {actions}
         </div>
-        {aside}
+        {side}
       </div>
       {below && <div className={`${s.heroInner} ${s.heroBelow}`}>{below}</div>}
     </div>
@@ -53,7 +86,11 @@ export function PageHero({
 }
 
 /** Definition row under a hero. An item marked `role` is highlighted and carries the boundary. */
-export function FactRow({ items }: { items: readonly { term: string; value: string; role?: boolean }[] }) {
+export function FactRow({
+  items,
+}: {
+  items: readonly { term: string; value: string; role?: boolean }[];
+}) {
   const shown = items.filter((i) => i.value);
   if (!shown.length) return null;
   return (

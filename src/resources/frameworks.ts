@@ -9,6 +9,22 @@ export const BOUNDARY_STATEMENT =
   "We implement and evidence technical controls. Certification, attestation and legal interpretation are the role of your auditor, assessor or counsel. We work alongside them.";
 
 /**
+ * Frameworks named on the site (owner request, 2026-12-18). Naming one is not a framework page:
+ * those stay gated in gating.ts until delivery and legal review are confirmed.
+ */
+export const FRAMEWORK_NAMES = [
+  { name: "HIPAA", scope: "US healthcare", slug: "hipaa" },
+  { name: "SOC 2", scope: "Service organizations" },
+  { name: "PCI DSS", scope: "Card payments", slug: "pci-dss" },
+  { name: "NIST CSF", scope: "Cybersecurity framework" },
+  { name: "NIST SP 800-53", scope: "Security controls" },
+  { name: "ISO/IEC 27001", scope: "Information security" },
+  { name: "GDPR", scope: "EU privacy", slug: "gdpr" },
+  { name: "PIPEDA", scope: "Canadian privacy", slug: "pipeda" },
+  { name: "CIS Benchmarks", scope: "Cloud hardening" },
+] as const satisfies readonly { name: string; scope: string; slug?: FrameworkId }[];
+
+/**
  * Technical controls that several frameworks share. The control-map diagram draws
  * requirement -> shared control -> evidence, which is why one control can serve several frameworks.
  */

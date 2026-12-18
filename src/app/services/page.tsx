@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd, canonical, serviceSchema } from "@/components/seo/JsonLd";
-import { FrameworkQuickLinks, PageHero, PracticeRows } from "@/components/sections";
+import { FrameworkList, PageHero, PracticeRows } from "@/components/sections";
 import sec from "@/components/sections/sections.module.scss";
 import { Button, ButtonRow, CtaBlock, Page, Section, SectionHead, Split } from "@/components/ui";
-import { liveFrameworks } from "@/resources/frameworks";
 import { liveServices, pillars } from "@/resources/pillars";
 import { practiceRow } from "@/resources/practice-rows";
 import { livePlatforms } from "@/resources/platforms";
@@ -30,7 +29,6 @@ export default function ServicesPage() {
   const live = liveServices();
   const livePillars = pillars().filter((p) => live.includes(p));
   const platforms = livePlatforms();
-  const frameworks = liveFrameworks();
 
   return (
     <Page>
@@ -56,10 +54,12 @@ export default function ServicesPage() {
         />
       </Section>
 
-      {(platforms.length > 0 || frameworks.length > 0) && (
-        <Section tone="soft" tight>
+      <Section tone="dark" tight>
           <Split>
-            <SectionHead eyebrow="Platforms and frameworks" title="Delivered on your cloud, for the frameworks you answer to." />
+            <SectionHead
+              eyebrow={platforms.length ? "Platforms and frameworks" : "Frameworks"}
+              title={platforms.length ? "Delivered on your cloud, for the frameworks you answer to." : "Mapped to the frameworks you answer to."}
+            />
             <div>
               {platforms.length > 0 && (
                 <ul className={sec.quick} aria-label="Platforms">
@@ -70,11 +70,10 @@ export default function ServicesPage() {
                   ))}
                 </ul>
               )}
-              <FrameworkQuickLinks frameworks={frameworks} />
+              <FrameworkList />
             </div>
           </Split>
         </Section>
-      )}
 
       <Section>
         <CtaBlock

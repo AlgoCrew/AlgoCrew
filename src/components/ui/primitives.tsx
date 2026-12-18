@@ -19,8 +19,8 @@ type HeadingTag = "h1" | "h2" | "h3" | "h4";
  * Root element of every site-v2 page. The root layout places pages inside a flex row,
  * so a page must be one full-width block or its sections would sit side by side.
  */
-/** `energetic` turns on the brighter treatment (mint pills, glows); homepage first, then rolled out. */
-export function Page({ children, energetic }: { children: ReactNode; energetic?: boolean }) {
+/** `energetic` turns on the brighter treatment (mint pills, glows); on for every page since the rollout. */
+export function Page({ children, energetic = true }: { children: ReactNode; energetic?: boolean }) {
   return (
     <div className={s.page} data-energy={energetic || undefined}>
       {children}
@@ -50,6 +50,7 @@ export function Section({
       id={id}
       aria-labelledby={labelledBy}
       className={cx(s.section, tone === "soft" && s.soft, tone === "dark" && s.dark, tight && s.tight)}
+      data-tone={tone === "dark" ? "dark" : undefined}
     >
       <Container>{children}</Container>
     </section>

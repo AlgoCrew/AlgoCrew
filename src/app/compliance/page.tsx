@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ControlMap } from "@/components/diagrams/ControlMap";
 import { JumpLinks } from "@/components/layout";
 import { JsonLd, canonical, serviceSchema } from "@/components/seo/JsonLd";
-import { FrameworkCards, FrameworkQuickLinks, PageHero } from "@/components/sections";
+import { FrameworkCards, FrameworkList, FrameworkQuickLinks, PageHero } from "@/components/sections";
 import {
   BoundaryStatement, Button, ButtonRow, Checklist, CtaBlock, Faq, Inset, Grid, Ledger, LedgerRow, Page, Section, SectionHead, Split,
 } from "@/components/ui";
@@ -36,6 +36,7 @@ export default function CompliancePage() {
     <Page>
       <JsonLd data={serviceSchema({ name: pillar.seo.title, description: pillar.seo.description, path: PATH })} />
       <PageHero
+        art="compliance"
         trail={[{ label: "Compliance", href: PATH }]}
         title={pillar.h1}
         lead={pillar.lead}
@@ -53,24 +54,27 @@ export default function CompliancePage() {
       />
       <JumpLinks
         items={[
-          ...(frameworks.length ? [{ id: "frameworks", label: "Frameworks" }] : []),
+          { id: "frameworks", label: "Frameworks" },
           ...capabilities.map((c) => ({ id: c.id, label: c.title })),
           { id: "role", label: "Our role" },
           { id: "faq", label: "FAQ" },
         ]}
       />
 
-      {/* The section and its anchor exist only when at least one framework page is published. */}
-      {frameworks.length > 0 && (
-        <Section id="frameworks">
-          <SectionHead eyebrow="Frameworks" title="Start from the framework you answer to." />
-          <FrameworkCards frameworks={frameworks} />
-          <ControlMap
-            requirements={frameworks.flatMap((f) => f.hubRequirements)}
-            caption="Map each control once. Show every requirement it supports."
-          />
-        </Section>
-      )}
+      <Section tone="dark" id="frameworks">
+        <SectionHead eyebrow="Frameworks" title="Controls mapped to the frameworks you answer to." />
+        <FrameworkList />
+        {/* Framework pages and the control map appear once a framework page is published (gating.ts). */}
+        {frameworks.length > 0 && (
+          <>
+            <FrameworkCards frameworks={frameworks} />
+            <ControlMap
+              requirements={frameworks.flatMap((f) => f.hubRequirements)}
+              caption="Map each control once. Show every requirement it supports."
+            />
+          </>
+        )}
+      </Section>
 
       <Section tone="soft">
         <SectionHead eyebrow="Governance & readiness" title="Services that apply to any framework." />

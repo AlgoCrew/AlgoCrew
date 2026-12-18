@@ -48,6 +48,63 @@
   > p { max-width: none; } // the boundary statement spans the hero, as in the prototype
 }
 .plain { background: var(--bg); }
+/* The homepage hero's colour orbs, behind every inner hero except the plain editorial one. */
+.hero:not(.plain) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+  }
+  &::before {
+    width: min(620px, 75vw);
+    aspect-ratio: 1;
+    top: -30%;
+    right: -8%;
+    background:
+      radial-gradient(circle at 35% 40%, color-mix(in srgb, var(--brand) 60%, transparent), transparent 58%),
+      radial-gradient(circle at 70% 65%, color-mix(in srgb, var(--mint) 30%, transparent), transparent 55%),
+      radial-gradient(circle at 60% 25%, var(--sky), transparent 58%);
+    opacity: 0.55;
+    animation: pageOrb 18s ease-in-out infinite alternate;
+  }
+  &::after {
+    width: min(380px, 55vw);
+    aspect-ratio: 1;
+    bottom: -35%;
+    left: -10%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--sky) 60%, transparent), transparent 65%);
+    opacity: 0.4;
+    animation: pageOrb 22s ease-in-out infinite alternate-reverse;
+  }
+}
+@keyframes pageOrb {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate(-6%, 8%) scale(1.12) rotate(40deg); }
+  100% { transform: translate(5%, -4%) scale(0.95) rotate(80deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .hero::after { animation: none; }
+}
+.heroArt {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  @include bp.down(lg) { max-width: 520px; justify-self: center; }
+  @include bp.down(md) { display: none; } // phones: the copy and CTA stay in the first screen
+}
+.heroArtImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
 // Framework hero heading: the prototype's size, between H1 and Display.
 .bigTitle h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
 .heroCopy {
@@ -93,6 +150,46 @@
 }
 
 /* Quick links: large chips to sibling pages */
+/* Named frameworks: a wrap of tiles; light by default, restyled inside dark sections. */
+.fwList {
+  display: grid;
+  gap: 14px;
+  > p { margin: 0; @include mono(var(--text-label), 0.08em); color: var(--brand); text-transform: uppercase; }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  li > a, li:not(:has(a)) { height: 100%; }
+  li { margin: 0; padding: 0; }
+  li > a, li:not(:has(a)) {
+    display: grid;
+    gap: 2px;
+    padding: 10px 16px;
+    border: 1px solid color-mix(in srgb, var(--brand) 18%, var(--line));
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  li > a { transition: border-color var(--dur-1), transform var(--dur-1); }
+  li > a:hover { border-color: var(--brand); transform: translateY(-2px); }
+  li > a:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+  b { font-weight: 600; font-size: var(--text-body); }
+  span { font-size: var(--text-meta); color: var(--ink-2); }
+}
+.fwCompact {
+  ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  li { line-height: 1.4; }
+  li > a, li:not(:has(a)) { display: inline-flex; height: auto; padding: 6px 12px; border-radius: 999px; }
+  b { font-size: var(--text-small); }
+}
+[data-tone="dark"] .fwList {
+  > p { color: var(--sky); }
+  li > a, li:not(:has(a)) {
+    background: color-mix(in srgb, var(--sky) 6%, var(--dark-2));
+    border-color: color-mix(in srgb, var(--sky) 22%, var(--dark-line));
+    color: var(--dark-ink);
+  }
+  span { color: var(--dark-ink-2); }
+}
+
 .quick {
   display: flex;
   flex-wrap: wrap;

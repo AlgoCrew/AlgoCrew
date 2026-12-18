@@ -31,6 +31,7 @@ export default function CloudPlatformsPage() {
     <Page>
       <JsonLd data={serviceSchema({ name: TITLE, description: DESCRIPTION, path: PATH })} />
       <PageHero
+        art="cloud-consulting"
         trail={[{ label: TITLE, href: PATH }]}
         title="One method across your clouds."
         lead={`We work with each platform's native services first${named ? `, on ${named}` : ""}, so what we build is supported, documented and yours to run.`}
