@@ -1,6 +1,6 @@
-import { BOUNDARY_STATEMENT, frameworks, liveFrameworks } from "./frameworks";
+import { BOUNDARY_STATEMENT, FRAMEWORK_NAMES, frameworks, liveFrameworks } from "./frameworks";
 import { isServiceLive, servicePath, services } from "./pillars";
-import { livePlatforms, platforms } from "./platforms";
+import { PLATFORM_NAMES, livePlatforms, nameAnchor, platforms } from "./platforms";
 import { site } from "./site";
 
 /**
@@ -10,7 +10,13 @@ import { site } from "./site";
  * so a menu can never link to a page that is not published.
  */
 
-export type NavLink = { label: string; href: string; descriptor?: string };
+export type NavLink = {
+  label: string;
+  href: string;
+  descriptor?: string;
+  /** Listed in the mobile drawer even though it is an in-page anchor (named platforms and frameworks). */
+  drawer?: boolean;
+};
 export type NavColumn = { heading: string; href?: string; links: NavLink[]; chips?: NavLink[] };
 export type NavFeature = { label: string; text: string; href: string };
 export type NavItem = {
@@ -36,6 +42,9 @@ const pick = ({ all }: NavOptions = {}) => ({
 });
 type Picked = ReturnType<typeof pick>;
 
+/** Frameworks listed under "Security frameworks" in the menu; the rest go under "Industry & privacy". */
+const SECURITY_FRAMEWORKS = ["SOC 2", "NIST CSF", "NIST SP 800-53", "ISO/IEC 27001", "CIS Benchmarks"];
+
 /** Compliance services listed in the menu and the footer. */
 const GOVERNANCE_IDS = ["cloud-governance", "policy-controls", "risk-management", "audit-readiness"];
 
@@ -55,6 +64,28 @@ const companyLinks = (p: Picked): NavLink[] => [
 
 const frameworkLinks = (p: Picked): NavLink[] =>
   p.frameworks.map((f) => ({ label: f.name, href: `/compliance/${f.slug}`, descriptor: f.menuDescriptor }));
+
+/** Every named framework: its page when live, else its tile on /compliance. */
+const namedFrameworkLinks = (p: Picked): NavLink[] => {
+  const live = new Set<string>(p.frameworks.map((f) => f.slug));
+  return FRAMEWORK_NAMES.map((f) => ({
+    label: f.name,
+    descriptor: f.scope,
+    href: "slug" in f && live.has(f.slug) ? `/compliance/${f.slug}` : `/compliance#${nameAnchor(f.name)}`,
+    drawer: true,
+  }));
+};
+
+/** Every named platform: its page when live, else its tile on /cloud-platforms. */
+const namedPlatformLinks = (p: Picked): NavLink[] => {
+  const live = new Set<string>(p.platforms.map((x) => x.slug));
+  return PLATFORM_NAMES.map((x) => ({
+    label: x.name,
+    descriptor: x.scope,
+    href: "slug" in x && live.has(x.slug) ? `/cloud-platforms/${x.slug}` : `/cloud-platforms#${nameAnchor(x.name)}`,
+    drawer: true,
+  }));
+};
 
 const platformLinks = (p: Picked): NavLink[] =>
   p.platforms.map((p) => ({ label: p.name, href: `/cloud-platforms/${p.slug}`, descriptor: p.menuDescriptor }));
@@ -94,23 +125,22 @@ export const headerNav = (options?: NavOptions): NavItem[] => {
     footerLink: { label: "Explore Our Capabilities", href: "/services" },
   });
 
-  // 04 §8.3: with no verified platform the item is a plain link to the overview page.
-  const platformItems = platformLinks(p);
+  // Owner request (2026-12-18): the platforms we work on are always listed, linked to their tiles until their pages are live.
+  const named = namedPlatformLinks(p);
   items.push({
     id: "platforms",
     label: "Cloud Platforms",
     href: "/cloud-platforms",
-    columns: platformItems.length
-      ? [
-          {
-            heading: "Platforms",
-            links: [
-              ...platformItems,
-              { label: "Multi-cloud overview", href: "/cloud-platforms", descriptor: "How we choose, combine and govern platforms" },
-            ],
-          },
-        ]
-      : undefined,
+    columns: [
+      { heading: "Public cloud", links: named.slice(0, 5) },
+      {
+        heading: "Private & hybrid",
+        links: [
+          ...named.slice(5),
+          { label: "Multi-cloud overview", href: "/cloud-platforms", descriptor: "How we choose, combine and govern platforms" },
+        ],
+      },
+    ],
     // 04 §8.3: partner badges go here only for statuses actually held (V-01). Until then, this fallback.
     feature: p.services.some((sv) => sv.slug === "cloud-consulting")
       ? {
@@ -124,7 +154,7 @@ export const headerNav = (options?: NavOptions): NavItem[] => {
 
   const compliance = p.services.find((s) => s.slug === "compliance");
   if (compliance) {
-    const frameworkItems = frameworkLinks(p);
+    const fw = namedFrameworkLinks(p);
     const governance: NavColumn = {
       heading: "Governance & Readiness",
       links: compliance.capabilities
@@ -135,7 +165,11 @@ export const headerNav = (options?: NavOptions): NavItem[] => {
       id: "compliance",
       label: "Compliance",
       href: "/compliance",
-      columns: [...(frameworkItems.length ? [{ heading: "Frameworks", links: frameworkItems }] : []), governance],
+      columns: [
+        { heading: "Security frameworks", links: fw.filter((l) => SECURITY_FRAMEWORKS.includes(l.label)) },
+        { heading: "Industry & privacy", links: fw.filter((l) => !SECURITY_FRAMEWORKS.includes(l.label)) },
+        governance,
+      ],
       feature: { label: "Our role", text: BOUNDARY_STATEMENT, href: "/compliance#boundaries" },
       footerLink: { label: "View all compliance services", href: "/compliance" },
     });

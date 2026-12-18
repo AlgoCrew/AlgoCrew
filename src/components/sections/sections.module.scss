@@ -157,7 +157,8 @@
   > p { margin: 0; @include mono(var(--text-label), 0.08em); color: var(--brand); text-transform: uppercase; }
   ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
   li > a, li:not(:has(a)) { height: 100%; }
-  li { margin: 0; padding: 0; }
+  li { margin: 0; padding: 0; scroll-margin-top: 120px; }
+  li:target > a, li:target:not(:has(a)) { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent); }
   li > a, li:not(:has(a)) {
     display: grid;
     gap: 2px;
@@ -188,6 +189,7 @@
     color: var(--dark-ink);
   }
   span { color: var(--dark-ink-2); }
+  li:target > a, li:target:not(:has(a)) { border-color: var(--sky); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sky) 30%, transparent); }
 }
 
 .quick {

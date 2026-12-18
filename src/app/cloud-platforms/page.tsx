@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd, canonical, serviceSchema } from "@/components/seo/JsonLd";
-import { PageHero } from "@/components/sections";
+import { PageHero, PlatformList } from "@/components/sections";
 import { Button, ButtonRow, Card, CtaBlock, Grid, Ledger, LedgerRow, Page, Section, SectionHead, TextLink } from "@/components/ui";
 import { sentenceList } from "@/resources/gating";
 import { isServiceHrefLive, serviceTitleForHref } from "@/resources/pillars";
@@ -62,6 +62,11 @@ export default function CloudPlatformsPage() {
           </Grid>
         </Section>
       )}
+
+      <Section tone="dark" id="clouds">
+        <SectionHead eyebrow="Where we deliver" title="Public, private and on-premises clouds." />
+        <PlatformList />
+      </Section>
 
       <Section tone="soft" id="method">
         <SectionHead

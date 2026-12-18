@@ -1410,6 +1410,212 @@ const extraPosts: BlogPost[] = [
 
 blogPosts.push(...extraPosts);
 
+/* Current posts, December 2026. Facts are limited to what the linked sources state; each post ends with its sources. */
+const AUTHOR = { name: "AlgoCrew engineering", role: "Cloud, DevOps and security team", initials: "AC", color: "#2563eb" };
+const latestPosts: BlogPost[] = [
+  {
+    slug: "hcp-terraform-incident-december-2026",
+    title: "The HCP Terraform Incident: What Happened and What to Check Now",
+    excerpt:
+      "HashiCorp suspended HCP Terraform on 9 December after unauthorized access that began in its CI systems. Service is back. Here is what HashiCorp has said, what it has not, and the checks we are running for clients.",
+    metaTitle: "HCP Terraform Incident (Dec 2026): What to Check",
+    metaDescription: "HashiCorp suspended HCP Terraform on 9 Dec 2026 after unauthorized access. What the bulletin says, and the checks to run before audit logs expire.",
+    category: "Security",
+    tags: ["Terraform", "Incident Response", "Supply Chain", "Credentials"],
+    date: "2026-12-17",
+    readTime: 6,
+    featured: true,
+    author: AUTHOR,
+    coverGradient: "linear-gradient(135deg, #0b1220 0%, #2563eb 100%)",
+    accent: "#2563eb",
+    body: `
+      <p>On 9 December 2026 HashiCorp disclosed unauthorized access within the HCP Terraform environment and suspended the service. For teams that run their infrastructure through HCP Terraform, that meant no plans, no applies and a lot of questions. Service was fully restored on 15 December. This post summarizes what HashiCorp's security bulletin (HCSEC-2026-64) says, separates it from what has been repeated elsewhere, and lists the checks we recommend while the audit logs are still available.</p>
+
+      <h2>The timeline, as HashiCorp states it</h2>
+      <ul>
+        <li><strong>5 December:</strong> HashiCorp detected malicious activity in its internal CI systems. Internal automation credentials were exposed through that activity.</li>
+        <li><strong>9 December:</strong> HashiCorp disclosed unauthorized access within the HCP Terraform environment and suspended the service.</li>
+        <li><strong>15 December, 05:33 UTC:</strong> HashiCorp reported that HCP Terraform was fully restored. Auto-apply was turned off on all runs and workspaces, and customers have to re-enable it themselves.</li>
+        <li><strong>17 December:</strong> HashiCorp reported potential malicious use of customer API tokens within a small subset of customer organizations, said it had found no evidence that customer data within the platform was accessed, and noted that HCP Terraform does not store customer API tokens.</li>
+      </ul>
+      <p>HashiCorp also rotated all cloud access credentials within its own HCP Terraform environment. The bulletin does not say that customer state files, variables or cloud credentials were exposed. Some early roundups claimed they were. As of 17 December, the vendor's own text does not support that, so we would not plan around it, but we would not ignore the possibility either.</p>
+
+      <h2>What to check this week</h2>
+      <p>HashiCorp asked customers in the affected subset to investigate their own API token use, review activity against the indicators of compromise in the bulletin, and pin their Terraform dependencies. Beyond that, these are the checks we are running for clients. They are our recommendations, not HashiCorp's.</p>
+      <ol>
+        <li><strong>Pull the audit trail before 28 December.</strong> HashiCorp retains audit logs from 26 November through 28 December 2026. Standard and Premium organizations can export them through the Audit trails API. Export them now, even if you have no reason to think you are affected; after that date the evidence is gone.</li>
+        <li><strong>Look for API activity you cannot explain.</strong> Runs, variable changes, new team or user tokens, and workspace setting changes between late November and mid-December are the ones to explain line by line.</li>
+        <li><strong>Re-enable auto-apply deliberately.</strong> It was turned off everywhere. Turn it back on workspace by workspace, starting with the ones where an unreviewed apply would hurt least, rather than in one sweep.</li>
+        <li><strong>Rotate tokens as a precaution.</strong> HashiCorp has not told customers to rotate, but team and user API tokens are cheap to replace and expensive to leave in doubt. Do it in a planned window, after the audit export.</li>
+        <li><strong>Review what your workspaces could reach.</strong> If a workspace holds long-lived cloud keys in variables, this incident is a good reason to move it to short-lived, workload-identity credentials (OIDC dynamic credentials for AWS, Azure and Google Cloud), so a stolen token cannot become a standing cloud credential.</li>
+      </ol>
+
+      <h2>The lesson is not "self-host everything"</h2>
+      <p>Every infrastructure pipeline is a high-value target: whoever can run an apply can change your cloud. The question is not whether your Terraform runs on a vendor platform or your own runners, it is how much a single stolen credential can do. Short-lived cloud credentials, plan review before apply in production, pinned providers and modules, and audit logs you export and keep yourself all limit that blast radius wherever the runs happen.</p>
+      <p>If you want a second pair of eyes on your HCP Terraform audit export or your workspace credentials, <a href="/contact">talk to us</a>.</p>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-17-2026/78844" rel="noopener" target="_blank">HashiCorp, HCSEC-2026-64 security update (updated 17 December 2026)</a></li>
+        <li><a href="https://status.hashicorp.com" rel="noopener" target="_blank">HashiCorp status page</a></li>
+      </ul>
+    `,
+  },
+  {
+    slug: "aws-reinvent-2026-security-governance",
+    title: "re:Invent 2026: The Security and Governance Launches Worth Your Attention",
+    excerpt:
+      "Most of re:Invent 2026 was about AI agents. The security story was about keeping those agents inside the lines: agent identity, automated guardrails, spending limits and continuous security testing. Here is what was announced and what is still preview.",
+    metaTitle: "re:Invent 2026 Security & Governance Launches",
+    metaDescription: "AWS re:Invent 2026 security news: Continuum, Greenlight, IAM for agents, Bedrock Gateway limits and AWS Assurance. What was announced and what is preview.",
+    category: "Security",
+    tags: ["AWS", "re:Invent", "AI Agents", "Governance", "IAM"],
+    date: "2026-12-10",
+    readTime: 6,
+    author: AUTHOR,
+    coverGradient: "linear-gradient(135deg, #0b1220 0%, #f59e0b 100%)",
+    accent: "#f59e0b",
+    body: `
+      <p>re:Invent 2026 took place in Las Vegas in early December, with more than 60,000 customers and partners according to coverage of the event. Unsurprisingly, AI agents dominated. The useful security news sits underneath that: as agents start to act on cloud accounts, AWS is building the controls that say who an agent is, what it may do and what it may spend. This is a summary of the announcements, with a clear line between what is generally available and what is preview.</p>
+
+      <h2>AWS Continuum gets three new capabilities</h2>
+      <p>AWS describes Continuum as its autonomous security service that continuously discovers, prioritizes, validates and remediates security risks. At re:Invent it gained three capabilities: Continuum for agents, Continuum for threats, and a software supply chain capability. Based on AWS's own announcement pages, the agents and threats capabilities are in gated preview, while Continuum's penetration testing is generally available.</p>
+      <p><strong>Our take:</strong> continuous validation is the right direction. Treat findings as input to your existing remediation process with owners and deadlines, not as a replacement for it.</p>
+
+      <h2>AWS Greenlight: deterministic rules for agents</h2>
+      <p>Greenlight is an automated reasoning service that keeps agents within bounds. Teams write rules in natural language, and Greenlight turns them into deterministic rules enforced outside the agent itself. It is in preview.</p>
+      <p><strong>Our take:</strong> enforcing policy outside the model is the important part. Prompts are not controls. A rule the agent cannot talk its way around is.</p>
+
+      <h2>Identity and spending controls for agents</h2>
+      <ul>
+        <li><strong>AWS IAM for agents</strong> was announced, giving agents their own workload identity, with EKS support in preview. Separate identities mean an agent's actions can be attributed and its permissions scoped like any other workload, instead of borrowing a human's role.</li>
+        <li><strong>Amazon Bedrock Gateway</strong> lets you set a dollar spending limit per user, group or IAM role. Requests stop when the limit is reached, and every change is recorded in AWS CloudTrail. It is in gated preview.</li>
+      </ul>
+
+      <h2>Compliance and resilience</h2>
+      <ul>
+        <li><strong>AWS Assurance</strong> was announced for continuous compliance evidence. AWS's announcement lists it by name; check the service page for the frameworks it covers before you plan around it.</li>
+        <li><strong>AWS Backup</strong> now extends to on-premises and self-managed workloads, which matters for hybrid estates that want one backup policy and one place to prove restores.</li>
+      </ul>
+
+      <h2>What we would do now</h2>
+      <ol>
+        <li>Inventory any agents already acting on your accounts, and which human or service role each one is borrowing.</li>
+        <li>Give each agent its own identity and the narrowest permissions it needs, and make sure its actions land in CloudTrail.</li>
+        <li>Put hard limits, in spend and in scope, outside the agent.</li>
+        <li>Pilot preview services in a sandbox account, not production, and only adopt them for evidence your assessor will rely on once they are generally available.</li>
+      </ol>
+      <p>If you are planning agent workloads on AWS and want the identity and guardrail design right from the start, <a href="/contact">talk to us</a>.</p>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" rel="noopener" target="_blank">Amazon, AWS re:Invent 2026 news briefing</a></li>
+        <li><a href="https://www.aboutamazon.com/news/aws/aws-continuum-end-to-end-security-ai-agents" rel="noopener" target="_blank">Amazon, AWS Continuum announcement</a></li>
+        <li><a href="https://itbrief.news/story/aws-unveils-ai-security-governance-tools-at-re-invent" rel="noopener" target="_blank">IT Brief, AWS unveils AI security and governance tools at re:Invent</a></li>
+      </ul>
+    `,
+  },
+  {
+    slug: "npm-supply-chain-attacks-2026",
+    title: "npm in 2026: A Year of Supply Chain Attacks, and What to Change in Your Pipeline",
+    excerpt:
+      "From axios in March to self-propagating worms and payloads that run on import, 2026 was the year npm attacks went after cloud credentials at scale. What happened, what npm changed, and the pipeline changes that actually help.",
+    metaTitle: "npm Supply Chain Attacks 2026: What to Change",
+    metaDescription: "2026 npm attacks stole AWS, Azure, GCP and CI secrets at scale. The incidents, npm's platform changes, and the pipeline controls that limit the damage.",
+    category: "DevOps",
+    tags: ["Supply Chain", "npm", "CI/CD", "DevSecOps", "Secrets"],
+    date: "2026-12-03",
+    readTime: 7,
+    author: AUTHOR,
+    coverGradient: "linear-gradient(135deg, #0b1220 0%, #10b981 100%)",
+    accent: "#10b981",
+    body: `
+      <p>2026 was a hard year for the JavaScript ecosystem. Attackers did not just publish lookalike packages and wait. They took over maintainer accounts and publishing tokens, pushed malicious versions of packages that millions of builds depend on, and wrote payloads designed to harvest cloud and CI credentials the moment they ran. For cloud teams, the lesson is simple: your build is part of your attack surface, and anything it can reach, an attacker can reach.</p>
+
+      <h2>The incidents that defined the year</h2>
+      <ul>
+        <li><strong>axios, 31 March:</strong> versions 1.14.1 and 0.30.4 pulled in a malicious dependency and were live for roughly three hours before being removed.</li>
+        <li><strong>Mini Shai-Hulud, from 29 April:</strong> a self-propagating worm that hit SAP's <code>@cap-js</code> packages among others, harvested npm and CI credentials, and republished itself through the packages its victims could publish.</li>
+        <li><strong>TanStack, 11 May:</strong> 84 malicious artifacts across 42 <code>@tanstack/*</code> packages in about six minutes, tracked as CVE-2026-45321 and added to CISA's Known Exploited Vulnerabilities catalog.</li>
+        <li><strong>@antv, 19 May:</strong> 639 malicious versions across 323 packages in about an hour.</li>
+        <li><strong>Typosquats aimed at cloud secrets, late May:</strong> Microsoft documented 14 packages imitating OpenSearch and Elastic names that went after AWS credentials, Secrets Manager across more than 16 regions, HashiCorp Vault tokens, GitHub Actions secrets and npm tokens.</li>
+        <li><strong>Red Hat namespace, late May to 1 June:</strong> at least 32 packages under <code>@redhat-cloud-services</code> were trojanized after a developer account was compromised.</li>
+        <li><strong>AsyncAPI, 14 July:</strong> five trojanized packages whose payload ran on import, not on install.</li>
+        <li><strong>August:</strong> a campaign touching more than 400 packages, including widely used caching libraries such as <code>keyv</code> and <code>cache-manager</code>.</li>
+      </ul>
+      <p>The targets were consistent: GitHub and npm tokens, SSH keys, AWS, Azure and Google Cloud credentials, Kubernetes tokens and Vault tokens. At least one payload included a "dead man's switch" that deleted the user's home directory if the stolen GitHub token was revoked, which turns incident response into a sequencing problem.</p>
+
+      <h2>What npm changed</h2>
+      <p>The registry responded through the year. As reported by industry trackers: staged publishing became generally available in May; npm v12, generally available from 8 July, no longer runs dependency install scripts, git or remote-URL dependencies unless they are allowed; publish-time malware scanning started on 28 July; and granular tokens that bypass two-factor authentication were restricted at the end of July. These are real improvements. They do not stop a payload that runs on import, and they do not help if your pipeline still runs an older client.</p>
+
+      <h2>What to change in your pipeline</h2>
+      <ol>
+        <li><strong>Assume the build can be compromised, and starve it.</strong> CI jobs that install dependencies should not hold long-lived cloud keys. Use short-lived, OIDC-federated credentials scoped to the one job that deploys, and keep the install-and-test stage free of production secrets.</li>
+        <li><strong>Lock and verify.</strong> Commit lockfiles, install with <code>npm ci</code>, and refuse unreviewed version changes. A cooldown before adopting brand-new releases would have avoided most of the incidents above, which were caught within hours.</li>
+        <li><strong>Run a current npm client</strong> so install scripts are off by default, and allow them only for the packages that need them.</li>
+        <li><strong>Protect publishing.</strong> If you publish packages, use trusted publishing or staged publishing, require two-factor authentication, and remove standing publish tokens from developer laptops and CI.</li>
+        <li><strong>Watch egress from CI.</strong> Build runners rarely need to reach arbitrary hosts. Restricting outbound traffic turns credential theft from silent into blocked and logged.</li>
+        <li><strong>Plan revocation before you need it.</strong> Know which tokens a build could reach and in what order to revoke them, so a payload with a revocation trigger does not catch you mid-response.</li>
+      </ol>
+      <p>Supply chain security is mostly unglamorous pipeline hygiene, done consistently. If you want your CI/CD reviewed with that lens, <a href="/services/devsecops">see how we build secure pipelines</a> or <a href="/contact">talk to us</a>.</p>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/" rel="noopener" target="_blank">Unit 42, The npm threat landscape (updated 15 July 2026)</a></li>
+        <li><a href="https://www.microsoft.com/en-us/security/blog/2026/05/28/typosquatted-npm-packages-used-steal-cloud-ci-cd-secrets/" rel="noopener" target="_blank">Microsoft Security, Typosquatted npm packages used to steal cloud and CI/CD secrets (28 May 2026)</a></li>
+        <li><a href="https://brco.dev/insights/updates/npm-supply-chain-attacks-2026/" rel="noopener" target="_blank">npm supply chain attacks in 2026: what teams should change (October 2026)</a></li>
+      </ul>
+    `,
+  },
+  {
+    slug: "compliance-what-is-in-force-end-of-2026",
+    title: "Compliance at the End of 2026: What Is Actually in Force",
+    excerpt:
+      "PCI DSS 4.0.1 and DORA are being enforced, NIS2 is in force in most of the EU but not all of it, and the HIPAA Security Rule update is still a proposal. A plain status check for cloud teams planning 2027.",
+    metaTitle: "Compliance Status End of 2026: PCI, DORA, NIS2, HIPAA",
+    metaDescription: "Where PCI DSS 4.0.1, DORA, NIS2 and the HIPAA Security Rule update stand at the end of 2026, and what cloud teams should prioritize for 2027.",
+    category: "Compliance",
+    tags: ["PCI DSS", "DORA", "NIS2", "HIPAA", "Compliance"],
+    date: "2026-11-26",
+    readTime: 6,
+    author: AUTHOR,
+    coverGradient: "linear-gradient(135deg, #0b1220 0%, #7c3aed 100%)",
+    accent: "#7c3aed",
+    body: `
+      <p>Planning a compliance roadmap means separating what is law, what is a standard you have agreed to, and what is still a proposal. Vendor marketing blurs those lines. Here is where the frameworks our clients ask about most stand at the end of 2026, with the caveat that this is a technical summary, not legal advice: confirm what applies to you with your assessor or counsel.</p>
+
+      <h2>PCI DSS: v4.0.1, fully in effect</h2>
+      <p>PCI DSS v4.0.1 is the active version; v4.0 was retired at the end of 2024. The 51 future-dated requirements introduced in v4 became mandatory on 31 March 2025, so there is no remaining grace period. For cloud environments the requirements that most often need engineering work are the ones around authentication, payment page script integrity, and targeted risk analyses that justify how often you perform a control.</p>
+
+      <h2>DORA: applied since January 2025, now enforced</h2>
+      <p>The EU Digital Operational Resilience Act has applied to financial entities since 17 January 2025. 2026 brought enforcement: reporting includes a fine by Austria's financial regulator in July 2026 for late incident reporting. For cloud teams, DORA work is concrete: incident classification and reporting timelines, resilience testing, and a register of ICT third-party providers, including your cloud providers.</p>
+
+      <h2>NIS2: in force in most member states, not all</h2>
+      <p>NIS2 depends on national laws, and transposition is still incomplete. In July 2026 the European Commission referred Ireland, Spain, France and the Netherlands to the Court of Justice of the EU over transposition; the Netherlands and Austria have since brought national laws into force. If you operate across several EU countries, expect different registration duties, supervisors and timelines per country, and build one control set that satisfies the strictest of them.</p>
+
+      <h2>HIPAA Security Rule: still a proposal</h2>
+      <p>The proposed update to the HIPAA Security Rule was published on 6 January 2025 and has not been finalized. The federal regulatory agenda has moved its projected final action to July 2027. Until then, the existing Security Rule is what applies. Much of the proposal, such as asset inventories, regular vulnerability scanning, penetration testing and multi-factor authentication, is good practice anyway, so building it now is not wasted effort; just do not describe it to anyone as a current legal requirement.</p>
+
+      <h2>What to prioritize for 2027</h2>
+      <ol>
+        <li><strong>Map once, evidence many times.</strong> Access control, encryption, logging and tested recovery show up in every one of these frameworks. Implement each as a shared control and map it to every requirement it supports.</li>
+        <li><strong>Make evidence continuous.</strong> Assessors increasingly expect dated, system-generated evidence rather than screenshots collected the month before the audit.</li>
+        <li><strong>Treat incident reporting as an engineering problem.</strong> DORA and NIS2 deadlines are measured in hours. That only works if detection, classification and escalation are already wired up.</li>
+        <li><strong>Know your third parties.</strong> Cloud providers, CI platforms and SaaS tools are all in scope for operational resilience, as the year's supply chain incidents showed.</li>
+      </ol>
+      <p>We implement and evidence technical controls; certification, attestation and legal interpretation are the role of your auditor, assessor or counsel. If you want help turning these requirements into controls on your cloud, <a href="/compliance">see our compliance work</a> or <a href="/contact">talk to us</a>.</p>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.pcisecuritystandards.org" rel="noopener" target="_blank">PCI Security Standards Council</a></li>
+        <li><a href="https://socprime.com/blog/regulatory-detection-obligations-dora-nis2-pci-dss-4-0-sec/" rel="noopener" target="_blank">SOC Prime, Detection obligations under DORA, NIS2, PCI DSS 4.0 and SEC rules (September 2026)</a></li>
+        <li><a href="https://www.syncplify.com/blog/the-compliance-deadlines-that-moved" rel="noopener" target="_blank">Syncplify, The compliance deadlines that moved (reviewed November 2026)</a></li>
+      </ul>
+    `,
+  },
+];
+blogPosts.push(...latestPosts);
+
 export function getPost(slug: string) {
   return blogPosts.find(p => p.slug === slug) ?? null;
 }

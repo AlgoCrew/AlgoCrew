@@ -43,11 +43,11 @@ export const metadata: Metadata = {
  */
 const SHOW_SECONDARY = false;
 
-const INSIGHTS = ["supply-chain-security-software", "zero-trust-security-architecture-guide", "terraform-infrastructure-as-code-patterns"];
+const INSIGHTS = ["npm-supply-chain-attacks-2026", "hcp-terraform-incident-december-2026", "aws-reinvent-2026-security-governance"];
 const INSIGHT_CATEGORY: Record<string, string> = {
-  "supply-chain-security-software": "DevOps & DevSecOps",
-  "zero-trust-security-architecture-guide": "Cloud Security",
-  "terraform-infrastructure-as-code-patterns": "Cloud Engineering",
+  "npm-supply-chain-attacks-2026": "DevOps & DevSecOps",
+  "hcp-terraform-incident-december-2026": "Cloud Security",
+  "aws-reinvent-2026-security-governance": "Cloud Security",
 };
 
 export default function HomePage() {

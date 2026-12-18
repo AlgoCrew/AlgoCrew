@@ -64,6 +64,23 @@ const sections = (
  * product names) are re-checked at copy freeze (docs/website-transformation/13, R-23).
  * Answers that depend on an unverified business practice are left out, not softened.
  */
+/**
+ * Platforms named on the site (owner request, 2026-12-18). A name is not a platform page:
+ * those stay gated in gating.ts until delivery is confirmed.
+ */
+export const PLATFORM_NAMES = [
+  { name: "AWS", scope: "Amazon Web Services", slug: "aws" },
+  { name: "Microsoft Azure", scope: "Azure and Microsoft cloud", slug: "azure" },
+  { name: "Google Cloud", scope: "Google Cloud Platform", slug: "google-cloud" },
+  { name: "Oracle Cloud", scope: "Oracle Cloud Infrastructure" },
+  { name: "IBM Cloud", scope: "IBM Cloud and Red Hat" },
+  { name: "On-premises", scope: "Your own data centers" },
+  { name: "Private cloud", scope: "Dedicated and hosted private clouds" },
+] as const satisfies readonly { name: string; scope: string; slug?: PlatformId }[];
+
+/** In-page anchor for a named platform or framework, e.g. "Oracle Cloud" -> "oracle-cloud". */
+export const nameAnchor = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 export const platforms: Platform[] = [
   {
     slug: "azure",
