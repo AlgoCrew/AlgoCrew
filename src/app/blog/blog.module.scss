@@ -216,21 +216,32 @@
 .tocList { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
 
 .tocItem {
-  font-size: 13px; font-weight: 500; color: var(--text-muted);
-  line-height: 1.4; cursor: default; padding: 4px 0;
+  font-size: 13px; font-weight: 500;
+  line-height: 1.4; padding: 0;
   border-bottom: 1px solid var(--border-subtle);
   &:last-child { border-bottom: none; }
+  a {
+    display: block; padding: 8px 0; color: var(--text-muted); text-decoration: none;
+    &:hover { color: var(--brand); }
+    &:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+  }
 }
 
+/* Matches the site's outline button. */
 .shareBtn {
   display: flex; align-items: center; justify-content: center; gap: 8px;
-  width: 100%; padding: 11px; border-radius: 100px;
-  background: linear-gradient(135deg, #06c8e8 0%, #2563eb 100%);
-  color: #04121a; -webkit-text-fill-color: #04121a;
-  font-size: 13px; font-weight: 800; border: none; cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-  &:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(6,200,232,0.3); }
+  width: 100%; min-height: 44px; padding: 10px 16px; border-radius: var(--radius);
+  background: var(--bg); color: var(--ink);
+  border: 1px solid var(--line-control);
+  font: 600 var(--text-small)/1.2 var(--font-sans); cursor: pointer;
+  transition: border-color var(--dur-1), color var(--dur-1);
+  &:hover { border-color: var(--brand); color: var(--brand); }
+  &:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
 }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* The sidebar CTA spans the card. */
+.sideCard > a:last-child { width: 100%; justify-content: center; }
+.article h2 { scroll-margin-top: 96px; }
 
 .sideTagList { display: flex; flex-wrap: wrap; gap: 6px; }
 

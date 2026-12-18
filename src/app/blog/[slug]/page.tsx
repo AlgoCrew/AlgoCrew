@@ -4,7 +4,7 @@ import Link from "next/link";
 import { baseURL } from "@/resources";
 import { blogPosts, getPost, getRelated } from "@/resources/blog";
 import { isHiddenPost, isRetiredPost } from "@/resources/routeMigration";
-import { CtaBlock, Section } from "@/components/ui";
+import { Button, CtaBlock, Section } from "@/components/ui";
 import { ShareButton } from "./ShareButton";
 import styles from "../blog.module.scss";
 
@@ -41,6 +41,9 @@ function extractHeadings(html: string) {
   const matches = [...html.matchAll(/<h2>(.*?)<\/h2>/g)];
   return matches.map(m => m[1]);
 }
+/** Anchor id for a heading, so the sidebar contents can link to it. */
+const headingId = (h: string) => h.replace(/<[^>]+>/g, "").toLowerCase().replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const withHeadingIds = (html: string) => html.replace(/<h2>(.*?)<\/h2>/g, (_, h: string) => `<h2 id="${headingId(h)}">${h}</h2>`);
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -144,7 +147,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         {/* Article */}
         <article
           className={styles.article}
-          dangerouslySetInnerHTML={{ __html: post.body }}
+          dangerouslySetInnerHTML={{ __html: withHeadingIds(post.body) }}
         />
 
         {/* Sidebar */}
@@ -155,7 +158,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <p className={styles.sideCardTitle}>In this article</p>
               <ul className={styles.tocList}>
                 {headings.map(h => (
-                  <li key={h} className={styles.tocItem}>{h}</li>
+                  <li key={h} className={styles.tocItem}>
+                    <a href={`#${headingId(h)}`} dangerouslySetInnerHTML={{ __html: h }} />
+                  </li>
                 ))}
               </ul>
             </div>
@@ -180,15 +185,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <p style={{ fontSize: 13, color: "var(--text-muted)", lineHeight: 1.65, margin: "0 0 14px" }}>
               Cloud engineering, DevSecOps, security and compliance.
             </p>
-            <Link href="/contact" style={{
-              display: "block", textAlign: "center",
-              padding: "10px 0", borderRadius: 100,
-              background: "linear-gradient(135deg, #06c8e8 0%, #2563eb 100%)",
-              color: "#04121a", WebkitTextFillColor: "#04121a",
-              fontSize: 13, fontWeight: 800, textDecoration: "none",
-            }}>
-              Discuss Your Cloud Strategy →
-            </Link>
+            <Button href="/contact" arrow>
+              Discuss Your Cloud Strategy
+            </Button>
           </div>
 
         </aside>
