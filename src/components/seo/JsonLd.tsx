@@ -37,6 +37,10 @@ export const organizationSchema = () =>
     address: site.city ? { "@type": "PostalAddress", addressLocality: site.city } : undefined,
     email: site.email,
     telephone: site.phone,
+    contactPoint: site.email
+      ? { "@type": "ContactPoint", contactType: "sales", email: site.email, telephone: site.phone, url: `${baseURL}/contact`, availableLanguage: "English" }
+      : undefined,
+    knowsAbout: ["Cloud consulting", "Cloud migration", "DevOps", "DevSecOps", "Cloud security", "Compliance readiness", "Managed cloud services"],
     foundingDate: site.foundingYear ? String(site.foundingYear) : undefined,
     sameAs: Object.values(site.social),
   });

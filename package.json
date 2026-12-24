@@ -10,7 +10,8 @@
     "test:checks": "node --test --experimental-strip-types --no-warnings scripts/*.test.mjs",
     "check:tokens": "node scripts/site-checks.mjs tokens",
     "check:links": "node scripts/site-checks.mjs links",
-    "check:sitemap": "node scripts/site-checks.mjs sitemap"
+    "check:sitemap": "node scripts/site-checks.mjs sitemap",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",

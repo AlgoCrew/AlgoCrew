@@ -78,9 +78,12 @@ export async function generateMetadata() {
       apple: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     },
     manifest: "/manifest.json",
+    // Search console ownership tokens, set in Vercel env vars (the HTML-tag method of each console).
     verification: {
-      // Add your Google Search Console verification token here after verifying
-      // google: "YOUR_GOOGLE_SITE_VERIFICATION_TOKEN",
+      google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+      other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+        ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+        : undefined,
     },
   };
 }
@@ -117,6 +120,10 @@ export default async function RootLayout({
     >
       <head>
         {/* Fonts are self-hosted via next/font/google — no Google Fonts CDN requests needed */}
+
+        {/* In the head itself: a page's own `alternates` would replace a metadata entry. */}
+        <link rel="alternate" type="application/rss+xml" title="AlgoCrew Insights" href={`${baseURL}/blog/rss.xml`} />
+        <link rel="alternate" type="text/plain" title="LLM summary" href={`${baseURL}/llms.txt`} />
 
         {/* Organization (verified facts only, src/resources/site.ts) and WebSite */}
         <JsonLd data={organizationSchema()} />
