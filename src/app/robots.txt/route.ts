@@ -4,13 +4,13 @@ export const dynamic = "force-static";
 
 /**
  * robots.txt as text, so it can carry Cloudflare's Content-Signal line (contentsignals.org),
- * which Next's MetadataRoute.Robots cannot express. AI search and answer bots are allowed;
- * ai-train is left out (no preference stated) until the business decides.
+ * which Next's MetadataRoute.Robots cannot express. AI may use pages for search results,
+ * answers and training (training allowed by the business, Dec 2026).
  * Server internals stay out; Open Graph images under /api/og/ stay fetchable (05 §3).
  */
 export function GET() {
   const body = `User-agent: *
-Content-Signal: search=yes, ai-input=yes
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Allow: /api/og/
 Disallow: /api/
