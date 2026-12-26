@@ -1,75 +1,103 @@
-import type { ReactNode } from "react";
-import { HeroScene } from "@/components/diagrams/HeroScene";
-import { Eyebrow, Heading, Lead } from "@/components/ui";
+import type { CSSProperties, ReactNode } from "react";
+import { Heading, Lead } from "@/components/ui";
+import ui from "@/components/ui/ui.module.scss";
+import { site } from "@/resources/site";
+import { HeroSlider } from "./HeroSlider";
 import s from "./home.module.scss";
 
 /**
- * Homepage hero (prototype: index.html section 1): display heading, lead, actions and the
- * layered-infrastructure visual. The CSS stack is the server-rendered visual and remains the
- * fallback when the WebGL scene (roadmap T9.01) is not shown.
+ * Homepage hero (docs/website-transformation/18-hero-upgrade-plan.md): full-screen photos (the
+ * founder first), each with its own headline and three facts, and one action. `data-hero` makes the site header clear over the photos.
+ * Scrolling moves through the photos.
+ * Photos 2 and 3 are generated places, never people: no invented team.
  */
 export function HomeHero({
-  eyebrow,
   title,
   lead,
   actions,
-  platformNames,
+  practiceCount,
 }: {
-  eyebrow: string;
   title: string;
   lead: ReactNode;
   actions: ReactNode;
-  /** Short names of verified platforms; with none, the layer label names no vendor. */
-  platformNames: readonly string[];
+  practiceCount: number;
 }) {
+  const { founder } = site;
+  const caption = [founder.name, founder.title, site.brand].filter(Boolean).join(", ");
+  // Slides 2 and 3 only name work described on the live practice pages (pillars.ts).
+  const slides = [
+    {
+      src: founder.heroPhoto,
+      alt: founder.name ? caption : `The founder of ${site.brand}`,
+      caption,
+      word: "DevSecOps",
+      title,
+      lead,
+      facts: [
+        { value: site.foundingYear, label: "Working\nsince" },
+        { value: practiceCount, label: "Practices, one\naccountable team" },
+        { value: site.responseTime && 1, label: "Business day\nto reply" },
+      ].filter((f) => f.value),
+    },
+    {
+      src: "/images/hero/secure-rack.webp",
+      alt: "",
+      word: "Zero Trust",
+      title: "Zero Trust Security in Every Pipeline.",
+      lead: "Least-privilege identities, signed artifacts and policy as code, checked before anything reaches production.",
+      facts: [
+        { value: "IAM", label: "Time-bound\naccess" },
+        { value: "SBOM", label: "For every\nbuild" },
+        { value: "IaC", label: "Scanned\nbefore deploy" },
+      ],
+    },
+    {
+      src: "/images/hero/scale-city.webp",
+      alt: "",
+      word: "Kubernetes",
+      title: "Kubernetes Platforms Built to Scale.",
+      lead: "Hardened clusters, infrastructure as code and paved paths, so a team can ship a new service without opening a ticket.",
+      facts: [
+        { value: "K8s", label: "Hardened\nclusters" },
+        { value: "IaC", label: "Environments\nin code" },
+        { value: "CI/CD", label: "Security\nbuilt in" },
+      ],
+    },
+  ];
+  const layer = (i: number) => ({ "--i": i }) as CSSProperties;
+
   return (
-    <div className={s.hero}>
-      <div className={s.heroInner}>
-        <div className={s.heroCopy}>
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <Heading as="h1" size="display">
-            {title}
-          </Heading>
-          <Lead>{lead}</Lead>
-          {actions}
-        </div>
-        <figure className={s.visual}>
-          <HeroScene
-            fallback={
-              <div className={s.stage} data-ambient>
-                <div className={s.stack}>
-                  {[0, 1, 2].map((plane) => (
-                    <div key={plane} className={s.plane}>
-                      <b />
-                      <b />
-                      <b />
+    <div className={s.heroTrack}>
+      <div className={`${ui.dark} ${s.hero}`} data-hero>
+        <HeroSlider slides={slides.map(({ src, alt, word, caption }) => ({ src, alt, word, caption }))} />
+        <div className={s.heroInner}>
+          <div className={s.heroCopy}>
+            {/* Every slide's copy stays in the page for search engines and screen readers; CSS shows one. */}
+            <div className={s.heroStack}>
+              {slides.map((slide, i) => (
+                <div key={slide.word} className={s.heroLayer} style={layer(i)}>
+                  <Heading as={i === 0 ? "h1" : "h2"} size="display">
+                    {slide.title}
+                  </Heading>
+                  <Lead>{slide.lead}</Lead>
+                </div>
+              ))}
+            </div>
+            {actions}
+            <div className={`${s.heroStack} ${s.factStack}`}>
+              {slides.map((slide, i) => (
+                <dl key={slide.word} className={`${s.heroLayer} ${s.facts}`} style={layer(i)}>
+                  {slide.facts.map((f) => (
+                    <div key={f.label}>
+                      <dt>{f.label}</dt>
+                      <dd>{f.value}</dd>
                     </div>
                   ))}
-                </div>
-              </div>
-            }
-          />
-          <figcaption>
-            <ol className={s.layers} aria-label="What we build, top layer first">
-              <li>
-                <span>03</span> Workloads and delivery pipelines
-              </li>
-              <li>
-                <span>02</span> Platform, identity and network
-              </li>
-              <li>
-                <span>01</span> Cloud foundation{platformNames.length ? `: ${platformNames.join(" · ")}` : ""}
-              </li>
-              <li className={s.layerSecure}>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" />
-                  <path d="M9 12l2 2 4-4" />
-                </svg>
-                Security controls and evidence at every layer
-              </li>
-            </ol>
-          </figcaption>
-        </figure>
+                </dl>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

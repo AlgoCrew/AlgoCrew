@@ -42,7 +42,8 @@ export const organizationSchema = () =>
       : undefined,
     knowsAbout: ["Cloud consulting", "Cloud migration", "DevOps", "DevSecOps", "Cloud security", "Compliance readiness", "Managed cloud services"],
     foundingDate: site.foundingYear ? String(site.foundingYear) : undefined,
-    sameAs: Object.values(site.social),
+    // Profiles that describe the company but are not footer links (owner-edited 2026-12-24).
+    sameAs: [...Object.values(site.social), "https://www.crunchbase.com/organization/algocrew"],
   });
 
 export const breadcrumbSchema = (trail: readonly { label: string; href: string }[]) => ({

@@ -47,8 +47,8 @@ $header-height: 68px;
 }
 .header a.logo, .footer a.logo {
   display: inline-flex;
-  align-items: baseline;
-  gap: 2px;
+  align-items: center;
+  gap: 9px;
   font-weight: 650;
   font-size: 1.1875rem;
   letter-spacing: -0.03em;
@@ -56,11 +56,11 @@ $header-height: 68px;
   text-decoration: none;
   @include focus;
 
-  i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--brand);
+  svg {
+    flex: none;
+    // About 1.4x the 19px wordmark: the tile sits with the text instead of outweighing it.
+    width: 26px;
+    height: 26px;
   }
 }
 
@@ -74,6 +74,9 @@ $header-height: 68px;
   margin: 0;
   padding: 0;
   list-style: none;
+
+  // Once UI gives every li a 12px bottom margin, which pushed the links above the logo's centre line.
+  > li { margin-bottom: 0; }
 }
 // Top-level items are real links: without JavaScript they go to the hub page.
 .header a.top {
@@ -135,6 +138,29 @@ $header-height: 68px;
   display: none !important;
   @include bp.down(xl) { display: inline-flex !important; }
   @include bp.down(lg) { margin-left: auto; }
+}
+
+/*
+ * On the homepage the bar is clear with white text while it lies over the photo hero. HeroSlider.tsx sets
+ * data-past once the hero scrolls away, and the bar goes back to the white one every other page has.
+ * Without JavaScript it is white throughout. Menus stay light.
+ */
+:global(body:has([data-hero])) .header {
+  --wrap: clamp(1200px, 84vw, 1600px); // same width as the hero (home.module.scss)
+  transition: background-color var(--dur-2), border-color var(--dur-2);
+}
+@media (scripting: enabled) {
+:global(body:has([data-hero]:not([data-past]))) .header {
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom-color: color-mix(in srgb, var(--on-brand) 24%, transparent);
+
+  .logo, .top { color: var(--on-brand); }
+  .logo:focus-visible, .top:focus-visible, .cta:focus-visible, .burger:focus-visible { outline-color: var(--sky); }
+  .top:hover, .top[aria-expanded="true"] { color: var(--dark-ink); background: color-mix(in srgb, var(--dark-ink) 12%, transparent); }
+  .burger { background: transparent; border-color: var(--dark-ink-2); }
+  .burger span, .burger span::before { background: var(--dark-ink); }
+}
 }
 
 /* ---------- Mega menu panel ---------- */

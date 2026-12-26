@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { canonical } from "@/components/seo/JsonLd";
-import { PageHero, PracticeRows } from "@/components/sections";
+import { PageHero, PracticeRows, homeStyles } from "@/components/sections";
 import {
   BoundaryStatement, Button, ButtonRow, CtaBlock, DefinitionCard, LogoRow, Page, Section, SectionHead, Split, TextLink,
 } from "@/components/ui";
@@ -90,6 +91,20 @@ export default function AboutPage() {
           </Split>
         )}
       </Section>
+
+      {site.founder.name && (
+        <Section id="founder">
+          <Split>
+            <SectionHead eyebrow="Leadership" title={site.founder.name} lead={`${site.founder.title}, ${site.brand}`} />
+            <Image
+              className={homeStyles.founderPhoto}
+              {...site.founder.photo}
+              alt={`${site.founder.name}, ${site.founder.title}`}
+              sizes="(max-width: 767px) 90vw, 440px"
+            />
+          </Split>
+        </Section>
+      )}
 
       {facts.some((f) => f.value) && (
       <Section tone="soft" id="company">

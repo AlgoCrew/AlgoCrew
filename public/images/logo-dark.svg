@@ -1,18 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00cccc"/>
-      <stop offset="100%" stop-color="#0077ff"/>
-    </linearGradient>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B1120"/>
-      <stop offset="100%" stop-color="#0a0e1a"/>
-    </linearGradient>
-  </defs>
-  <!-- Dark rounded square background -->
-  <rect width="32" height="32" rx="8" fill="url(#bg)"/>
-  <!-- "A" letterform -->
-  <path d="M16 5L7 27h3.5l2-5h7l2 5H25L16 5zm0 6l2.5 7h-5L16 11z" fill="url(#g)"/>
-  <!-- Accent dot -->
-  <circle cx="25" cy="7" r="3" fill="url(#g)" opacity="0.9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="7.7 5.9 16.6 20.7">
+  <defs><mask id="m"><rect width="32" height="32" fill="#fff"/><circle cx="16" cy="15" r="1.85" fill="#000"/><path fill="#000" d="M12.7 27 14.9 20.3a1.15 1.15 0 0 1 2.2 0L19.3 27Z"/></mask></defs>
+  <path mask="url(#m)" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" d="M14.95 7h2.1l6.2 18.5H8.75Z"/>
+  <circle cx="16" cy="15" r="1.85" fill="#3b7bff"/>
 </svg>

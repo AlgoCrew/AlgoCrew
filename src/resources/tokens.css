@@ -21,7 +21,7 @@
   --cyan: #0891b2;         /* 3.7:1: diagrams only, never text */
   --on-brand: #ffffff;
 
-  /* Dark sections (not a theme): one per page plus the closing CTA */
+  /* Dark sections (not a theme): one per page plus the closing CTA; the homepage also has its hero */
   --dark: #0b1120;
   --dark-2: #121a2c;
   --dark-line: #26314a;

@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { type NavOptions, footerNav, legalNav } from "@/resources/navigation";
 import { site } from "@/resources/site";
 import { CookieSettingsButton } from "./ConsentBanner";
+import { BrandMark } from "./BrandMark";
 import s from "./layout.module.scss";
 
 /**
@@ -21,8 +22,8 @@ export function Footer({ navOptions }: { navOptions?: NavOptions }) {
         <div className={s.footerCols} style={{ "--cols": columns.length } as CSSProperties}>
           <div className={s.footerBrand}>
             <Link className={s.logo} href="/" aria-label={`${site.brand} home`}>
+              <BrandMark />
               {site.brand}
-              <i aria-hidden="true" />
             </Link>
             <p>Specialist cloud engineering, DevSecOps, security and compliance.</p>
             {(site.email || site.phone || site.city) && (

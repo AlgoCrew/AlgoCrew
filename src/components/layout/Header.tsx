@@ -3,6 +3,7 @@ import { type NavOptions, PRIMARY_CTA, PRIMARY_CTA_SHORT, headerNav } from "@/re
 import { site } from "@/resources/site";
 import { MegaMenu } from "./MegaMenu";
 import { MobileDrawer } from "./MobileDrawer";
+import { BrandMark } from "./BrandMark";
 import s from "./layout.module.scss";
 
 /**
@@ -16,8 +17,8 @@ export function Header({ navOptions }: { navOptions?: NavOptions }) {
     <header className={s.header}>
       <div className={s.bar}>
         <Link className={s.logo} href="/" aria-label={`${site.brand} home`}>
+          <BrandMark />
           {site.brand}
-          <i aria-hidden="true" />
         </Link>
         <MegaMenu items={items} />
         <Link className={`${s.cta} ${s.ctaFull}`} href={PRIMARY_CTA.href}>

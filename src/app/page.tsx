@@ -61,12 +61,11 @@ export default function HomePage() {
     <Page>
       {/* 1. Hero */}
       <HomeHero
-        eyebrow="Cloud · DevSecOps · Security · Compliance"
         title="Engineering Secure, Scalable Cloud Infrastructure."
         lead={`We design, build and run cloud platforms${
           platforms.length ? ` on ${sentenceList(platforms.map((p) => p.name))}` : ""
         }, with security controls and compliance evidence built in from the first pipeline.`}
-        platformNames={platforms.map((p) => p.shortName)}
+        practiceCount={practices.length}
         actions={
           <ButtonRow>
             <Button href="/contact" arrow>
