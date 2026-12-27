@@ -698,6 +698,8 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
     --crop: calc(var(--behind) * (100% - 100px) - 60px);
     --front: calc(1 - var(--behind));
     --seen: min(clamp(0, 1 + var(--k), 1), clamp(0, var(--tabs) + 1 - var(--k), 1));
+    /* Falls upwards, on the document waiting behind this one. */
+    --cast: 0 -3px 6px -2px color-mix(in srgb, var(--dark) 14%, transparent), 0 -12px 22px -8px color-mix(in srgb, var(--dark) 30%, transparent);
     --dots: 0;
     grid-area: 1 / 2 / -1 / 3;
     align-self: start;

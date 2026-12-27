@@ -38,7 +38,7 @@
 }
 /* Specific enough to win over Tilt's own rules for its child. */
 .stage .tilt .card {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 8%, transparent), 0 24px 48px -20px color-mix(in srgb, var(--brand-strong) 40%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 8%, transparent), 0 24px 48px -20px color-mix(in srgb, var(--brand-strong) 40%, transparent), var(--cast, 0 0 transparent);
   /* The document's place in the practice stack (.prowArt); alone, it simply sits there. */
   translate: 0 var(--y, 0);
   scale: var(--size, 1);
