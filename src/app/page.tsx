@@ -87,7 +87,7 @@ export default function HomePage() {
       <Section tone="soft" id="capabilities">
         <SectionHead
           eyebrow="Capabilities"
-          title="Five practices. One accountable team."
+          title={"Five practices. One\u00a0accountable team."}
           lead="Each practice has its own method and its own list of deliverables."
         />
         <PracticeRows

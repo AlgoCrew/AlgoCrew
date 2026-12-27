@@ -56,7 +56,7 @@ export default function AboutPage() {
       />
 
       <Section id="what-we-do">
-        <SectionHead eyebrow="What we do" title="Five practices, one accountable team." />
+        <SectionHead eyebrow="What we do" title={"Five practices, one\u00a0accountable team."} />
         <PracticeRows practices={practices.map(practiceRow)} />
       </Section>
 

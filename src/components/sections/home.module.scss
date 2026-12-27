@@ -631,75 +631,132 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   margin: 0;
   padding: 0;
   display: grid;
-  gap: clamp(40px, 5vw, 72px);
+  gap: clamp(56px, 9vw, 80px);
 }
 .prow {
   padding: 0; /* the global `ol li` indent would push the row off the page edge */
   margin: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 72px);
+  gap: 32px;
+}
+/*
+ * Four clear levels, each well below the one above (wide screens): section 56, practice 32, point 24, text 18/16.
+ * The section heading is raised only where it introduces these rows.
+ */
+:has(+ .prows) h2 { font-size: clamp(2.125rem, 4.4vw, 3.5rem); letter-spacing: -0.04em; line-height: 1.05; }
+.prowText[id] { scroll-margin-top: 96px; }
+/* 02 / 05 and one bar per practice; the current bar fills when its practice is read. */
+.prowNo {
+  display: flex;
   align-items: center;
+  gap: 6px;
+  width: min(100%, 520px);
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 
-  /* Every second practice puts the drawing first. */
-  &:nth-child(even) .prowArt { order: -1; }
-
-  @include bp.down(lg) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    &:nth-child(even) .prowArt { order: 0; }
+  b { color: var(--brand); font-weight: 600; }
+  span { margin-right: 14px; }
+  i { position: relative; flex: 1; height: 2px; overflow: hidden; border-radius: 99px; background: var(--line-strong); }
+  i[data-on]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--brand);
+    transform-origin: 0 50%;
+    transition: transform 900ms var(--ease-out) 150ms;
   }
 }
+@media (scripting: enabled) { .prow:not([data-active]) .prowNo i[data-on="now"]::before { transform: scaleX(0); } }
+/*
+ * Wide screens: the documents are one stack in a cell that spans all rows and stays in view. `--k` is a document's
+ * place: 0 in front, 1 and up waiting behind with their titles showing, below 0 lifted away. It changes with the
+ * scroll in both directions. Without JavaScript nothing can say which row is read, so each stays under its own copy.
+ */
+@media (min-width: 1024px) and (scripting: enabled) {
+  .prows {
+    --tabs: 3;
+    --tab: 44px;
+    --deck: calc(var(--tabs) * var(--tab) + 456px);
+    grid-template: repeat(var(--rows), auto) / minmax(0, 1fr) minmax(0, 1.12fr);
+    gap: 0 clamp(48px, 6vw, 88px);
+  }
+  .prow { display: contents; }
+  .prowText { grid-column: 1; min-height: clamp(520px, 78svh, 700px); padding-block: 40px; align-content: center; }
+  .prow:first-child .prowText { min-height: 0; } /* starts right under the section heading */
+  .prowArt {
+    --k: calc(var(--i) - var(--at));
+    --behind: clamp(0, var(--k), 1);
+    /* Fewer documents left: the stack moves up by half the missing titles, so it stays centred. */
+    --lift: calc((var(--tabs) - min(var(--tabs), var(--rows) - 1 - var(--at))) * var(--tab) / -2);
+    --y: calc(var(--lift) - max(0, var(--k)) * var(--tab) + clamp(-1, var(--k), 0) * 120px);
+    --size: calc(1 - max(0, var(--k)) * 0.05);
+    --crop: calc(var(--behind) * (100% - 100px) - 60px);
+    --front: calc(1 - var(--behind));
+    --seen: min(clamp(0, 1 + var(--k), 1), clamp(0, var(--tabs) + 1 - var(--k), 1));
+    --dots: 0;
+    grid-area: 1 / 2 / -1 / 3;
+    align-self: start;
+    position: sticky;
+    top: calc(max(100svh - 68px - var(--deck), 0px) / 2 + 68px); /* centred below the header */
+    height: var(--deck);
+    padding-top: calc(var(--tabs) * var(--tab));
+    z-index: calc(10 - var(--k));
+    pointer-events: none;
+  }
+  .prow:last-child .prowArt { --dots: 1; } /* always the lowest, so the grid is behind every document */
+  .prow[data-active] .prowArt { pointer-events: auto; }
+  /* The copy changes as one block, number to button, at the moment its document comes forward. */
+  .prowText { transition: opacity 400ms var(--ease-out); }
+  .prow:not([data-active]) .prowText:not(:focus-within) { opacity: 0.3; }
+}
+@media (min-width: 1024px) and (max-height: 719px) and (scripting: enabled) { .prows { --tabs: 2; } }
 .prowText {
   display: grid;
-  gap: 16px;
+  gap: 18px;
   justify-items: start;
 
-  /* A step below the section's h2 so the hierarchy reads: section, then practice. */
-  h3 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; }
-  p { margin: 0; color: var(--ink-2); font-size: var(--text-lead); line-height: 1.55; max-width: 46ch; }
+  h3 { margin: 0; font-size: clamp(1.5rem, 2.3vw, 2rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; text-wrap: balance; }
+  p { margin: 0; color: var(--ink-2); font-size: 1.125rem; line-height: 1.6; max-width: 46ch; }
 }
-.prow[id] { scroll-margin-top: 96px; }
-/* "What you get": three concrete deliverables with checks; outcomes, not another set of links. */
-.prowGet {
+/* What you get, as points like the hero's: a word, and the deliverable in two lines. */
+.points {
   display: grid;
-  gap: 12px;
-  margin-top: 4px;
+  width: min(100%, 520px);
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
 
-  > span { @include mono(var(--text-meta), 0.1em); color: var(--ink-3); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   li {
     position: relative;
-    padding-left: 30px;
-    color: var(--ink);
-    font-size: var(--text-body); /* the deliverables: same size as body copy, not smaller */
-    line-height: 1.5;
-    max-width: 56ch;
+    display: grid;
+    grid-template-columns: clamp(84px, 22%, 112px) minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    margin: 0;
+    padding: 14px 0;
+    border-top: 1px solid var(--line-strong);
 
-    /* Check mark in a tinted disc. */
+    /* While this practice is read, a brand line sweeps along each point in turn. */
     &::before {
       content: "";
       position: absolute;
-      left: 0;
-      top: 1px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--brand-tint-hover);
+      inset: -1px 0 auto;
+      height: 1px;
+      background: var(--brand);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      transition: transform var(--dur-3) var(--ease-out);
     }
-    &::after {
-      content: "";
-      position: absolute;
-      left: 7px;
-      top: 5px;
-      width: 5px;
-      height: 9px;
-      border: solid var(--brand);
-      border-width: 0 2px 2px 0;
-      transform: rotate(45deg);
-    }
+    &:nth-child(2)::before { transition-delay: 140ms; }
+    &:nth-child(3)::before { transition-delay: 280ms; }
   }
+  strong { color: var(--ink); font-size: clamp(1.25rem, 1.7vw, 1.5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+  span { color: var(--ink-2); font-size: 1rem; line-height: 1.45; }
 }
+.prow[data-active] .points li::before { transform: scaleX(1); }
 /* Practice CTA: filled primary button at the 44px minimum touch target (hero buttons are 48px). */
 .prowLink.prowLink {
   display: inline-flex;
@@ -729,133 +786,8 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   &:hover > :last-child { transform: translateX(3px); }
   > :last-child { transition: transform var(--dur-2); }
 }
-/* Frameless: the illustration floats on the section with a soft colour aura behind it. */
-.prowArt {
-  position: relative;
-  isolation: isolate;
-  aspect-ratio: 4 / 3;
-  width: 100%;
-  perspective: 1000px;
-  /* Keeps the floor grid's perspective spread from causing sideways scroll on phones. */
-  overflow-x: clip;
-
-  /* Aura: breathes slowly behind the art. */
-  &::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 16% 14%;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at 40% 45%, color-mix(in srgb, var(--brand) 32%, transparent), transparent 65%),
-      radial-gradient(circle at 65% 60%, color-mix(in srgb, var(--sky) 55%, transparent), transparent 65%);
-    filter: blur(48px);
-    animation: prowAura 6s ease-in-out infinite;
-  }
-  /* Light sweep across the glass, clipped to the same soft oval as the art. */
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(105deg, transparent 38%, color-mix(in srgb, var(--bg) 70%, transparent) 50%, transparent 62%);
-    background-size: 250% 100%;
-    mix-blend-mode: soft-light;
-    mask-image: radial-gradient(ellipse 46% 44% at 50% 52%, var(--ink) 55%, transparent 100%);
-    animation: prowSheen 5.5s ease-in-out infinite;
-  }
-}
-.prow:nth-child(even) .prowArt::before {
-  background:
-    radial-gradient(circle at 60% 45%, color-mix(in srgb, var(--sky) 60%, transparent), transparent 65%),
-    radial-gradient(circle at 35% 62%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 65%);
-}
-.prow:nth-child(even) .prowArt::after { animation-delay: -2.7s; }
-/* Wrapper takes the hover tilt so it doesn't fight the float animation on the image. */
-.prowTilt {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transition: transform 600ms var(--ease-out);
-  /* No preserve-3d: it flattens mix-blend-mode, which hid the aura and floor behind the art. */
-
-  /* Perspective floor grid: gives the object a ground to stand on and fills the empty column. */
-  &::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    left: -10%;
-    right: -10%;
-    top: 38%;
-    bottom: -14%;
-    background:
-      linear-gradient(color-mix(in srgb, var(--brand) 26%, transparent) 1px, transparent 1px) 0 0 / 40px 40px,
-      linear-gradient(90deg, color-mix(in srgb, var(--brand) 26%, transparent) 1px, transparent 1px) 0 0 / 40px 40px;
-    transform: perspective(700px) rotateX(58deg);
-    transform-origin: 50% 0;
-    mask-image: radial-gradient(ellipse 48% 55% at 50% 35%, var(--ink) 25%, transparent 80%);
-  }
-  /* Contact shadow under the object so it reads as sitting in space, not pasted flat. */
-  &::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    left: 22%;
-    right: 22%;
-    bottom: 12%;
-    height: 12%;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--brand-strong) 30%, transparent), transparent);
-    filter: blur(10px);
-    animation: prowShadow 7s ease-in-out infinite;
-  }
-}
-.prow:nth-child(2n) .prowTilt::after { animation-delay: -2.3s; }
-/* With the three.js scene running, it draws its own floor, depth and parallax. */
-.prowTilt:has([data-scene-ready]) {
-  &::before, &::after { display: none; }
-}
-.prowArt:hover .prowTilt:has([data-scene-ready]) { transform: none; }
-.prow:nth-child(3n) .prowTilt::after { animation-delay: -4.6s; }
-.prowArt:hover .prowTilt { transform: rotateX(6deg) rotateY(-8deg) scale(1.03); }
-.prow:nth-child(even) .prowArt:hover .prowTilt { transform: rotateX(6deg) rotateY(8deg) scale(1.03); }
-/* Multiply drops the art's off-white backdrop into the page; the mask fades its edges. */
-.prowImg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  /* Slight scale crops the art's empty margins; a little extra saturation and contrast for depth. */
-  scale: 1.12;
-  filter: saturate(1.15) contrast(1.06);
-  mask-image: radial-gradient(ellipse 50% 48% at 50% 52%, var(--ink) 62%, transparent 100%);
-  animation: prowFloat 7s ease-in-out infinite;
-}
-.prow:nth-child(2n) .prowImg { animation-delay: -2.3s; }
-.prow:nth-child(3n) .prowImg { animation-delay: -4.6s; }
-@keyframes prowAura {
-  0%, 100% { transform: scale(1); opacity: 0.85; }
-  50% { transform: scale(1.12); opacity: 1; }
-}
-@keyframes prowSheen {
-  0%, 15% { background-position: 120% 0; }
-  65%, 100% { background-position: -20% 0; }
-}
-
-/* Shadow shrinks as the object floats up, in step with prowFloat. */
-@keyframes prowShadow {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(0.85); opacity: 0.7; }
-}
-@keyframes prowFloat {
-  0%, 100% { transform: translateY(1.5%); }
-  50% { transform: translateY(-1.5%); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .prowImg, .prowArt::before, .prowArt::after, .prowTilt::after, .wave path { animation: none; }
-  .prowTilt { transition: none; }
-  .prowArt:hover .prowTilt { transform: none; }
+  .wave path { animation: none; }
+  .prowText, .points li::before, .prowNo i[data-on]::before { transition: none; }
   .prowLink.prowLink, .prowLink.prowLink > :last-child { transition: none; }
 }

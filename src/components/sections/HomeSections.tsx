@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { PracticeScene, SupplyChainScene } from "@/components/diagrams/PracticeScene";
+import { PracticePanel } from "@/components/diagrams/PracticePanel";
+import { SupplyChainScene } from "@/components/diagrams/SupplyChainScene";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Chips, Eyebrow, Heading } from "@/components/ui";
 import { Tilt } from "@/components/ui/Tilt";
 import s from "./home.module.scss";
@@ -29,19 +30,15 @@ export type Practice = {
 
 export type PracticeRow = Practice & {
   tagline: string;
-  /** A few of the practice's deliverables: what a client walks away with. */
-  outcomes: readonly string[];
+  /** What a client walks away with: one large word and the deliverable behind it. */
+  points: readonly (readonly [word: string, deliverable: string])[];
 };
 
-/** Isometric 3D illustration per practice (AI-generated, original), in public/images/practices. */
-const PRACTICE_IMAGES = new Set([
-  "cloud-consulting",
-  "devops",
-  "cloud-security",
-  "compliance",
-  "managed-cloud-services",
-]);
-
+/**
+ * Practices as numbered copy with a sample deliverable each. On wide screens the documents are one stack that
+ * stays in view, with the practice being read in front (`data-active` and `--at`, set by MotionScope); elsewhere each
+ * follows its copy.
+ */
 export function PracticeRows({
   practices,
   anchors,
@@ -50,59 +47,38 @@ export function PracticeRows({
   anchors?: boolean;
 }) {
   return (
-    <ol className={s.prows}>
-      {practices.map((p) => {
-        const img = PRACTICE_IMAGES.has(p.slug) ? p.slug : "cloud-consulting";
-        return (
-          <li
-            key={p.slug}
-            id={anchors ? p.slug : undefined}
-            className={s.prow}
-            data-reveal=""
-          >
-            <div className={s.prowText}>
-              {/* Number sits beside the title; the tagline was dropped because the paragraph says the same. */}
-              <Heading as="h3" size="h2">
-                  {p.title}
-                </Heading>
-              <p>{p.text}</p>
-              <div className={s.prowGet}>
-                <span>What you get</span>
-                <ul>
-                  {p.outcomes.map((o) => (
-                    <li key={o}>{o}</li>
-                  ))}
-                </ul>
-              </div>
-              <Link
-                href={p.href}
-                className={s.prowLink}
-                aria-label={`Explore ${p.title}`}
-              >
-                Explore <Arrow />
-              </Link>
+    <ol className={s.prows} data-steps="" style={{ "--rows": practices.length, "--at": 0 } as CSSProperties}>
+      {practices.map((p, i) => (
+        <li key={p.slug} className={s.prow} style={{ "--i": i } as CSSProperties} data-active={i === 0 ? "" : undefined}>
+          <div className={s.prowText} id={anchors ? p.slug : undefined} data-step="">
+            <div className={s.prowNo} aria-hidden="true">
+              <b>{String(i + 1).padStart(2, "0")}</b>
+              <span>/ {String(practices.length).padStart(2, "0")}</span>
+              {practices.map((q, j) => (
+                <i key={q.slug} data-on={j <= i ? (j === i ? "now" : "") : undefined} />
+              ))}
             </div>
-            <div className={s.prowArt}>
-              <div className={s.prowTilt}>
-                <PracticeScene
-                  src={`/images/practices/${img}-model.webp`}
-                  slug={p.slug}
-                  fallback={
-                    <Image
-                      className={s.prowImg}
-                      src={`/images/practices/${img}-model.webp`}
-                      alt=""
-                      width={1600}
-                      height={1200}
-                      sizes="(max-width: 1023px) 100vw, 55vw"
-                    />
-                  }
-                />
-              </div>
-            </div>
-          </li>
-        );
-      })}
+            <Heading as="h3" size="h2">
+              {p.title}
+            </Heading>
+            <p>{p.text}</p>
+            <ul className={s.points} aria-label="What you get">
+              {p.points.map(([word, deliverable]) => (
+                <li key={word}>
+                  <strong>{word}</strong>
+                  <span>{deliverable}</span>
+                </li>
+              ))}
+            </ul>
+            <Link href={p.href} className={s.prowLink} aria-label={`Explore ${p.title}`}>
+              Explore <Arrow />
+            </Link>
+          </div>
+          <div className={s.prowArt}>
+            <PracticePanel slug={p.slug} no={i + 1} />
+          </div>
+        </li>
+      ))}
     </ol>
   );
 }

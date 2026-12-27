@@ -1,0 +1,237 @@
+// Sample deliverables beside each practice (PracticePanel.tsx). Tokens only: `npm run check:tokens`.
+// Sized by the panel, not the screen: the same panel sits in a page hero, a wide row and on a phone.
+
+@mixin line { border: 1px solid var(--line); }
+
+/* No box behind the document: a faint dot grid that fades out, into the page margin where there is one. */
+.stage {
+  position: relative;
+  width: 100%;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -72px calc(-1 * max(var(--gutter), min(150px, 50vw - var(--wrap) / 2 - 16px))) -72px calc(-1 * var(--gutter));
+    background: radial-gradient(circle, color-mix(in srgb, var(--brand) 60%, transparent) 1.3px, transparent 1.8px) 0 0 / 22px 22px;
+    mask-image: linear-gradient(transparent, var(--ink) 25% 75%, transparent), linear-gradient(90deg, transparent, var(--ink) 15% 80%, transparent);
+    mask-composite: intersect;
+    opacity: var(--dots, 1);
+    pointer-events: none;
+  }
+}
+
+.tilt { min-width: 0; }
+.card {
+  container-type: inline-size;
+  min-width: 0;
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: left;
+
+  b { font-weight: 600; color: var(--ink); }
+  span { color: var(--ink-3); }
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0; padding: 0; }
+}
+/* Specific enough to win over Tilt's own rules for its child. */
+.stage .tilt .card {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 8%, transparent), 0 24px 48px -20px color-mix(in srgb, var(--brand-strong) 40%, transparent);
+  /* The document's place in the practice stack (.prowArt); alone, it simply sits there. */
+  translate: 0 var(--y, 0);
+  scale: var(--size, 1);
+  opacity: var(--seen, 1);
+  clip-path: inset(-60px -60px var(--crop, -60px));
+  transform-origin: 50% 0;
+  transition: translate var(--dur-3) var(--ease-out), scale var(--dur-3) var(--ease-out), clip-path var(--dur-3) var(--ease-out),
+    opacity 280ms, transform 500ms var(--ease-out);
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+.title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 16px clamp(16px, 5cqi, 26px);
+  border-bottom: 1px solid var(--line);
+  b { font-size: 1.0625rem; letter-spacing: -0.01em; }
+  /* The number while it waits in the stack, "Sample" once it is in front. */
+  span, i { grid-area: 1 / 2; transition: opacity var(--dur-2); }
+  span { padding: 3px 10px; border-radius: 99px; background: var(--bg-soft); font-size: 0.75rem; opacity: var(--front, 1); }
+  i { justify-self: end; color: var(--brand); font: 500 0.875rem/1 var(--font-mono); opacity: calc(1 - var(--front, 1)); }
+}
+.body { padding: clamp(16px, 5cqi, 26px); }
+
+/* Status: a small mark plus the word, never colour alone. */
+.card em {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+  font-style: normal;
+  font-weight: 500;
+  &:not([data-ok])::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); }
+  &[data-open]::before, &[data-level="Medium"]::before { background: var(--glow-aws); }
+  &[data-level="High"]::before { background: var(--bad); }
+  .check { width: 13px; height: 13px; color: var(--ok); }
+}
+
+/* ---------- Landing zone ---------- */
+.zone { display: grid; }
+.icon {
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border-radius: 8px;
+  background: var(--bg-tint);
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.two, .three { display: grid; gap: clamp(8px, 3cqi, 20px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.box, .hub {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: clamp(10px, 2.8cqi, 18px);
+  @include line;
+  border-radius: 12px;
+  background: var(--bg);
+  b { font-size: clamp(0.8125rem, 2.9cqi, 1rem); }
+  span { font-size: clamp(0.75rem, 2.4cqi, 0.8125rem); }
+}
+/* Icon beside the text where there is room; above it in the three narrow boxes. */
+.two .box, .hub { grid-template-columns: 28px minmax(0, 1fr); gap: 1px 10px; align-items: center; }
+.two .icon, .hub .icon { grid-row: 1 / 3; }
+.three .icon { margin-bottom: 4px; }
+@container (max-width: 340px) { .two .box, .three .box { padding: 8px; } }
+.hub {
+  justify-self: center;
+  width: min(100%, 260px);
+  border-color: transparent;
+  background: var(--brand);
+  .icon { background: color-mix(in srgb, var(--on-brand) 18%, transparent); stroke: var(--on-brand); }
+  span { color: var(--on-brand); }
+  b { color: var(--on-brand); }
+}
+.links {
+  display: block;
+  width: 100%;
+  height: clamp(24px, 7cqi, 36px);
+  path { fill: none; stroke: color-mix(in srgb, var(--brand) 45%, var(--line)); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+}
+
+/* ---------- Pipeline run ---------- */
+.check { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.stages {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 20px !important; // over Once UI's list margins
+
+  li { position: relative; display: grid; justify-items: center; gap: 10px; font-weight: 550; }
+  li + li::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    right: calc(50% + 14px);
+    width: calc(100% - 28px);
+    height: 2px;
+    background: var(--brand);
+  }
+  i {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+  li[data-open] i { background: var(--bg); border: 2px solid var(--glow-aws); }
+  li[data-open]::before { background: var(--line-strong); }
+}
+
+/* ---------- Rows: pipeline checks, findings, controls ---------- */
+.rows {
+  display: grid;
+  > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 64px 78px;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+  }
+  > li:first-child { border-top: 0; }
+  div { display: grid; gap: 2px; }
+  div > span { font-size: 0.8125rem; }
+  @container (max-width: 420px) { > li { grid-template-columns: minmax(0, 1fr) 44px 78px; gap: 8px; } }
+}
+.rows > .head { min-height: 32px; padding-top: 0; span { font-size: 0.75rem; } }
+.findings {
+  > li { grid-template-columns: minmax(0, 1fr) 76px 56px; }
+  @container (max-width: 420px) { > li { grid-template-columns: minmax(0, 1fr) 72px 52px; } }
+}
+.controls, .findings { div { gap: 0; } > li { min-height: 0; padding: 7px 0; } }
+.controls {
+  > li { grid-template-columns: minmax(0, 1fr) repeat(3, 72px); }
+  .head span:not(:first-child) { text-align: center; white-space: nowrap; }
+  i { justify-self: center; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; @include line; color: var(--on-brand); }
+  i[data-on] { border-color: var(--brand); background: var(--brand); }
+  @container (max-width: 420px) { > li { grid-template-columns: minmax(0, 1fr) repeat(3, 56px); gap: 4px; } }
+  @container (max-width: 340px) {
+    > li { grid-template-columns: minmax(0, 1fr) repeat(3, 40px); }
+    .head span:not(:first-child) { white-space: normal; }
+  }
+}
+
+/* ---------- Operations report ---------- */
+.report {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  > div { display: grid; align-content: start; gap: 8px; padding: 20px 20px 20px 0; }
+  > div:nth-child(even) { padding: 20px 0 20px 20px; border-left: 1px solid var(--line); }
+  > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  small { color: var(--brand); font-size: 0.8125rem; font-weight: 550; }
+  b { font-size: 1rem; line-height: 1.3; }
+  @container (max-width: 420px) {
+    > div { padding: 16px 12px 16px 0; }
+    > div:nth-child(even) { padding: 16px 0 16px 12px; }
+    b { font-size: 0.9375rem; }
+  }
+}
+
+/*
+ * Each document plays once and then stays still. On wide screens it starts when its practice is read (MotionScope
+ * sets data-active); below that, when the card scrolls into view (data-reveal). `--n` is the order, `--step` the pace.
+ */
+@mixin play {
+  [style*="--n"] { animation: panelIn 420ms var(--ease-out) calc(var(--n) * var(--step, 180ms) + 200ms) both; }
+  em, .controls i { animation-name: panelPop; }
+  .links { animation: none; }
+  .links path { animation: panelDraw 420ms var(--ease-out) calc(var(--n) * var(--step, 180ms) + 200ms) both; }
+  .links[data-up] path { animation-name: panelDrawUp; }
+  .stages li { animation: none; }
+  .stages i { animation: panelFill 320ms var(--ease-out) calc(var(--n) * var(--step) + 200ms) both; }
+  .stages li + li::before { animation: panelRun 320ms var(--ease-out) calc(var(--n) * var(--step) + 40ms) both; }
+}
+.stages, .stages + .rows { --step: 160ms; }
+.controls { --step: 85ms; }
+.report { --step: 260ms; }
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  :global([data-active]) .card { @include play; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+  .body[data-reveal="in"] { @include play; }
+}
+@keyframes panelIn { from { opacity: 0; transform: translateY(10px); } }
+@keyframes panelPop { from { opacity: 0; transform: scale(0.5); } 70% { opacity: 1; transform: scale(1.08); } }
+@keyframes panelFill { from { background: var(--line); border-color: var(--line); transform: scale(0.8); } }
+@keyframes panelRun { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes panelDraw { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(-2px); } }
+@keyframes panelDrawUp { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(-2px); } }

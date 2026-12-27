@@ -21,15 +21,17 @@ A visitor sees what they would be handed for each practice, in a look that conti
 
 ## Design
 
-**Layout, wide screens (1024px up).** Copy on the left, scrolling normally, numbered 01 to 05. One large navy
+**Layout, wide screens (1024px up).** Copy on the left, scrolling normally, numbered 01 to 05. One large
 panel on the right stays in view and changes as each practice reaches the middle of the screen. No second pinned
 section: the page never stops scrolling here. The alternating left/right order goes away.
 
 **Layout, phones and tablets.** Each practice is followed by its own panel, in the flow.
 
-**Panels.** One frame for all five: `--dark` background, thin `--dark-line` border, a header line with the document
-name and the word "Sample". White and grey text, one blue accent, green only for a passed check, amber only for
-something open. No orange/green blocks, no glow, no window buttons.
+**Panels.** (Changed twice after the first build. Navy panels were too dark and rigid; a different gradient per practice
+looked cheap.) Each document is a white card floating on one pale blue field. The hue is the same for every practice;
+only the light in the field moves. Cards keep their own height, tilt slightly to the pointer, and carry a header line
+with the document name and the word "Sample". Colour inside a card is brand blue, plus a small status mark that always
+has its word beside it.
 
 | Practice | Document | What it shows |
 |---|---|---|
@@ -42,7 +44,7 @@ something open. No orange/green blocks, no glow, no window buttons.
 **Honesty.** Every panel says "Sample". No client names, no people's names, no percentages, savings or uptime
 figures. Content comes from the deliverables already listed in `pillars.ts`.
 
-**Motion.** Panels cross-fade; inside, lines draw or rows arrive once, under a second. Nothing loops. With reduced
+**Motion.** The field cross-fades and the card slides with the reading direction; inside, lines draw or rows arrive once, under a second. Nothing loops. With reduced
 motion the panel simply changes.
 
 **Accessibility.** The panels are illustrations of the text beside them: hidden from screen readers, with nothing

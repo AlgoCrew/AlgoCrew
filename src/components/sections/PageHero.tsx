@@ -1,6 +1,5 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
-import { PracticeScene } from "@/components/diagrams/PracticeScene";
+import { PracticePanel } from "@/components/diagrams/PracticePanel";
 import { Breadcrumbs } from "@/components/layout";
 import { Heading, Lead } from "@/components/ui";
 import s from "./sections.module.scss";
@@ -35,28 +34,14 @@ export function PageHero({
   plain?: boolean;
   /** Framework pages use the larger display size, as in the prototype. */
   titleSize?: "h1" | "display";
-  /** A practice slug: its 3D model fills the right side (snapshot on phones). Ignored when `aside` is set. */
+  /** A practice slug: its sample deliverable fills the right side (not on phones). Ignored when `aside` is set. */
   art?: string;
 }) {
   const side =
     aside ??
     (art && (
       <div className={s.heroArt} aria-hidden="true">
-        <PracticeScene
-          slug={art}
-          src={`/images/practices/${art}-model.webp`}
-          fallback={
-            <Image
-              className={s.heroArtImg}
-              src={`/images/practices/${art}-model.webp`}
-              alt=""
-              width={1112}
-              height={834}
-              priority
-              sizes="(max-width: 1023px) 90vw, 40vw"
-            />
-          }
-        />
+        <PracticePanel slug={art} />
       </div>
     ));
   return (
