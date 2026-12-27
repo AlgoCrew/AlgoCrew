@@ -134,8 +134,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </div>
             <div className={styles.postHeroMetaRight}>
               <span>{formatDate(post.date)}</span>
-              <span className={styles.metaDot} style={{ background: "rgba(255,255,255,0.3)" }} />
-              <span>{post.readTime} min read</span>
             </div>
           </div>
         </div>

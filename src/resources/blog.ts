@@ -254,9 +254,9 @@ export const blogPosts: BlogPost[] = [
     slug: "kubernetes-vs-ecs-2025",
     title: "Kubernetes vs ECS: What We Actually Recommend",
     excerpt:
-      "After running both in production across dozens of client projects, here's our honest take on when to use Kubernetes, when ECS wins, and when neither is the right answer.",
+      "Both run containers in production. Here's our honest take on when to use Kubernetes, when ECS wins, and when neither is the right answer.",
     metaTitle: "Kubernetes vs ECS: What to Choose",
-    metaDescription: "After running both in production, here is an honest take on when Kubernetes earns its complexity, when ECS wins, and when neither is the right answer.",
+    metaDescription: "Both run containers in production. An honest take on when Kubernetes earns its complexity, when ECS wins, and when neither is the right answer.",
     updated: "2026-06-16",
     category: "DevOps",
     tags: ["Kubernetes", "AWS", "ECS", "DevOps", "Infrastructure"],
@@ -459,11 +459,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "ci-cd-pipeline-best-practices-2025",
-    title: "CI/CD Pipeline Best Practices We Use on Every Project",
+    title: "CI/CD Pipeline Best Practices for Every Project",
     excerpt:
-      "A broken deployment pipeline is a productivity tax on every engineer, every day. Here's the setup we install on every new project from day one.",
+      "A broken deployment pipeline is a productivity tax on every engineer, every day. Here's the setup we recommend from day one.",
     metaTitle: "CI/CD Pipeline Best Practices",
-    metaDescription: "A broken deployment pipeline taxes every engineer every day. The CI/CD setup we install on every new project from day one, and why each piece matters.",
+    metaDescription: "A broken deployment pipeline taxes every engineer every day. The CI/CD setup we recommend from day one, and why each piece matters.",
     updated: "2026-06-16",
     category: "DevOps",
     tags: ["CI/CD", "GitHub Actions", "DevOps", "Automation"],
@@ -473,7 +473,7 @@ export const blogPosts: BlogPost[] = [
     coverGradient: "linear-gradient(135deg, #000d1a 0%, #38bdf8 100%)",
     accent: "#38bdf8",
     body: `
-      <p>A deployment pipeline is infrastructure that either accelerates every engineer or taxes them daily. A good one makes shipping boring, frequent, and safe. A bad one makes every release an event people dread. Here is the setup we install on every new project from the first commit, because retrofitting a pipeline later is far harder than starting with one.</p>
+      <p>A deployment pipeline is infrastructure that either accelerates every engineer or taxes them daily. A good one makes shipping boring, frequent, and safe. A bad one makes every release an event people dread. Here is the setup we recommend from the first commit, because retrofitting a pipeline later is far harder than starting with one.</p>
 
       <h2>Automate from the first commit</h2>
       <p>Set up continuous integration before you have much to integrate. It is cheap when the project is small and painful to add once there is a large untested codebase. From day one, every push should trigger the same automated checks, so quality is enforced by the pipeline rather than by memory.</p>
@@ -628,7 +628,7 @@ const extraPosts: BlogPost[] = [
   },
   {
     slug: "docker-production-best-practices",
-    title: "Docker in Production: 12 Best Practices We Apply on Every Project",
+    title: "Docker in Production: 12 Best Practices for Every Project",
     excerpt:
       "Most Docker setups work in development but fail under production load. Here are the 12 practices that separate production-grade containers from development toys.",
     metaTitle: "Docker in Production: 12 Best Practices",
@@ -642,7 +642,7 @@ const extraPosts: BlogPost[] = [
     coverGradient: "linear-gradient(135deg, #00080f 0%, #0369a1 100%)",
     accent: "#0369a1",
     body: `
-      <p>A Docker setup that works on a developer's laptop is a long way from one that survives production. The gap is a set of practices around image size, security, and reliability that are easy to skip and expensive to omit. Here are twelve we apply to every image before it ships, and they underpin the container choices in our <a href="/blog/kubernetes-vs-ecs-2025">orchestration guide</a>.</p>
+      <p>A Docker setup that works on a developer's laptop is a long way from one that survives production. The gap is a set of practices around image size, security, and reliability that are easy to skip and expensive to omit. Here are twelve to apply to every image before it ships, and they underpin the container choices in our <a href="/blog/kubernetes-vs-ecs-2025">orchestration guide</a>.</p>
 
       <h2>1. Use multi-stage builds</h2>
       <p>Build with all your tooling in one stage, then copy only the compiled output into a clean, minimal final image. Your build toolchain has no business in production. Multi-stage builds shrink images dramatically and remove an entire class of vulnerabilities that ship with build tools.</p>
@@ -731,7 +731,7 @@ const extraPosts: BlogPost[] = [
     slug: "api-security-best-practices-2025",
     title: "API Security: The Complete Checklist for Production APIs",
     excerpt:
-      "APIs are the attack surface of modern applications. Here's a comprehensive checklist covering authentication, rate limiting, input validation, and everything between that we apply before any API goes live.",
+      "APIs are the attack surface of modern applications. Here's a comprehensive checklist covering authentication, rate limiting, input validation, and everything between, to apply before any API goes live.",
     metaTitle: "API Security: A Production Checklist",
     metaDescription: "APIs are the attack surface of modern apps. A complete production checklist: authentication, authorisation, rate limiting, input validation, and more.",
     updated: "2026-06-16",
@@ -743,7 +743,7 @@ const extraPosts: BlogPost[] = [
     coverGradient: "linear-gradient(135deg, #110000 0%, #b91c1c 100%)",
     accent: "#b91c1c",
     body: `
-      <p>APIs are where modern applications meet the internet, which makes them the primary attack surface. Securing an API is not one big feature but a set of disciplines applied consistently to every endpoint. This is the checklist we run before any API we build goes live, and it complements the category-by-category fixes in our <a href="/blog/owasp-top-10-2025-developer-guide">OWASP Top 10 guide</a>.</p>
+      <p>APIs are where modern applications meet the internet, which makes them the primary attack surface. Securing an API is not one big feature but a set of disciplines applied consistently to every endpoint. This is the checklist to run before any API goes live, and it complements the category-by-category fixes in our <a href="/blog/owasp-top-10-2025-developer-guide">OWASP Top 10 guide</a>.</p>
 
       <h2>Authentication: prove who is calling</h2>
       <p>Every non-public endpoint must verify identity. Use a well-tested standard rather than rolling your own, keep tokens short-lived, and handle refresh carefully. Tokens are also where many teams go wrong in subtle ways, which is why we wrote a dedicated piece on <a href="/blog/jwt-security-common-mistakes">JWT mistakes that get applications breached</a>.</p>
@@ -812,11 +812,11 @@ const extraPosts: BlogPost[] = [
   },
   {
     slug: "aws-cost-optimisation-engineering-guide",
-    title: "AWS Cost Optimisation: How We Cut Client Bills by 40% Without Touching Code",
+    title: "AWS Cost Optimisation: 10 Levers That Need No Code Changes",
     excerpt:
-      "Cloud bills grow fast and invisibly. Here are the 10 levers we pull on every AWS account, most take under an hour to implement and the savings compound month over month.",
+      "Cloud bills grow fast and invisibly. Here are 10 levers to pull on any AWS account, most take under an hour to implement and the savings compound month over month.",
     metaTitle: "AWS Cost Optimisation: 10 Levers That Work",
-    metaDescription: "Cloud bills grow fast and invisibly. Ten levers we pull on every AWS account, most take under an hour to apply and the savings compound month over month.",
+    metaDescription: "Cloud bills grow fast and invisibly. Ten levers to pull on any AWS account, most take under an hour to apply and the savings compound month over month.",
     updated: "2026-06-16",
     category: "DevOps",
     tags: ["AWS", "Cost Optimisation", "Cloud", "FinOps"],
@@ -826,7 +826,7 @@ const extraPosts: BlogPost[] = [
     coverGradient: "linear-gradient(135deg, #0d0a00 0%, #d97706 100%)",
     accent: "#d97706",
     body: `
-      <p>Cloud bills grow quietly until someone finally looks at the invoice and panics. The good news is that most accounts carry a lot of obvious waste, and removing it does not require touching application code. Here are ten levers we pull on AWS accounts, ordered roughly from quickest to most involved, and they share the same cost-shape thinking as our <a href="/blog/serverless-vs-containers-2025">serverless versus containers</a> guide.</p>
+      <p>Cloud bills grow quietly until someone finally looks at the invoice and panics. The good news is that most accounts carry a lot of obvious waste, and removing it does not require touching application code. Here are ten levers to pull on an AWS account, ordered roughly from quickest to most involved, and they share the same cost-shape thinking as our <a href="/blog/serverless-vs-containers-2025">serverless versus containers</a> guide.</p>
 
       <h2>1. Delete what nobody is using</h2>
       <p>Every account accumulates orphaned resources: unattached storage volumes, idle load balancers, old snapshots, stopped instances still paying for their disks. Finding and removing them is the fastest saving available and often the largest single one.</p>
@@ -1117,7 +1117,7 @@ const extraPosts: BlogPost[] = [
     excerpt:
       "Default Kubernetes configurations are optimised for developer convenience, not security. Here are the 10 security controls we implement on every production cluster before going live.",
     metaTitle: "Kubernetes Security: 10 Essential Controls",
-    metaDescription: "Default Kubernetes settings favour convenience over safety. Ten security controls we apply to every production cluster before it goes live.",
+    metaDescription: "Default Kubernetes settings favour convenience over safety. Ten security controls to apply to a production cluster before it goes live.",
     updated: "2026-06-16",
     category: "Security",
     tags: ["Kubernetes", "Security", "DevSecOps", "Containers", "K8s"],
@@ -1127,7 +1127,7 @@ const extraPosts: BlogPost[] = [
     coverGradient: "linear-gradient(135deg, #110005 0%, #be123c 100%)",
     accent: "#be123c",
     body: `
-      <p>Kubernetes defaults are tuned for developer convenience, not security, which means a freshly stood-up cluster is not production-safe. Hardening it is a finite, well-understood list of controls. Here are the ten we apply to every cluster before it serves real traffic, and they are a concrete expression of <a href="/blog/zero-trust-security-architecture-guide">zero trust</a> inside the cluster.</p>
+      <p>Kubernetes defaults are tuned for developer convenience, not security, which means a freshly stood-up cluster is not production-safe. Hardening it is a finite, well-understood list of controls. Here are ten to apply to every cluster before it serves real traffic, and they are a concrete expression of <a href="/blog/zero-trust-security-architecture-guide">zero trust</a> inside the cluster.</p>
 
       <h2>1. Role-based access control, scoped tightly</h2>
       <p>Grant the minimum permissions each user and service account needs. The default of broad access is exactly what an attacker exploits after a single compromise. Deny by default and grant specific roles deliberately.</p>
@@ -1417,7 +1417,7 @@ const latestPosts: BlogPost[] = [
     slug: "hcp-terraform-incident-december-2026",
     title: "The HCP Terraform Incident: What Happened and What to Check Now",
     excerpt:
-      "HashiCorp suspended HCP Terraform on 9 December after unauthorized access that began in its CI systems. Service is back. Here is what HashiCorp has said, what it has not, and the checks we are running for clients.",
+      "HashiCorp suspended HCP Terraform on 9 December after unauthorized access that began in its CI systems. Service is back. Here is what HashiCorp has said, what it has not, and the checks we recommend.",
     metaTitle: "HCP Terraform Incident (Dec 2026): What to Check",
     metaDescription: "HashiCorp suspended HCP Terraform on 9 Dec 2026 after unauthorized access. What the bulletin says, and the checks to run before audit logs expire.",
     category: "Security",
@@ -1441,7 +1441,7 @@ const latestPosts: BlogPost[] = [
       <p>HashiCorp also rotated all cloud access credentials within its own HCP Terraform environment. The bulletin does not say that customer state files, variables or cloud credentials were exposed. Some early roundups claimed they were. As of 17 December, the vendor's own text does not support that, so we would not plan around it, but we would not ignore the possibility either.</p>
 
       <h2>What to check this week</h2>
-      <p>HashiCorp asked customers in the affected subset to investigate their own API token use, review activity against the indicators of compromise in the bulletin, and pin their Terraform dependencies. Beyond that, these are the checks we are running for clients. They are our recommendations, not HashiCorp's.</p>
+      <p>HashiCorp asked customers in the affected subset to investigate their own API token use, review activity against the indicators of compromise in the bulletin, and pin their Terraform dependencies. Beyond that, these are the checks we recommend. They are ours, not HashiCorp's.</p>
       <ol>
         <li><strong>Pull the audit trail before 28 December.</strong> HashiCorp retains audit logs from 26 November through 28 December 2026. Standard and Premium organizations can export them through the Audit trails API. Export them now, even if you have no reason to think you are affected; after that date the evidence is gone.</li>
         <li><strong>Look for API activity you cannot explain.</strong> Runs, variable changes, new team or user tokens, and workspace setting changes between late November and mid-December are the ones to explain line by line.</li>
@@ -1582,7 +1582,7 @@ const latestPosts: BlogPost[] = [
     coverGradient: "linear-gradient(135deg, #0b1220 0%, #7c3aed 100%)",
     accent: "#7c3aed",
     body: `
-      <p>Planning a compliance roadmap means separating what is law, what is a standard you have agreed to, and what is still a proposal. Vendor marketing blurs those lines. Here is where the frameworks our clients ask about most stand at the end of 2026, with the caveat that this is a technical summary, not legal advice: confirm what applies to you with your assessor or counsel.</p>
+      <p>Planning a compliance roadmap means separating what is law, what is a standard you have agreed to, and what is still a proposal. Vendor marketing blurs those lines. Here is where the main frameworks stand at the end of 2026, with the caveat that this is a technical summary, not legal advice: confirm what applies to you with your assessor or counsel.</p>
 
       <h2>PCI DSS: v4.0.1, fully in effect</h2>
       <p>PCI DSS v4.0.1 is the active version; v4.0 was retired at the end of 2024. The 51 future-dated requirements introduced in v4 became mandatory on 31 March 2025, so there is no remaining grace period. For cloud environments the requirements that most often need engineering work are the ones around authentication, payment page script integrity, and targeted risk analyses that justify how often you perform a control.</p>

@@ -21,25 +21,25 @@ export default function PrivacyPolicyPage() {
         <div className={styles.header}>
           <span className={styles.label}>LEGAL</span>
           <h1 className={styles.title}>Privacy Policy</h1>
-          <p className={styles.meta}>Last updated: January 2025 · AlgoCrew Ltd.</p>
+          <p className={styles.meta}>Last updated: December 2026 · AlgoCrew Inc.</p>
         </div>
 
         <div className={styles.body}>
           <Section title="1. Who We Are">
-            AlgoCrew Ltd. (&ldquo;AlgoCrew&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is a software engineering and consulting agency. Our website is algocrew.io. For privacy enquiries contact us at <a href="mailto:query@algocrew.io">query@algocrew.io</a>.
+            AlgoCrew Inc. (&ldquo;AlgoCrew&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is a cloud engineering, DevSecOps, security and compliance consultancy. Our website is algocrew.io. For privacy enquiries contact us at <a href="mailto:query@algocrew.io">query@algocrew.io</a>.
           </Section>
 
           <Section title="2. Information We Collect">
             <p>We collect information you provide directly:</p>
             <ul>
-              <li><strong>Contact forms</strong>, name, email address, company name, and your message.</li>
+              <li><strong>Contact forms</strong>, name, work email, company, topic, the clouds you use (optional), and your message.</li>
               <li><strong>Calendar bookings</strong>, name, email, and any details you add when booking a call via Cal.com.</li>
               <li><strong>Email correspondence</strong>, any information included in emails you send to us.</li>
             </ul>
             <p>We also collect information automatically when you visit our site:</p>
             <ul>
-              <li><strong>Log data</strong>, IP address, browser type, pages visited, time spent.</li>
-              <li><strong>Analytics</strong>, via privacy-respecting, cookie-free analytics (Plausible). No personal data is stored.</li>
+              <li><strong>Log data</strong>, such as IP address, browser type and the pages requested. We also use the IP address to limit repeated contact form submissions.</li>
+              <li><strong>Analytics</strong>, via Google Analytics, only if you accept analytics in the cookie banner. It sets cookies and sends usage data to Google.</li>
             </ul>
           </Section>
 
@@ -59,23 +59,24 @@ export default function PrivacyPolicyPage() {
             <ul>
               <li><strong>Contract</strong>, to fulfil our obligations to you as a client.</li>
               <li><strong>Legitimate interest</strong>, to respond to enquiries and improve our services.</li>
-              <li><strong>Consent</strong>, where you have explicitly opted in (e.g. marketing emails).</li>
+              <li><strong>Consent</strong>, where you have explicitly opted in (e.g. analytics cookies).</li>
             </ul>
           </Section>
 
           <Section title="5. Data Retention">
-            We retain contact and project data for 5 years after the end of a client relationship, or as long as required by law. Analytics data is aggregated and never stored at the individual level.
+            We retain contact and project data for 5 years after the end of a client relationship, or as long as required by law. Google Analytics data is kept by Google for the retention period set in our Analytics account.
           </Section>
 
           <Section title="6. Third-Party Services">
             <p>We use the following sub-processors:</p>
             <ul>
-              <li><strong>Vercel</strong>, website hosting (US/EU)</li>
+              <li><strong>Vercel</strong>, website hosting</li>
+              <li><strong>EmailJS</strong>, delivery of contact form messages to our inbox</li>
               <li><strong>Cal.com</strong>, meeting scheduling</li>
-              <li><strong>Plausible Analytics</strong>, privacy-first analytics (EU-hosted)</li>
+              <li><strong>Google Analytics</strong>, website analytics, only with your consent</li>
               <li><strong>Slack</strong>, internal communication</li>
             </ul>
-            <p>Each is bound by their own privacy policies and GDPR-compliant data processing agreements.</p>
+            <p>Each handles data under its own privacy policy and terms. Some of them may process data outside your country.</p>
           </Section>
 
           <Section title="7. Your Rights">
@@ -92,7 +93,12 @@ export default function PrivacyPolicyPage() {
           </Section>
 
           <Section title="8. Cookies">
-            Our website uses no tracking or advertising cookies. We use a single session cookie required for the website to function. You can disable cookies in your browser settings, this will not affect your ability to browse the site.
+            <p>We use no advertising cookies. Analytics cookies are off until you choose &ldquo;Accept analytics&rdquo; in the cookie banner.</p>
+            <ul>
+              <li><strong>Your cookie choice</strong> is saved in your browser&apos;s local storage so we do not ask on every visit.</li>
+              <li><strong>Google Analytics cookies</strong> (names starting with <code>_ga</code>) are set only if you accept.</li>
+            </ul>
+            <p>You can change your mind at any time with &ldquo;Cookie settings&rdquo; in the footer. The site works the same either way.</p>
           </Section>
 
           <Section title="9. Security">

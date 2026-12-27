@@ -21,7 +21,7 @@ export default function TermsPage() {
         <div className={styles.header}>
           <span className={styles.label}>LEGAL</span>
           <h1 className={styles.title}>Terms of Service</h1>
-          <p className={styles.meta}>Last updated: January 2025 · AlgoCrew Ltd.</p>
+          <p className={styles.meta}>Last updated: December 2026 · AlgoCrew Inc.</p>
         </div>
 
         <div className={styles.body}>
@@ -30,7 +30,7 @@ export default function TermsPage() {
           </Section>
 
           <Section title="2. Services">
-            AlgoCrew provides software engineering, cloud infrastructure, AI, and consulting services. The specific scope, deliverables, timeline, and fees for each engagement are agreed in a separate Statement of Work (&ldquo;SOW&rdquo;) or Service Agreement signed by both parties.
+            AlgoCrew Inc. (&ldquo;AlgoCrew&rdquo;) provides cloud engineering, DevOps and DevSecOps, cloud security, compliance and managed cloud services. The specific scope, deliverables, timeline, and fees for each engagement are agreed in a separate Statement of Work (&ldquo;SOW&rdquo;) or Service Agreement signed by both parties.
           </Section>
 
           <Section title="3. Client Obligations">
