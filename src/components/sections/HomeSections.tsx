@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PracticeLoop } from "@/components/diagrams/PracticeLoop";
 import { PracticePanel } from "@/components/diagrams/PracticePanel";
 import { SupplyChainScene } from "@/components/diagrams/SupplyChainScene";
 import Link from "next/link";
@@ -75,6 +76,8 @@ export function PracticeRows({
             </Link>
           </div>
           <div className={s.prowArt}>
+            {/* In the last cell, which is always the lowest: behind every document. */}
+            {i === practices.length - 1 && <PracticeLoop className={s.prowLoop} />}
             <PracticePanel slug={p.slug} no={i + 1} />
           </div>
         </li>

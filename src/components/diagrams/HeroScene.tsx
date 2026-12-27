@@ -11,7 +11,7 @@ const loadLayeredPlatform: SceneLoader = () => import("./layeredPlatformScene").
 /**
  * Wraps the CSS layer stack and swaps in the WebGL scene when it is worth it
  * (roadmap T9.01, 08 §10.3). Gating kept from the original HeroCanvas wrapper:
- * - only at 860 px and wider,
+ * - only at 860 px and wider (`minWidth`),
  * - never with reduced motion (the CSS stack is already static then),
  * - only when WebGL is available,
  * - the three.js code is a separate chunk, fetched after first paint.
@@ -32,19 +32,21 @@ export function HeroScene({
   fallback,
   load = loadLayeredPlatform,
   className,
+  minWidth = MIN_WIDTH,
 }: {
   fallback: ReactNode;
   /** Which scene to mount; the hero's layered platform by default. */
   load?: SceneLoader;
   /** Overrides the host's fixed hero height. */
   className?: string;
+  minWidth?: number;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const wide = window.matchMedia(`(min-width: ${MIN_WIDTH}px)`);
+    const wide = window.matchMedia(`(min-width: ${minWidth}px)`);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let handle: { dispose: () => void } | undefined;
     let cancelled = false;
@@ -80,7 +82,7 @@ export function HeroScene({
       reduced.removeEventListener("change", sync);
       stop();
     };
-  }, [load]);
+  }, [load, minWidth]);
 
   return (
     <div ref={host} className={className ?? s.host} aria-hidden="true" data-scene-ready={ready || undefined}>

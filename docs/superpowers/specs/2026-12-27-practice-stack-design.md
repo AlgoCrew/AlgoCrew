@@ -59,6 +59,12 @@ two levels compete. This replaces the larger practice heading and hero-size word
 **One change, both sides** (after the owner's review). On wide screens the whole copy block, number to button, comes to
 full strength when its document comes forward; the other practices are dimmed. Points no longer arrive one by one.
 
+**Dark 3D ribbon behind the stack** (owner's request: the page was very white). One polished navy ribbon in three.js
+(`practiceLoopModel.ts`), tied to the scroll in both directions: a ring for the landing zone, a figure-eight for delivery,
+a shield for security, a soft square for compliance, a wave for operations. Widest on the right, thin next to the copy.
+1024px and wider with motion allowed; otherwise the dot grid stays. A first version made of thin plates was dropped: it
+read as a comb and framed the card.
+
 **Reduced motion and no JavaScript.** Everything is simply there, finished; without JavaScript each document sits under
 its own copy.
 

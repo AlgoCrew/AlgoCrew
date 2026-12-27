@@ -670,6 +670,8 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   }
 }
 @media (scripting: enabled) { .prow:not([data-active]) .prowNo i[data-on="now"]::before { transform: scaleX(0); } }
+@keyframes loopIn { from { opacity: 0; } }
+.prowLoop { display: none; }
 /*
  * Wide screens: the documents are one stack in a cell that spans all rows and stays in view. `--k` is a document's
  * place: 0 in front, 1 and up waiting behind with their titles showing, below 0 lifted away. It changes with the
@@ -708,6 +710,10 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   }
   .prow:last-child .prowArt { --dots: 1; } /* always the lowest, so the grid is behind every document */
   .prow[data-active] .prowArt { pointer-events: auto; }
+  /* The dark 3D loop around the stack; the dot grid gives way to it once it runs. */
+  .prowLoop { display: block; position: absolute; inset: -100px calc(-1 * max(var(--gutter), min(120px, 50vw - var(--wrap) / 2 - 16px))); pointer-events: none; }
+  .prow:last-child .prowArt:has([data-scene-ready]) { --dots: 0; }
+  .prowLoop canvas { animation: loopIn 900ms var(--ease-out); }
   /* The copy changes as one block, number to button, at the moment its document comes forward. */
   .prowText { transition: opacity 400ms var(--ease-out); }
   .prow:not([data-active]) .prowText:not(:focus-within) { opacity: 0.3; }
