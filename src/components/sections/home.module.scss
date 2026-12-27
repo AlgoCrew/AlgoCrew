@@ -284,54 +284,11 @@
   gap: 16px 32px;
   margin-top: clamp(48px, 6vw, 80px);
   padding: clamp(20px, 3vw, 28px) clamp(20px, 3vw, 36px);
-  border: 1px solid color-mix(in srgb, var(--brand) 14%, transparent);
+  border: 1px solid var(--line);
   border-radius: calc(var(--radius) + 4px);
-  background: linear-gradient(90deg, var(--bg-tint), color-mix(in srgb, var(--sky) 12%, var(--bg)));
+  background: var(--bg);
 
   p { margin: 0; color: var(--ink); font-size: var(--text-lead); font-weight: 600; }
-}
-
-/* ---------- Wavy divider: layered waves that drift sideways ---------- */
-.wave {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  --wave-h: clamp(56px, 8vw, 120px);
-  /* Reaches 2px into the next section so neither section's sub-pixel edge shows as a line. */
-  height: calc(var(--wave-h) + 2px);
-  margin-top: calc(-1 * var(--wave-h));
-  margin-bottom: -2px;
-  overflow: hidden;
-  pointer-events: none;
-  color: var(--dark);
-  /* A solid strip along the bottom edge, where it meets the next section, hides sub-pixel seams. */
-  background: linear-gradient(to top, currentColor 4px, transparent 4px);
-
-  svg { position: absolute; inset: 0; width: 200%; height: 100%; }
-  path { animation: waveDrift 18s linear infinite; }
-  path:nth-child(1) { fill: color-mix(in srgb, var(--sky) 35%, transparent); animation-duration: 26s; }
-  path:nth-child(2) { fill: color-mix(in srgb, var(--brand) 45%, transparent); animation-duration: 20s; animation-direction: reverse; }
-  path:nth-child(3) { fill: currentColor; }
-}
-/* White variant: rises out of the dark section into the next white one. */
-.waveLight {
-  color: var(--bg);
-
-  path:nth-child(1) { fill: color-mix(in srgb, var(--sky) 30%, transparent); }
-  path:nth-child(2) { fill: color-mix(in srgb, var(--brand) 40%, transparent); }
-}
-/* Light variant: a lower, quieter swell from white into the tinted Capabilities section. */
-.waveSoft {
-  --wave-h: clamp(40px, 5vw, 72px);
-  color: var(--bg-soft);
-
-  path:nth-child(1) { fill: color-mix(in srgb, var(--sky) 22%, transparent); }
-  path:nth-child(2) { fill: color-mix(in srgb, var(--brand) 10%, transparent); }
-}
-@keyframes waveDrift {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
 }
 
 /* ---------- Five pillars: first two wide ---------- */
@@ -388,9 +345,6 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   font-size: var(--text-small);
 }
 
-/* Once UI styles `a:not(.button)` at (0,1,1); two classes win without !important. */
-.row.row, .insightLead.insightLead { color: var(--ink); text-decoration: none; }
-
 /* Small drawings: tokens only, never text. */
 .art { width: 100%; height: auto; margin-top: 8px; }
 .artFill { fill: var(--bg); stroke: var(--line-strong); }
@@ -402,98 +356,107 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
 .artGuard { fill: none; stroke: var(--cyan); stroke-width: 1.5; stroke-dasharray: 3 5; stroke-linecap: round; }
 .artTick { fill: none; stroke: var(--brand); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---------- Rows: links listed, not boxed ---------- */
-.rows {
+/* ---------- Compliance: three neutral cards and a dark one for where it ends, each with the document of that step ---------- */
+.chain {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--line);
-
-  li { border-bottom: 1px solid var(--line); }
-}
-.row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 20px 4px;
-  color: var(--ink);
-  text-decoration: none;
-  transition: padding var(--dur-2) var(--ease-out), background-color var(--dur-2);
-  @include focus;
-
-  > span:first-child { display: grid; gap: 6px; }
-  b { font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.01em; }
-  span span { color: var(--ink-2); font-size: var(--text-small); }
-  .index { color: var(--ink-3); font-size: var(--text-meta); }
-  .arrow { color: var(--brand); font-size: 1.125rem; }
-  &:hover { padding-left: 14px; padding-right: 14px; background: var(--bg-tint); }
-}
-
-/* ---------- Compliance: copy left, flow right ---------- */
-.splitWide {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: clamp(32px, 6vw, 80px);
-  align-items: start;
+  gap: 16px;
+  @include bp.up(md) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include bp.up(xl) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
-  > div { display: grid; gap: 28px; }
-  @include bp.down(lg) { grid-template-columns: minmax(0, 1fr); }
-}
-.flow {
-  margin: 0;
-  padding: clamp(24px, 3vw, 36px);
-  border-radius: var(--radius-lg);
-  border: 1px solid color-mix(in srgb, var(--brand) 18%, var(--line));
-  background:
-    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(170deg, var(--bg-tint), var(--bg));
-
-  figcaption { @include mono(var(--text-meta), 0.08em); color: var(--brand); margin-bottom: 24px; }
-  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  li {
+  > li {
     position: relative;
-    display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: 16px;
-    align-items: center;
-    padding: 16px 18px;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    font-size: var(--text-small);
-    color: var(--ink-2);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 24px 18px 0;
+    border-radius: 20px;
+    overflow: hidden;
+    color: var(--ink);
+    background: var(--bg-soft);
+    /* The same height for all four, so their top edges line up; the rows are shorter in the wide two-column cards. */
+    > :last-child {
+      margin-top: auto;
+      min-height: 325px;
+      box-shadow: var(--shadow);
+      @media (min-width: 1024px) and (max-width: 1279px) { min-height: 268px; }
+    }
+    > p { margin: 0 0 18px; color: var(--ink-2); font-size: var(--text-small); }
+    > h3 { font-size: 1.375rem; }
   }
-  /* Connector between steps. */
-  li + li::before {
-    content: "";
-    position: absolute;
-    left: 37px;
-    top: -15px;
-    height: 15px;
-    border-left: 2px dashed color-mix(in srgb, var(--brand) 45%, transparent);
-  }
-  li > span:last-child { display: grid; gap: 2px; }
-  b { color: var(--ink); font-weight: 600; font-size: var(--text-body); }
-  li:last-child {
-    background: var(--brand);
-    border-color: var(--brand);
-    color: var(--on-brand);
-    b { color: var(--on-brand); }
-    .flowNode { background: var(--on-brand); color: var(--brand); border-color: var(--on-brand); }
+  > li[data-tone="dark"] {
+    color: var(--dark-ink);
+    background: radial-gradient(320px 260px at 100% 0%, var(--dark-glow), transparent 70%), var(--dark);
+    > h3, > p { color: inherit; }
   }
 }
-.flowNode {
+.chainNo {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 8px;
   border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
-  background: var(--bg-tint);
-  color: var(--brand);
-  @include mono(var(--text-meta), 0.04em);
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  font-weight: 600;
+  font-size: var(--text-small);
+}
+/* The control is a file: set in mono, on the same sheet as the other documents. */
+.policy {
+  margin-bottom: -8px;
+  padding-bottom: 8px;
+  border-radius: 14px 14px 0 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 0.8125rem/1.4 var(--font-mono);
+
+  > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--line);
+    span { padding: 3px 9px; border-radius: 999px; background: var(--bg-soft); color: var(--ink-3); font: 400 0.75rem/1.4 var(--font-sans); }
+  }
+  ul { list-style: none; margin: 0; padding: 20px 18px; display: grid; gap: 22px; }
+  li { margin: 0; padding: 0; }
+  li b { color: var(--brand); font-weight: 500; }
+}
+.topics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px 32px;
+  @include bp.up(lg) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  li { margin: 0; padding: 0; }
+  b { color: var(--ink); font-weight: 600; font-size: 1.0625rem; transition: color var(--dur-2); }
+  span { color: var(--ink-2); font-size: var(--text-small); }
+  .arrow { color: var(--brand); margin-left: 4px; }
+  a:hover b { color: var(--brand); }
+  a:hover .arrow { transform: translateX(4px); }
+}
+/* Once UI styles `a:not(.button)` at (0,1,1); two classes win without !important. */
+.topic.topic {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  text-decoration: none;
+  @include focus;
+}
+.chainFoot {
+  display: grid;
+  gap: 28px clamp(32px, 5vw, 64px);
+  align-items: start;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  @include bp.up(lg) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ---------- Outputs: inset tinted panel ---------- */
@@ -560,7 +523,12 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
     color: var(--dark-ink);
     p { color: var(--dark-ink-2); }
     h3 { color: var(--dark-ink); }
-    > p:first-of-type { color: var(--sky); } // eyebrow
+    // eyebrow: the light pill fill would leave the sky text unreadable here
+    > p:first-of-type {
+      color: var(--sky);
+      background: color-mix(in srgb, var(--sky) 12%, transparent);
+      border-color: color-mix(in srgb, var(--sky) 40%, transparent);
+    }
     .panelMark { background: color-mix(in srgb, var(--sky) 14%, transparent); color: var(--sky); border-color: var(--dark-line); }
   }
 }
@@ -578,51 +546,78 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 }
 
-/* ---------- Insights ---------- */
+/* ---------- Insights: white cards; the lead spans the page with its document on navy ---------- */
 .insights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: clamp(24px, 4vw, 56px);
-  align-items: stretch;
-  @include bp.down(lg) { grid-template-columns: minmax(0, 1fr); }
-}
-.insightLead {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  min-height: 300px;
-  padding: clamp(28px, 4vw, 44px);
-  border-radius: var(--radius-lg);
-  border: 1px solid color-mix(in srgb, var(--brand) 18%, var(--line));
-  background:
-    radial-gradient(520px 300px at 100% 100%, color-mix(in srgb, var(--cyan) 14%, transparent), transparent 70%),
-    linear-gradient(160deg, var(--bg-tint), var(--bg));
-  color: var(--ink);
-  text-decoration: none;
-  position: relative;
-  /* No lift here: the Tilt wrapper moves the card, and a hover transform would override it. */
-  @include focus;
+  gap: 20px;
+  @include bp.up(lg) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  .index { color: var(--brand); }
-  /* Room on the right for the 3D supply-chain model on wide screens. */
-  @include bp.up(lg) {
-    padding-right: 42%;
-    h3 { font-size: 2rem; } /* same as the practice titles */
+  > li {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    transition: border-color var(--dur-2), box-shadow var(--dur-2);
+    &:hover { border-color: var(--line-strong); box-shadow: var(--shadow); }
+    &:focus-within:has(:focus-visible) { outline: var(--focus-ring); outline-offset: 3px; }
+  }
+  > li:first-child {
+    grid-column: 1 / -1;
+    @include bp.up(lg) { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); }
+    .insight { padding-block: clamp(28px, 5vw, 60px); }
+    h3 { @include bp.up(lg) { font-size: 2.25rem; } }
   }
 }
 .insightArt {
-  position: absolute;
-  top: 6%;
-  right: 0;
-  bottom: 6%;
-  width: 44%;
-  pointer-events: none;
-  @include bp.down(lg) { display: none; }
+  display: grid;
+  align-items: end;
+  padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 48px) 0;
+  background: radial-gradient(520px 360px at 100% 0%, var(--dark-glow), transparent 70%), var(--dark);
+}
+.insight.insight {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(24px, 4vw, 40px);
+  color: var(--ink);
+  text-decoration: none;
+  outline: none;
+  /* The whole card is the link, the sample document included. */
+  &::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  h3 { text-wrap: balance; }
+}
+.excerpt {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  line-height: 1.6;
+  max-width: 60ch;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.insightFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--ink-3);
+  font-size: var(--text-small);
+  .more { margin: 0; padding: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .insightLead, .artifacts li, .row, .arrow { transition: none; }
-  .insightLead:hover, .artifacts li:hover { transform: none; }
+  .insights > li, .artifacts li, .arrow { transition: none; }
+  .artifacts li:hover { transform: none; }
 }
 
 /* ---------- Capabilities: one large row per practice (homepage) ---------- */
@@ -641,9 +636,9 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
 }
 /*
  * Four clear levels, each well below the one above (wide screens): section 56, practice 32, point 24, text 18/16.
- * The section heading is raised only where it introduces these rows.
+ * The other homepage sections use the same section size (lifecycle.module.scss has its own copy).
  */
-:has(+ .prows) h2 { font-size: clamp(2.125rem, 4.4vw, 3.5rem); letter-spacing: -0.04em; line-height: 1.05; }
+:has(+ .prows) h2, :has(+ .chain) h2, :has(+ .insights) h2 { font-size: clamp(2.125rem, 4.4vw, 3.5rem); letter-spacing: -0.04em; line-height: 1.05; }
 .prowText[id] { scroll-margin-top: 96px; }
 /* 02 / 05 and one bar per practice; the current bar fills when its practice is read. */
 .prowNo {
@@ -747,13 +742,13 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
     padding: 14px 0;
     border-top: 1px solid var(--line-strong);
 
-    /* While this practice is read, a brand line sweeps along each point in turn. */
+    /* While this practice is read, a darker line sweeps along each point in turn. */
     &::before {
       content: "";
       position: absolute;
       inset: -1px 0 auto;
       height: 1px;
-      background: var(--brand);
+      background: var(--ink-3);
       transform: scaleX(0);
       transform-origin: 0 50%;
       transition: transform var(--dur-3) var(--ease-out);
@@ -765,7 +760,7 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   span { color: var(--ink-2); font-size: 1rem; line-height: 1.45; }
 }
 .prow[data-active] .points li::before { transform: scaleX(1); }
-/* Practice CTA: filled primary button at the 44px minimum touch target (hero buttons are 48px). */
+/* Quiet on purpose: five filled buttons would compete with the one the page asks for. */
 .prowLink.prowLink {
   display: inline-flex;
   align-items: center;
@@ -774,28 +769,20 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   margin-top: 4px;
   padding: 0 16px 0 18px;
   border-radius: 10px;
-  border: 1px solid var(--brand);
-  /* Solid colours only: a gradient can't transition and snaps, which reads as a blink. */
-  background-color: var(--brand);
-  color: var(--on-brand);
+  border: 1px solid var(--line-control);
+  background-color: var(--bg);
+  color: var(--ink);
   font: 600 var(--text-small) / 1 var(--font-sans);
   text-decoration: none;
-  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--brand) 70%, transparent);
-  transition: background-color var(--dur-2), border-color var(--dur-2), box-shadow var(--dur-2);
+  transition: border-color var(--dur-2), color var(--dur-2);
   @include focus;
 
   /* No lift: moving the button out from under the cursor makes hover flicker at its edge. */
-  &:hover {
-    background-color: var(--brand-strong);
-    border-color: var(--brand-strong);
-    color: var(--on-brand);
-    box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--brand) 70%, transparent);
-  }
+  &:hover { border-color: var(--brand); color: var(--brand); }
   &:hover > :last-child { transform: translateX(3px); }
   > :last-child { transition: transform var(--dur-2); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wave path { animation: none; }
   .prowText, .points li::before, .prowNo i[data-on]::before { transition: none; }
   .prowLink.prowLink, .prowLink.prowLink > :last-child { transition: none; }
 }

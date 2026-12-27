@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { ControlMap } from "@/components/diagrams/ControlMap";
+import { DeliverableDocs } from "@/components/diagrams/DeliverableDocs";
 import { JumpLinks } from "@/components/layout";
 import { JsonLd, canonical, serviceSchema } from "@/components/seo/JsonLd";
-import { FrameworkCards, FrameworkList, FrameworkQuickLinks, PageHero } from "@/components/sections";
+import { CapabilityList, FrameworkCards, FrameworkList, FrameworkQuickLinks, PageHero } from "@/components/sections";
 import {
-  BoundaryStatement, Button, ButtonRow, Checklist, CtaBlock, Faq, Inset, Grid, Ledger, LedgerRow, Page, Section, SectionHead, Split,
+  BoundaryStatement, Button, ButtonRow, Checklist, CtaBlock, Faq, Grid, Page, Section, SectionHead, Split,
 } from "@/components/ui";
 import { liveFrameworks } from "@/resources/frameworks";
 import { livePlatformIds } from "@/resources/gating";
@@ -55,7 +56,7 @@ export default function CompliancePage() {
       <JumpLinks
         items={[
           { id: "frameworks", label: "Frameworks" },
-          ...capabilities.map((c) => ({ id: c.id, label: c.title })),
+          ...capabilities.map((c) => ({ id: c.id, label: c.title.split(" & ")[0] })),
           { id: "role", label: "Our role" },
           { id: "faq", label: "FAQ" },
         ]}
@@ -77,14 +78,12 @@ export default function CompliancePage() {
       </Section>
 
       <Section tone="soft">
-        <SectionHead eyebrow="Governance & readiness" title="Services that apply to any framework." />
-        <Ledger>
-          {capabilities.map((c) => (
-            <LedgerRow key={c.id} id={c.id} title={c.title} tools={platforms.flatMap((p) => c.tools?.[p] ?? [])}>
-              <p>{c.body}</p>
-            </LedgerRow>
-          ))}
-        </Ledger>
+        <CapabilityList
+          eyebrow="Governance & readiness"
+          title="Services that apply to any framework."
+          lead={pillar.line}
+          items={capabilities.map((c) => ({ ...c, tools: platforms.flatMap((p) => c.tools?.[p] ?? []) }))}
+        />
       </Section>
 
       <Section id="role">
@@ -114,12 +113,7 @@ export default function CompliancePage() {
 
       {pillar.deliverables.length > 0 && (
         <Section id="deliverables">
-          <Inset>
-            <Split>
-              <SectionHead eyebrow="What you get" title="Typical outputs." />
-              <Checklist items={pillar.deliverables} />
-            </Split>
-          </Inset>
+          <DeliverableDocs slug={pillar.slug} title="What you get." items={pillar.deliverables} />
         </Section>
       )}
 

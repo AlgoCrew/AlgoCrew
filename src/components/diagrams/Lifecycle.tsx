@@ -16,11 +16,11 @@ import s from "./lifecycle.module.scss";
  * Two views of the same seven stages:
  * - Timeline: a vertical list with icon rings and every stage's controls visible. The server HTML,
  *   the view without JavaScript, and the view below 1024px.
- * - Track (1024px and wider, after hydration): the stages left to right on a wave, like a pipeline
- *   run, with a security rail under every stage that loops from Monitor back into Plan.
+ * - Tabs (1024px and wider, after hydration): the stages left to right, each under its own progress
+ *   bar, and the chosen stage's controls on a white sheet like the page's other documents.
  *   An auto-advancing tabbed carousel per the WAI-ARIA APG carousel pattern: play/pause first
  *   in the tab order; hover pauses; keyboard focus or choosing a stage stops rotation until Play;
- *   the arc to the next stage draws over ADVANCE_MS and its animationend advances, so the
+ *   the current stage's bar fills over ADVANCE_MS and its animationend advances, so the
  *   animation and the timing cannot drift; only runs on screen; starts stopped with reduced
  *   motion; the panel is announced only while stopped.
  * Only one view is displayed at a time (CSS), so assistive technology sees one.
@@ -128,35 +128,6 @@ const LAST = N - 1;
 const ADVANCE_MS = 6000;
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/* Track geometry in a 1000×320 box: nodes on a line, a wave of half-circles centred on them
-   (above for even stages, below for odd), and a rail underneath that returns Monitor to Plan. */
-const W = 1000;
-const H = 320;
-const STEP = 140;
-const RR = STEP / 2; // wave radius: neighbouring half-circles meet halfway between nodes
-const X0 = 80;
-const Y = 125;
-const RAIL = 278;
-const NODE_R = 40;
-const x = (i: number) => X0 + i * STEP;
-const up = (i: number) => i % 2 === 0; // even stages carry their half-circle above
-const apex = (i: number) => `${x(i)} ${up(i) ? Y - RR : Y + RR}`;
-/** From stage i's apex to stage i+1's apex: two quarter circles through the midpoint. */
-const seg = (i: number) =>
-  `A${RR} ${RR} 0 0 ${up(i) ? 1 : 0} ${x(i) + RR} ${Y}A${RR} ${RR} 0 0 ${up(i + 1) ? 1 : 0} ${apex(i + 1)}`;
-const wave =
-  `M${X0 - RR} ${Y}` +
-  LIFECYCLE.map(
-    (_, i) => `A${RR} ${RR} 0 0 ${up(i) ? 1 : 0} ${x(i) + RR} ${Y}`,
-  ).join("");
-const done = (n: number) =>
-  n === 0
-    ? ""
-    : `M${apex(0)}` + Array.from({ length: n }, (_, i) => seg(i)).join("");
-/** Monitor down to the rail, back along it, and up into Plan. */
-const ret = `M${x(LAST)} ${Y + NODE_R}V${RAIL - 20}Q${x(LAST)} ${RAIL} ${x(LAST) - 20} ${RAIL}H${x(0) + 20}Q${x(0)} ${RAIL} ${x(0)} ${RAIL - 20}V${Y + NODE_R + 6}`;
-const live = (i: number) => (i === LAST ? ret : `M${apex(i)}${seg(i)}`);
-
 const Icon = ({ stage, className }: { stage: Stage; className: string }) => (
   <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
     {stage.icon}
@@ -212,7 +183,7 @@ export function Lifecycle() {
 
   if (!hydrated) {
     return (
-      <div>
+      <div className={s.root}>
         <Timeline />
       </div>
     );
@@ -241,7 +212,7 @@ export function Lifecycle() {
   const stage = LIFECYCLE[selected];
 
   return (
-    <div>
+    <div className={s.root}>
       <div className={s.mobileOnly}>
         <Timeline />
       </div>
@@ -261,97 +232,71 @@ export function Lifecycle() {
           if (!(e.target as HTMLElement).dataset.rotation) setPlaying(false);
         }}
       >
-        <div className={s.track}>
-          <svg className={s.arcs} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-            <defs>
-              <marker
-                id="life-arrow"
-                viewBox="0 0 10 10"
-                refX="7"
-                refY="5"
-                markerWidth="5"
-                markerHeight="5"
-                orient="auto-start-reverse"
-              >
-                <path d="M1 1l7 4-7 4" className={s.arrowHead} />
-              </marker>
-            </defs>
-            <path d={wave} className={s.arcBase} />
-            {selected > 0 && <path d={done(selected)} className={s.arcDone} />}
-            {/* Security rail: Monitor feeds back into Plan, with a check under every stage. */}
-            <path d={ret} className={s.rail} markerEnd="url(#life-arrow)" />
-            {LIFECYCLE.map((_, i) =>
-              i === 0 || i === LAST ? null : (
-                <line
-                  key={i}
-                  x1={x(i)}
-                  x2={x(i)}
-                  y1={up(i) ? Y + NODE_R + 4 : Y + RR + 4}
-                  y2={RAIL}
-                  className={s.tick}
-                />
-              ),
-            )}
-            {LIFECYCLE.map((_, i) => (
-              <path
-                key={`sh${i}`}
-                transform={`translate(${x(i) - 9} ${RAIL - 10}) scale(0.75)`}
-                d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"
-                className={s.shield}
-              />
-            ))}
-            {/* The path to the next stage draws itself; when it finishes, the track advances. */}
-            <path
-              key={selected}
-              d={live(selected)}
-              pathLength={1}
-              className={s.arcLive}
-              onAnimationEnd={() =>
-                setSelected((n) => (n === LAST ? 0 : n + 1))
-              }
-            />
-          </svg>
-          <p className={s.railLabel} aria-hidden="true">
-            Security controls at every stage · Monitoring feeds back into
-            planning
-          </p>
-
-          <div
-            role="tablist"
-            aria-label="Delivery stages"
-            aria-orientation="horizontal"
-          >
-            {LIFECYCLE.map((st, i) => (
-              <button
-                key={st.name}
-                ref={(el) => {
-                  tabs.current[i] = el;
-                }}
-                id={`life-tab-${i}`}
-                type="button"
-                role="tab"
-                className={s.node}
-                style={{
-                  left: `${(x(i) / W) * 100}%`,
-                  top: `${(Y / H) * 100}%`,
-                  width: `${((NODE_R * 2) / W) * 100}%`,
-                }}
-                aria-selected={i === selected}
-                aria-controls="life-panel"
-                tabIndex={i === selected ? 0 : -1}
-                data-done={i < selected || undefined}
-                onClick={() => choose(i)}
-                onKeyDown={onKey(i)}
-              >
-                <span className={s.badge}>{pad(i + 1)}</span>
-                <Icon stage={st} className={s.nodeIcon} />
-                <span className={s.nodeName}>{st.name}</span>
-              </button>
-            ))}
-          </div>
+        <div
+          className={s.tabs}
+          role="tablist"
+          aria-label="Delivery stages"
+          aria-orientation="horizontal"
+        >
+          {LIFECYCLE.map((st, i) => (
+            <button
+              key={st.name}
+              ref={(el) => {
+                tabs.current[i] = el;
+              }}
+              id={`life-tab-${i}`}
+              type="button"
+              role="tab"
+              className={s.tab}
+              aria-selected={i === selected}
+              aria-controls="life-panel"
+              tabIndex={i === selected ? 0 : -1}
+              data-done={i < selected || undefined}
+              onClick={() => choose(i)}
+              onKeyDown={onKey(i)}
+            >
+              {/* Re-keyed so it restarts; when it is full, the next stage opens (Monitor returns to Plan). */}
+              <span className={s.progress} aria-hidden="true">
+                {i === selected && (
+                  <i
+                    key={selected}
+                    onAnimationEnd={() =>
+                      setSelected((n) => (n === LAST ? 0 : n + 1))
+                    }
+                  />
+                )}
+              </span>
+              <Icon stage={st} className={s.icon} />
+              {st.name}
+            </button>
+          ))}
         </div>
 
         <div className={s.side}>
+          <div
+            className={s.panel}
+            id="life-panel"
+            role="tabpanel"
+            aria-labelledby={`life-tab-${selected}`}
+            aria-live={running ? "off" : "polite"}
+            tabIndex={0}
+          >
+            {/* Re-keyed so the new stage slides in. */}
+            <div key={selected} className={s.panelBody}>
+              <div>
+                <p
+                  className={s.kicker}
+                >{`Stage ${pad(selected + 1)} of ${pad(N)}`}</p>
+                <h3>{stage.name}</h3>
+                <p className={s.purpose}>{stage.purpose}</p>
+              </div>
+              <ul className={s.checks}>
+                {stage.controls.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
           <div className={s.bar}>
             <button
               type="button"
@@ -376,6 +321,7 @@ export function Lifecycle() {
             <p className={s.count} aria-hidden="true">
               <b>{pad(selected + 1)}</b> / {pad(N)}
             </p>
+            <p className={s.note}>Monitoring feeds back into planning.</p>
             <div className={s.arrows}>
               <button
                 type="button"
@@ -397,45 +343,6 @@ export function Lifecycle() {
                   <path d="m6 3 5 5-5 5" />
                 </svg>
               </button>
-            </div>
-          </div>
-
-          <div
-            className={s.panel}
-            id="life-panel"
-            role="tabpanel"
-            aria-labelledby={`life-tab-${selected}`}
-            aria-live={running ? "off" : "polite"}
-            tabIndex={0}
-          >
-            {/* Time until the next stage; re-keyed so it restarts with each stage, pauses with the loop.
-                Kept outside panelBody: its slide-in transform would otherwise anchor the line under the text. */}
-            <span
-              key={`p${selected}`}
-              className={s.progress}
-              aria-hidden="true"
-            />
-            {/* Re-keyed so the new stage slides in. */}
-            <div key={selected} className={s.panelBody}>
-              <div className={s.panelLead}>
-                <div className={s.panelHead}>
-                  <span className={s.ring} aria-hidden="true">
-                    <Icon stage={stage} className={s.icon} />
-                  </span>
-                  <div>
-                    <p
-                      className={s.kicker}
-                    >{`Stage ${pad(selected + 1)} of ${pad(N)}`}</p>
-                    <h3>{stage.name}</h3>
-                  </div>
-                </div>
-                <p className={s.purpose}>{stage.purpose}</p>
-              </div>
-              <ul className={s.checks}>
-                {stage.controls.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>

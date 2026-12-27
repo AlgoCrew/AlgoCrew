@@ -1,11 +1,10 @@
 import Image from "next/image";
 import { PracticeLoop } from "@/components/diagrams/PracticeLoop";
 import { PracticePanel } from "@/components/diagrams/PracticePanel";
-import { SupplyChainScene } from "@/components/diagrams/SupplyChainScene";
+import { SampleDoc, type Doc } from "@/components/diagrams/DeliverableDocs";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { Chips, Eyebrow, Heading } from "@/components/ui";
-import { Tilt } from "@/components/ui/Tilt";
 import s from "./home.module.scss";
 
 /**
@@ -86,66 +85,106 @@ export function PracticeRows({
   );
 }
 
-/* ---------- Compliance: links as rows, and how a requirement becomes evidence ---------- */
+/* ---------- Compliance: one requirement followed, document by document, to its evidence ---------- */
 
-const FLOW = [
+/** Invented sample content, marked "Sample" on each document. The control is a short policy file instead of rows. */
+const CHAIN: readonly { label: string; text: string; doc?: Doc }[] = [
   {
     label: "Requirement",
     text: "Access to regulated data is restricted and logged.",
+    doc: {
+      name: "Requirement",
+      rows: [
+        ["Customer data", "Regulated", "In scope"],
+        ["Access", "Named roles only", "Required"],
+        ["Logging", "Every access", "Required"],
+      ],
+    },
   },
   { label: "Control", text: "Identity policy and logging, defined as code." },
   {
     label: "Check",
     text: "Policy evaluated on every change, and continuously after.",
+    doc: {
+      name: "Policy check",
+      rows: [
+        ["Access by role", "On every change", "Passed"],
+        ["Access logs on", "Continuously", "Passed"],
+        ["Unused access", "Continuously", "!Review"],
+      ],
+    },
   },
-  { label: "Evidence", text: "A dated record your assessor can open." },
+  {
+    label: "Evidence",
+    text: "A dated record your assessor can open.",
+    doc: {
+      name: "Evidence record",
+      rows: [
+        ["Access review", "Signed and dated", "Filed"],
+        ["Access logs", "Daily export", "Filed"],
+        ["Change approval", "Linked ticket", "Filed"],
+      ],
+    },
+  },
 ];
 
-export function ComplianceSplit({
-  head,
+const POLICY = [
+  ["data", "customer-records"],
+  ["allow", "role: support-lead"],
+  ["require", "mfa"],
+  ["log", "every access"],
+  ["deny", "everyone else"],
+] as const;
+
+export function ComplianceChain({
   links,
   foot,
 }: {
-  head: ReactNode;
   links: readonly { href: string; title: string; text: string }[];
   foot?: ReactNode;
 }) {
   return (
-    <div className={s.splitWide}>
-      <div>
-        {head}
-        <ul className={s.rows}>
-          {links.map((l) => (
-            <li key={l.href} data-reveal="">
-              <Link href={l.href} className={s.row}>
-                <span>
-                  <b>{l.title}</b>
-                  <span>{l.text}</span>
-                </span>
-                <Arrow />
-              </Link>
-            </li>
-          ))}
-        </ul>
-        {foot}
-      </div>
-      <Tilt>
-        <figure className={s.flow} data-reveal="">
-          <figcaption>How one requirement is handled</figcaption>
-          <ol>
-            {FLOW.map((f, i) => (
-              <li key={f.label} data-depth={i === FLOW.length - 1 ? "2" : ""}>
-                <span className={s.flowNode}>{`0${i + 1}`}</span>
-                <span>
-                  <b>{f.label}</b>
-                  {f.text}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </figure>
-      </Tilt>
-    </div>
+    <>
+      <ol className={s.chain}>
+        {CHAIN.map((step, i) => (
+          <li key={step.label} data-reveal="" data-tone={i === CHAIN.length - 1 ? "dark" : undefined}>
+            <span className={s.chainNo} aria-hidden="true">{i + 1}</span>
+            <Heading as="h3">{step.label}</Heading>
+            <p>{step.text}</p>
+            {step.doc ? (
+              <SampleDoc doc={step.doc} />
+            ) : (
+              <div className={s.policy} aria-hidden="true">
+                <div>
+                  <b>access-policy</b>
+                  <span>Sample</span>
+                </div>
+                <ul>
+                  {POLICY.map(([key, value]) => (
+                    <li key={key}>
+                      <b>{key}</b> {value}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+      <ul className={s.topics}>
+        {links.map((l) => (
+          <li key={l.href} data-reveal="">
+            <Link href={l.href} className={s.topic}>
+              <b>
+                {l.title} <Arrow />
+              </b>
+              <span>{l.text}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {foot && <div className={s.chainFoot}>{foot}</div>}
+    </>
   );
 }
 
@@ -301,44 +340,47 @@ export function EngagementPanels({
   );
 }
 
-/* ---------- Insights: one featured post, the rest as rows ---------- */
+/* ---------- Insights: the lead article with a sample of what it is about, then the rest ---------- */
+
+const DEPENDENCY_REVIEW: Doc = {
+  name: "Dependency review",
+  rows: [
+    ["New release", "Published 2 hours ago", "!Held"],
+    ["Install script", "Added in this version", "!Blocked"],
+    ["Lockfile", "Matches the registry", "Passed"],
+    ["Publish token", "Short-lived", "Passed"],
+  ],
+};
 
 export function InsightsFeature({
   posts,
 }: {
-  posts: readonly { href: string; category: string; title: string }[];
+  posts: readonly { href: string; category: string; title: string; excerpt: string; meta: string }[];
 }) {
-  const [first, ...rest] = posts;
-  if (!first) return null;
   return (
-    <div className={s.insights}>
-      <Tilt>
-        <Link href={first.href} className={s.insightLead} data-reveal="">
-          <span className={s.index} data-depth="">
-            {first.category}
-          </span>
-          <Heading as="h3" size="h2">
-            {first.title}
-          </Heading>
-          <span className={s.more} data-depth="">
-            Read the article <Arrow />
-          </span>
-          <SupplyChainScene className={s.insightArt} />
-        </Link>
-      </Tilt>
-      <ul className={s.rows}>
-        {rest.map((p) => (
-          <li key={p.href} data-reveal="">
-            <Link href={p.href} className={s.row}>
-              <span>
-                <span className={s.index}>{p.category}</span>
-                <b>{p.title}</b>
+    <ul className={s.insights}>
+      {posts.map((p, i) => (
+        <li key={p.href} data-reveal="">
+          <Link href={p.href} className={s.insight}>
+            <span className={s.index}>{p.category}</span>
+            <Heading as="h3" size={i === 0 ? "h2" : undefined}>
+              {p.title}
+            </Heading>
+            <span className={s.excerpt}>{p.excerpt}</span>
+            <span className={s.insightFoot}>
+              <span>{p.meta}</span>
+              <span className={s.more}>
+                Read the article <Arrow />
               </span>
-              <Arrow />
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+            </span>
+          </Link>
+          {i === 0 && (
+            <div className={s.insightArt}>
+              <SampleDoc doc={DEPENDENCY_REVIEW} />
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }

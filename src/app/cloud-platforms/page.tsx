@@ -64,7 +64,7 @@ export default function CloudPlatformsPage() {
       )}
 
       <Section tone="dark" id="clouds">
-        <SectionHead eyebrow="Where we deliver" title="Public, private and on-premises clouds." />
+        <SectionHead eyebrow="Where we deliver" title={"Public, private and on\u2011premises clouds."} />
         <PlatformList />
       </Section>
 

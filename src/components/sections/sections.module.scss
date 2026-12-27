@@ -314,24 +314,107 @@
 }
 
 /* ---------- Problems list (pillar hero aside; prototype: pillar-cloud-security.html) ---------- */
-.problemsLabel {
-  margin: 0 0 12px;
-  @include mono(var(--text-meta), 0.08em);
-  line-height: 1;
-  color: var(--ink-3);
-}
-.problems {
+.pairs {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-left: 2px solid var(--brand);
 
   li {
-    padding: 14px 0 14px 20px;
-    font-size: 1rem;
-    color: var(--ink-2);
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(32px, 6vw, 88px);
+    padding: 28px 0;
+    border-top: 1px solid var(--line-strong);
   }
-  li + li { border-top: 1px solid var(--line); }
+  p { margin: 0; text-wrap: pretty; }
+  p:first-child { font-size: 1.125rem; line-height: 1.5; color: var(--ink-2); }
+  p:last-child {
+    position: relative;
+    padding-left: 44px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    /* Arrow from the problem to its answer. */
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: calc(100% - 1.3em);
+      width: 24px;
+      height: 1.3em;
+      background: var(--pair-accent, var(--brand));
+      mask: linear-gradient(var(--ink) 0 0) 0 50% / 22px 2px no-repeat, conic-gradient(from 225deg at 100% 50%, var(--ink) 0 90deg, transparent 0) 100% 50% / 9px 14px no-repeat;
+    }
+  }
+  small {
+    display: block;
+    margin-bottom: 12px;
+    @include mono(var(--text-meta), 0.08em);
+    color: var(--pair-accent, var(--brand));
+  }
+
+  /* Wide screens: the labels of the first row head the two columns. */
+  @include bp.up(lg) {
+    li:first-child { border-top: 0; padding-top: 0; }
+    li + li small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    li:first-child p:last-child::before { bottom: auto; top: calc(1.4 * var(--text-meta) + 12px); }
+  }
+  @include bp.down(lg) {
+    li { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+    p:last-child { padding-left: 0; font-size: 1.25rem; &::before { display: none; } }
+    small { margin-bottom: 6px; }
+  }
+}
+[data-tone="dark"] .pairs {
+  --pair-accent: var(--sky);
+  li { border-color: var(--dark-line); }
+  p:first-child { color: var(--dark-ink-2); }
+}
+
+/* ---------- Capabilities: open list beside a heading that stays ---------- */
+.capSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 88px);
+  @include bp.down(lg) { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+.capHead {
+  position: sticky;
+  top: 160px;
+  align-self: start;
+  @include bp.down(lg) { position: static; }
+}
+/* Fills what is left of the screen under the heading; left out where that is too little to read. */
+.capRing {
+  display: none;
+  position: relative;
+  @media (min-width: 1024px) and (min-height: 700px) { display: block; height: clamp(230px, calc(100vh - 480px), 420px); }
+}
+.caps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    padding: 32px 0;
+    border-top: 1px solid var(--line-strong);
+    scroll-margin-top: 130px;
+  }
+  li:first-child { border-top: 0; padding-top: 0; scroll-margin-top: 160px; }
+  h3 { font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.2; }
+  p { margin: 0; max-width: 60ch; color: var(--ink-2); }
+  /* The capability being read, matched by the lit part of the ring. */
+  @include bp.up(lg) {
+    li { scroll-margin-top: max(130px, 40vh); }
+    li:first-child { scroll-margin-top: 160px; }
+    h3 { transition: color var(--dur-2); }
+    li[data-active] h3 { color: var(--brand); }
+  }
+  .capTools { font: 500 var(--text-label)/1.6 var(--font-mono); color: var(--ink-3); }
 }
 
 /* ---------- At-a-glance row (capability hero; prototype: service-devsecops.html) ---------- */

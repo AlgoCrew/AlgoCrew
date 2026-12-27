@@ -46,12 +46,9 @@
 .split > div:not(.grid) > * + * { margin-top: 24px; }
 .tight { padding: var(--section-tight) 0; }
 .soft { background: var(--bg-soft); }
-/* Energetic pages: tinted sections carry soft blue and mint glows in opposite corners. */
+/* Energetic pages: tinted sections carry one faint blue glow in a corner. */
 [data-energy] .soft {
-  background:
-    radial-gradient(700px 520px at 0% 35%, color-mix(in srgb, var(--mint) 8%, transparent), transparent 70%),
-    radial-gradient(760px 560px at 100% 100%, color-mix(in srgb, var(--sky) 30%, transparent), transparent 70%),
-    var(--bg-soft);
+  background: radial-gradient(760px 560px at 100% 100%, color-mix(in srgb, var(--sky) 12%, transparent), transparent 70%), var(--bg-soft);
 }
 .dark {
   background: var(--dark);
@@ -59,7 +56,7 @@
 }
 /*
  * Energetic pages: the dark section gets depth. Blue and sky aurora glows, a faint blueprint grid,
- * and a slightly lighter navy towards the bottom. The very top stays plain --dark so the wave above meets it cleanly.
+ * and a slightly lighter navy towards the bottom.
  */
 [data-energy] .dark {
   position: relative;
@@ -69,7 +66,7 @@
     radial-gradient(820px 560px at 92% 58%, color-mix(in srgb, var(--sky-strong) 12%, transparent), transparent 70%),
     linear-gradient(180deg, var(--dark) 0%, var(--dark) 15%, var(--dark-2) 60%, var(--dark) 100%);
 
-  /* Blueprint grid, faded out towards every edge so it never reads as a border against the waves. */
+  /* Blueprint grid, faded out towards every edge so it never reads as a border. */
   &::before {
     content: "";
     position: absolute;
@@ -154,15 +151,13 @@
   width: fit-content;
   padding: 7px 14px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--brand-tint-hover), color-mix(in srgb, var(--sky) 25%, var(--bg)));
-  border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
+  background: var(--brand-tint-hover);
   color: var(--brand-strong);
 
   &::before { display: none; }
 }
 [data-energy] .dark .eyebrow {
   background: color-mix(in srgb, var(--sky) 12%, transparent);
-  border-color: color-mix(in srgb, var(--sky) 40%, transparent);
   color: var(--sky);
 }
 

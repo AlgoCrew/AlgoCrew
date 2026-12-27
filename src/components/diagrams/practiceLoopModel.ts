@@ -15,10 +15,10 @@ import type { SceneHandle } from "./layeredPlatformScene";
 const RINGS = 280;
 const AROUND = 28;
 const SAMPLES = 240;
-const FOV = 24;
+export const FOV = 24;
 const TAU = Math.PI * 2;
 
-const token = (name: string) => new Color(getComputedStyle(document.documentElement).getPropertyValue(name).trim());
+export const token = (name: string) => new Color(getComputedStyle(document.documentElement).getPropertyValue(name).trim());
 
 /** Each shape by angle, clockwise from the top; `x` and `y` are its half width and half height. */
 const pow = (v: number, e: number) => Math.sign(v) * Math.abs(v) ** e;
@@ -39,8 +39,8 @@ const SHAPES: ((t: number, x: number, y: number) => [number, number, number])[] 
 /** Half turns of the ribbon around the loop, per shape. */
 const TWIST = [2, 4, 2, 2, 4];
 
-export function mountPracticeLoop(canvas: HTMLCanvasElement, host: HTMLElement): SceneHandle {
-  const steps = [...(host.closest("[data-steps]")?.querySelectorAll("[data-step]") ?? [])];
+/** Renderer, camera and the lit room a dark polished object reflects. Shared with capabilityRingModel.ts. */
+export function studio(canvas: HTMLCanvasElement) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
   renderer.toneMapping = ACESFilmicToneMapping;
@@ -60,6 +60,34 @@ export function mountPracticeLoop(canvas: HTMLCanvasElement, host: HTMLElement):
   const key = new DirectionalLight(token("--brand"), 6);
   key.position.set(5, 5, 3);
   scene.add(rim, key);
+  return {
+    renderer,
+    scene,
+    camera,
+    dispose() {
+      renderer.setAnimationLoop(null);
+      env.dispose();
+      renderer.dispose();
+    },
+  };
+}
+
+/** Reading position: 0 at the middle of the first step, 1 at the second, and so on. */
+export function readingAt(steps: Element[]) {
+  const middle = window.innerHeight / 2;
+  let before = 0;
+  for (let i = 0; i < steps.length; i++) {
+    const r = steps[i].getBoundingClientRect();
+    const centre = r.top + r.height / 2;
+    if (centre > middle) return i === 0 ? 0 : i - 1 + (middle - before) / (centre - before);
+    before = centre;
+  }
+  return Math.max(steps.length - 1, 0);
+}
+
+export function mountPracticeLoop(canvas: HTMLCanvasElement, host: HTMLElement): SceneHandle {
+  const steps = [...(host.closest("[data-steps]")?.querySelectorAll("[data-step]") ?? [])];
+  const { renderer, scene, camera, dispose } = studio(canvas);
 
   const geometry = new BufferGeometry();
   const position = new BufferAttribute(new Float32Array(RINGS * AROUND * 3), 3).setUsage(DynamicDrawUsage);
@@ -111,19 +139,6 @@ export function mountPracticeLoop(canvas: HTMLCanvasElement, host: HTMLElement):
   });
   io.observe(host);
 
-  /** Reading position: 0 at the middle of the first practice, 1 at the second, and so on. */
-  const reading = () => {
-    const middle = window.innerHeight / 2;
-    let before = 0;
-    for (let i = 0; i < steps.length; i++) {
-      const r = steps[i].getBoundingClientRect();
-      const centre = r.top + r.height / 2;
-      if (centre > middle) return i === 0 ? 0 : i - 1 + (middle - before) / (centre - before);
-      before = centre;
-    }
-    return steps.length - 1;
-  };
-
   const a = new Vector3();
   const b = new Vector3();
   /** Point at `u` (0 to 1) on the loop between shapes `from` and `to`. */
@@ -138,14 +153,14 @@ export function mountPracticeLoop(canvas: HTMLCanvasElement, host: HTMLElement):
   const side = new Vector3();
   const face = new Vector3();
 
-  let progress = reading();
+  let progress = readingAt(steps);
   let last = 0;
   renderer.setAnimationLoop((ms: number) => {
     const s = ms / 1000;
     const dt = Math.min(s - last, 0.05);
     last = s;
     if (!visible || !loops.length) return;
-    progress += (reading() - progress) * (1 - Math.exp(-dt * 5));
+    progress += (readingAt(steps) - progress) * (1 - Math.exp(-dt * 5));
     const p = Math.min(Math.max(progress, 0), SHAPES.length - 1);
     const i = Math.min(Math.floor(p), SHAPES.length - 2);
     const f = p - i;
@@ -184,13 +199,11 @@ export function mountPracticeLoop(canvas: HTMLCanvasElement, host: HTMLElement):
 
   return {
     dispose() {
-      renderer.setAnimationLoop(null);
       ro.disconnect();
       io.disconnect();
       geometry.dispose();
       material.dispose();
-      env.dispose();
-      renderer.dispose();
+      dispose();
     },
   };
 }

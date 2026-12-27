@@ -41,6 +41,7 @@ export type Service = {
   seo: { title: string; description: string };
   problems: string[];
   capabilities: Capability[];
+  /** On a pillar page each one is shown beside the problem at the same position. */
   deliverables: string[];
   /** Capability pages: the method as ledger rows (title, description, mono tool or technique list). */
   method?: { title: string; body: string; tools?: string[] }[];
@@ -90,8 +91,8 @@ export const services: Service[] = [
       "Costs and reliability vary from team to team.",
     ],
     deliverables: [
-      "Target architecture as diagrams and code.",
       "Landing zone: account or subscription structure, network, identity and guardrails.",
+      "Target architecture as diagrams and code.",
       "Roadmap with workloads ordered by value and risk.",
       "Handover sessions and documentation for the teams who will run it.",
     ],
@@ -201,9 +202,8 @@ export const services: Service[] = [
       { id: "devsecops", title: "DevSecOps", descriptor: "Security checks at every stage of delivery", body: "Security controls built into each stage of delivery, with evidence collected as a by-product.", page: "devsecops", inMenu: true },
       { id: "ci-cd", title: "CI/CD Pipelines", descriptor: "Repeatable build, test and release pipelines", body: "Build, test and release pipelines that are the same for every service, with quality and security stages built in.", inMenu: true },
       { id: "infrastructure-as-code", title: "Infrastructure as Code", descriptor: "Versioned, reviewed, reproducible infrastructure", body: "Every environment defined in code, reviewed like application code, and reproducible from scratch.", inMenu: true },
-      { id: "platform-engineering", title: "Kubernetes & Platform Engineering", descriptor: "Container platforms and self-service paths for developers", body: "Container platforms and paved paths, so a team can ship a new service without opening a ticket.", inMenu: true },
+      { id: "platform-engineering", title: "Kubernetes & Platform Engineering", descriptor: "Container platforms and self-service paths for developers", body: "Cluster design, upgrades and hardening, with paved paths so a team can ship a new service without opening a ticket.", inMenu: true },
       { id: "observability", title: "Monitoring & Observability", descriptor: "Metrics, logs and traces that lead to action", body: "Metrics, logs and traces tied to service objectives, with alerts that reach an owner.", inMenu: true },
-      { id: "kubernetes", title: "Kubernetes & containers", descriptor: "Cluster design and hardening", body: "Cluster design, upgrades and hardening for managed Kubernetes." },
       { id: "automation", title: "Automation & configuration management", descriptor: "Repeatable operations as code", body: "Routine operations written as code and run the same way every time." },
       { id: "release-engineering", title: "Release engineering", descriptor: "Safe, frequent, reversible releases", body: "Progressive rollouts and tested rollback, so releases are frequent and reversible." },
     ],
@@ -368,10 +368,10 @@ export const services: Service[] = [
       { id: "application-security", title: "Application security", descriptor: "Secure code and dependencies", body: "" },
     ],
     deliverables: [
-      "Security architecture as diagrams and code.",
       "Identity model: roles, groups, privileged-access rules.",
-      "Detection coverage map with alert routes and runbooks.",
       "Findings register with owners and due dates.",
+      "Detection coverage map with alert routes and runbooks.",
+      "Security architecture as diagrams and code.",
     ],
     faq: [
       {
@@ -485,10 +485,10 @@ export const services: Service[] = [
       "Incidents are fixed but never reviewed.",
     ],
     deliverables: [
-      "Operations report on an agreed schedule: incidents, changes, cost and posture.",
       "Runbooks for the alerts we handle.",
       "Restore test records.",
       "Cost review with actions and owners.",
+      "Operations report on an agreed schedule: incidents, changes, cost and posture.",
     ],
     faq: [
       { q: "Can you operate a platform you did not build?", a: "Yes, after an onboarding review that documents its current state and risks." },

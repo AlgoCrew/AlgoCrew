@@ -3,10 +3,10 @@ import { DefenseInDepth } from "@/components/diagrams/DefenseInDepth";
 import { PipelineGates } from "@/components/diagrams/PipelineGates";
 import { JumpLinks } from "@/components/layout";
 import { JsonLd, serviceSchema } from "@/components/seo/JsonLd";
-import { FrameworkQuickLinks, PageHero, ProblemsList } from "@/components/sections";
+import { CapabilityList, FrameworkQuickLinks, PageHero, ProblemPairs } from "@/components/sections";
 import sec from "@/components/sections/sections.module.scss";
 import {
-  Button, ButtonRow, Checklist, CtaBlock, Eyebrow, Faq, Inset, Heading, Ledger, LedgerRow, Page, Section, SectionHead, Split, TextLink,
+  Button, ButtonRow, Checklist, CtaBlock, Eyebrow, Faq, Heading, Page, Section, SectionHead, Split, TextLink,
 } from "@/components/ui";
 import type { Framework } from "@/resources/frameworks";
 import type { PlatformId } from "@/resources/gating";
@@ -39,9 +39,9 @@ export function PillarTemplate({
   const deliveredOn = platforms.filter((pl) => p.platforms.includes(pl.slug));
 
   const jump = [
+    { id: "deliverables", label: "What you get" },
     ...capabilities.filter((c) => c.inMenu).map((c) => ({ id: c.id, label: c.title.split(" & ")[0] })),
     ...(p.diagram ? [{ id: "layers", label: p.diagram === "pipeline" ? "Security in delivery" : "Layers" }] : []),
-    ...(p.deliverables.length ? [{ id: "deliverables", label: "What you get" }] : []),
     ...(p.faq.length ? [{ id: "faq", label: "FAQ" }] : []),
   ];
 
@@ -62,30 +62,26 @@ export function PillarTemplate({
             </Button>
           </ButtonRow>
         }
-        aside={<ProblemsList items={p.problems} />}
+        art={p.slug}
       />
       <JumpLinks items={jump} />
 
+      {/* One dark section per page: the security page already has its layers. */}
+      <Section tone={p.diagram === "defense-in-depth" ? "soft" : "dark"} id="deliverables">
+        <SectionHead eyebrow="Problems we solve" title="What gets in the way, and what you get instead." />
+        <ProblemPairs problems={p.problems} deliverables={p.deliverables} />
+      </Section>
+
       <Section id="capabilities">
-        <SectionHead
+        <CapabilityList
           eyebrow="Capabilities"
-          title={`${capabilities.length === 5 ? "Five" : capabilities.length === 4 ? "Four" : capabilities.length} capabilities, one practice.`}
-        />
-        <Ledger>
-          {capabilities.map((c) => {
-            const page = c.page ? `/services/${c.page}` : undefined;
-            return (
-              <LedgerRow key={c.id} id={c.id} title={c.title} tools={toolsFor(c.tools)}>
-                <p>{c.body}</p>
-                {page && isLinkLive(page) && (
-                  <p>
-                    <TextLink href={page}>{c.title}</TextLink>
-                  </p>
-                )}
-              </LedgerRow>
-            );
+          title={`${["Four", "Five", "Six", "Seven", "Eight"][capabilities.length - 4] ?? capabilities.length} capabilities, one practice.`}
+          lead={p.line}
+          items={capabilities.map((c) => {
+            const page = c.page && `/services/${c.page}`;
+            return { ...c, tools: toolsFor(c.tools), href: page && isLinkLive(page) ? page : undefined };
           })}
-        </Ledger>
+        />
       </Section>
 
       {p.diagram === "defense-in-depth" && (
@@ -117,7 +113,7 @@ export function PillarTemplate({
       )}
 
       {p.diagram === "pipeline" && (
-        <Section id="layers">
+        <Section tone="soft" id="layers">
           <SectionHead
             eyebrow="Security in delivery"
             title="Security is part of every stage, not a gate at the end."
@@ -128,17 +124,6 @@ export function PillarTemplate({
               <TextLink href="/services/devsecops">DevSecOps</TextLink>
             </p>
           )}
-        </Section>
-      )}
-
-      {p.deliverables.length > 0 && (
-        <Section id="deliverables">
-          <Inset>
-            <Split>
-              <SectionHead eyebrow="What you get" title="Typical outputs." />
-              <Checklist items={p.deliverables} />
-            </Split>
-          </Inset>
         </Section>
       )}
 
@@ -177,7 +162,7 @@ export function PillarTemplate({
 
       <Section>
         <CtaBlock
-          title={`Talk through your ${p.title.split(" & ")[0].toLowerCase()} needs.`}
+          title={`Talk through your ${p.title.split(" & ")[0].toLowerCase().replace("devops", "DevOps")} needs.`}
           text="Tell us which clouds you run and what you need to change."
           primary={{ label: "Discuss Your Cloud Strategy", href: contact }}
         />

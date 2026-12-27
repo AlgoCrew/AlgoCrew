@@ -1,9 +1,10 @@
+import { DeliverableDocs } from "@/components/diagrams/DeliverableDocs";
 import { PipelineGates } from "@/components/diagrams/PipelineGates";
 import { JumpLinks } from "@/components/layout";
 import { JsonLd, serviceSchema } from "@/components/seo/JsonLd";
 import { GlanceRow, PageHero } from "@/components/sections";
 import {
-  Button, ButtonRow, Card, Checklist, CtaBlock, DataTable, Faq, Inset, Grid, Ledger, LedgerRow, Page, Section, SectionHead, Split, Steps,
+  Button, ButtonRow, Card, Checklist, CtaBlock, DataTable, Faq, Grid, Ledger, LedgerRow, Page, Section, SectionHead, Split, Steps,
 } from "@/components/ui";
 import type { Framework } from "@/resources/frameworks";
 import { type Service, servicePath } from "@/resources/pillars";
@@ -120,12 +121,7 @@ export function CapabilityTemplate({
 
       {c.deliverables.length > 0 && (
         <Section id="deliverables">
-          <Inset>
-            <Split>
-              <SectionHead eyebrow="What you get" title="Artifacts you can maintain." />
-              <Checklist items={c.deliverables} />
-            </Split>
-          </Inset>
+          <DeliverableDocs slug={c.slug} title="Artifacts you can maintain." items={c.deliverables} />
         </Section>
       )}
 

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Lifecycle } from "@/components/diagrams/Lifecycle";
 import { canonical } from "@/components/seo/JsonLd";
 import {
-  ComplianceSplit, EngagementPanels, FrameworkCards, FrameworkList, HomeHero, InsightsFeature, PracticeRows,
-  ScopeStrip, Wave, homeStyles,
+  ComplianceChain, EngagementPanels, FrameworkCards, FrameworkList, HomeHero, InsightsFeature, PracticeRows,
+  ScopeStrip, homeStyles,
 } from "@/components/sections";
 import {
   BoundaryStatement, Button, ButtonRow, Card, CtaBlock, Faq, Grid, Page, Section, SectionHead, Split, Steps, TextLink,
@@ -16,6 +16,7 @@ import { liveServices, pillars } from "@/resources/pillars";
 import { practiceRow } from "@/resources/practice-rows";
 import { livePlatforms } from "@/resources/platforms";
 import { site } from "@/resources/site";
+import { formatDate } from "@/utils/formatDate";
 
 /**
  * Homepage (roadmap T4.04; prototype: docs/website-transformation/prototypes/index.html).
@@ -81,7 +82,6 @@ export default function HomePage() {
       <Section tight>
         <ScopeStrip />
       </Section>
-      <Wave soft />
 
       {/* 3. Capabilities */}
       <Section tone="soft" id="capabilities">
@@ -101,7 +101,6 @@ export default function HomePage() {
           </Button>
         </div>
       </Section>
-      <Wave />
 
       {/* 4. Cloud platforms: only verified platforms */}
       {platforms.length > 0 && (
@@ -138,7 +137,6 @@ export default function HomePage() {
         />
         <Lifecycle />
       </Section>
-      <Wave light />
 
       {/* 6. Security & compliance */}
       {frameworks.length > 0 ? (
@@ -152,8 +150,12 @@ export default function HomePage() {
         </Section>
       ) : (
         <Section id="compliance">
-          <ComplianceSplit
-            head={<SectionHead eyebrow="Compliance & governance" title="Requirements turned into controls and evidence." />}
+          <SectionHead
+            eyebrow="Compliance & governance"
+            title="Requirements turned into controls and evidence."
+            lead="One requirement, followed from its wording to its evidence."
+          />
+          <ComplianceChain
             links={[
               { href: "/compliance#cloud-governance", title: "Cloud governance", text: "Account structure, guardrails and policies that apply to every workload." },
               { href: "/compliance#policy-controls", title: "Policy and control implementation", text: "Controls written as code and checked continuously." },
@@ -207,10 +209,16 @@ export default function HomePage() {
 
       {/* 9. Insights */}
       {posts.length > 0 && (
-        <Section id="insights">
+        <Section tone="soft" id="insights">
           <SectionHead eyebrow="Insights" title="Current technical thinking." />
           <InsightsFeature
-            posts={posts.map((post) => ({ href: `/blog/${post.slug}`, category: INSIGHT_CATEGORY[post.slug], title: post.title }))}
+            posts={posts.map((post) => ({
+              href: `/blog/${post.slug}`,
+              category: INSIGHT_CATEGORY[post.slug],
+              title: post.title,
+              excerpt: post.excerpt,
+              meta: `${formatDate(post.date)} · ${post.readTime} min read`,
+            }))}
           />
           <p>
             <TextLink href="/blog">All insights</TextLink>

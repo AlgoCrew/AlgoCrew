@@ -1,4 +1,4 @@
-// DevSecOps lifecycle: vertical timeline (phones, no-JS) and loop carousel (1024px+).
+// DevSecOps lifecycle: vertical timeline (phones, no-JS) and tabs over a white sheet (1024px+).
 // Design refresh, docs/website-transformation/17. Tokens only: `npm run check:tokens`.
 // Its own module: the client component must not share a CSS module with server-only homepage sections.
 @use "../../styles/breakpoints" as bp;
@@ -10,7 +10,9 @@
 }
 
 /* One accent for every stage: calmer than a colour per stage. */
-.timeline > li, .node, .panel { --c: var(--sky); }
+.root { --c: var(--sky); }
+/* The homepage section size (home.module.scss). */
+:has(+ .root) h2 { font-size: clamp(2.125rem, 4.4vw, 3.5rem); letter-spacing: -0.04em; line-height: 1.05; }
 
 /* ---------- Shared pieces ---------- */
 .ring {
@@ -22,8 +24,8 @@
   height: 64px;
   border-radius: 50%;
   color: var(--c);
-  background: color-mix(in srgb, var(--c) 14%, var(--dark-2));
-  border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent);
+  background: var(--dark-2);
+  border: 1px solid var(--dark-line);
 }
 .icon {
   width: 28px;
@@ -89,7 +91,7 @@
   display: grid;
   gap: 36px;
 
-  /* The line through the rings, blue to cyan. */
+  /* The line through the rings. */
   &::before {
     content: "";
     position: absolute;
@@ -97,8 +99,7 @@
     top: 32px;
     bottom: 32px;
     width: 2px;
-    background: linear-gradient(var(--brand), var(--sky-strong));
-    opacity: 0.6;
+    background: var(--dark-line);
   }
   > li {
     position: relative;
@@ -122,145 +123,81 @@
 }
 .mobileOnly { @include bp.up(lg) { display: none; } }
 
-/* ---------- Track: 1024px and wider ---------- */
+/* ---------- Tabs: 1024px and wider ---------- */
 .loop {
   display: none;
-  @include bp.up(lg) {
-    display: grid;
-    gap: clamp(24px, 3vw, 40px);
-  }
+  @include bp.up(lg) { display: grid; gap: 28px; }
 }
-/* Stages left to right on a wave, the security rail underneath. Sized by width: the SVG and the
-   absolutely placed nodes share one 1000×320 coordinate box. */
-.track {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1000 / 320;
-}
-.arcs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.arcBase {
-  fill: none;
-  stroke: color-mix(in srgb, var(--sky) 18%, var(--dark-line));
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-.arcDone {
-  fill: none;
-  stroke: color-mix(in srgb, var(--sky) 55%, var(--dark-line));
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-.rail {
-  fill: none;
-  stroke: color-mix(in srgb, var(--sky) 30%, var(--dark-line));
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-.tick {
-  stroke: color-mix(in srgb, var(--sky) 25%, var(--dark-line));
-  stroke-width: 2;
-  stroke-dasharray: 1 7;
-  stroke-linecap: round;
-}
-.shield {
-  fill: var(--dark-2);
-  stroke: var(--sky);
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-.railLabel {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  margin: 0;
-  text-align: center;
-  @include mono(var(--text-meta), 0.08em);
-  color: var(--dark-ink-2);
-}
-.arrowHead { fill: none; stroke: color-mix(in srgb, var(--sky) 60%, var(--dark-line)); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.arcLive {
-  fill: none;
-  stroke: var(--sky);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  filter: drop-shadow(0 0 3px var(--sky-strong));
-  animation: draw var(--advance, 6s) linear forwards;
-  animation-play-state: paused;
-}
-.loop[data-running] .arcLive { animation-play-state: running; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-
-.node {
+.tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.tab {
   all: unset;
   box-sizing: border-box;
-  position: absolute;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
   display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 4px;
-  border-radius: 50%;
-  border: 1.5px solid color-mix(in srgb, var(--c) 30%, var(--dark-line));
-  background: var(--dark-2);
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px 10px;
+  padding-bottom: 14px;
   color: var(--dark-ink-2);
+  font: 600 1rem/1.2 var(--font-sans);
   cursor: pointer;
-  transition: transform 0.4s var(--ease-out), border-color 0.4s ease, background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+  transition: color var(--dur-2);
 
-  &:hover {
-    border-color: var(--c);
-    color: var(--dark-ink);
-    transform: translate(-50%, -50%) scale(1.06);
+  .icon { width: 22px; height: 22px; }
+  &:hover, &[aria-selected="true"] { color: var(--dark-ink); }
+  &[aria-selected="true"] .icon { color: var(--c); }
+  &:focus-visible { outline: 3px solid var(--sky); outline-offset: 6px; border-radius: 4px; }
+}
+/* The same bars as the practices above: one per stage, the current one filling. */
+.progress {
+  grid-column: 1 / -1;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--dark-line);
+  transition: background-color var(--dur-2);
+  [data-done] > & { background: var(--c); }
+
+  i {
+    display: block;
+    height: 100%;
+    background: var(--c);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: lifeProgress var(--advance, 6s) linear forwards;
+    animation-play-state: paused;
   }
-  &[data-done] { border-color: color-mix(in srgb, var(--c) 70%, var(--dark-line)); }
-  &[aria-selected="true"] {
-    border-color: var(--c);
-    background: color-mix(in srgb, var(--c) 12%, var(--dark-2));
-    color: var(--dark-ink);
-    transform: translate(-50%, -50%) scale(1.08);
-    box-shadow: 0 0 32px color-mix(in srgb, var(--c) 30%, transparent);
-  }
-  &:focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
+  [data-running] & i { animation-play-state: running; }
 }
-.nodeIcon {
-  width: 26px;
-  height: 26px;
-  fill: none;
-  stroke: var(--c);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.nodeName { font: 600 0.875rem/1 var(--font-sans); }
-.badge {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--c);
-  color: var(--dark);
-  font: 600 var(--text-meta)/1 var(--font-mono);
-}
+@keyframes lifeProgress { to { transform: scaleX(1); } }
 
+/* The chosen stage on a white sheet, like the page's other documents; the controls bar under it. */
+.side { display: grid; gap: 20px; }
+.panel {
+  padding: clamp(28px, 3.4vw, 48px);
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--ink);
 
-/* Detail area under the track: controls bar, then the stage panel. */
-.side { display: grid; gap: 16px; align-content: center; }
-.loop .panel { min-height: 0; }
-.loop .panelBody {
+  h3 { margin: 0; color: var(--ink); font: 600 2rem/1.1 var(--font-sans); letter-spacing: -0.03em; }
+  .purpose { margin-top: 14px; max-width: 32ch; color: var(--ink-2); font-size: var(--text-body); }
+  .checks { --c: var(--brand); margin: 0; color: var(--ink); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+  .checks li { padding: 16px 0 16px 30px; border-top: 1px solid var(--line); }
+  .checks li:nth-child(-n + 2) { border-top: 0; }
+  .checks li::before { top: 17px; background: var(--bg-tint); }
+  .checks li::after { top: 23px; }
+  &:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+}
+.panelBody {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: clamp(24px, 4vw, 56px);
-  align-items: start;
-  > .checks { margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
-  .purpose { margin-top: 16px; }
+  align-items: center;
+  min-height: 150px;
+  animation: enter var(--dur-3) var(--ease-out);
 }
+.kicker { margin: 0 0 12px; @include mono(var(--text-label), 0.08em); color: var(--ink-3); }
+@keyframes enter { from { opacity: 0; transform: translateY(10px); } }
+
 .bar { display: flex; align-items: center; gap: 16px; }
 .ctrl {
   all: unset;
@@ -287,7 +224,6 @@
 .arrows {
   display: flex;
   gap: 8px;
-  margin-left: auto;
 
   .ctrl { padding: 0; }
   svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -298,54 +234,9 @@
   color: var(--dark-ink-2);
   b { color: var(--dark-ink); font-weight: 600; }
 }
-.panel {
-  position: relative;
-  padding: clamp(24px, 3vw, 36px);
-  border-radius: var(--radius-lg);
-  background: var(--dark-2);
-  /* Gradient border in the stage colour. */
-  border: 1px solid transparent;
-  background:
-    linear-gradient(var(--dark-2), var(--dark-2)) padding-box,
-    linear-gradient(140deg, var(--c), var(--dark-line) 55%) border-box;
-  box-shadow: 0 24px 60px color-mix(in srgb, var(--dark) 60%, transparent);
-  color: var(--dark-ink);
-  min-height: 360px;
-
-  &:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
-}
-.panelBody { animation: enter var(--dur-3) var(--ease-out); }
-.progress {
-  position: absolute;
-  left: 24px;
-  right: 24px;
-  bottom: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--c), var(--sky));
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: lifeProgress var(--advance) linear forwards;
-  animation-play-state: paused;
-  [data-running] & { animation-play-state: running; }
-}
-@keyframes lifeProgress { to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { .progress { display: none; } }
-.panelHead {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-
-  h3 { margin: 0; font: 600 2rem/1.1 var(--font-sans); letter-spacing: -0.02em; }
-}
-.kicker { margin: 0 0 6px; @include mono(var(--text-label), 0.08em); color: var(--c); }
-.panelBody > .purpose { margin-top: 20px; font-size: var(--text-body); }
-@keyframes enter { from { opacity: 0; transform: translateY(10px); } }
-
+.note { margin: 0 0 0 auto; color: var(--dark-ink-2); font-size: var(--text-small); }
 
 @media (prefers-reduced-motion: reduce) {
-  .node, .ctrl, .arcBase { transition: none; }
-  .node:hover { transform: translate(-50%, -50%); }
-  .node[aria-selected="true"] { transform: translate(-50%, -50%); }
+  .tab, .ctrl, .progress { transition: none; }
   .panelBody { animation: none; }
 }

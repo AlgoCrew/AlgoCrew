@@ -149,33 +149,6 @@ export function ScopeStrip() {
   );
 }
 
-/** One period of a smooth wave across 1440 units; drawn twice so a -50% slide loops seamlessly. */
-function wavePath(mid: number, amp: number, shift: number) {
-  let d = `M0,${mid}`;
-  for (let x = 0; x < 2880; x += 720) {
-    const up = ((x / 720 + shift) % 2) === 0 ? -amp : amp;
-    d += ` C${x + 240},${mid + up} ${x + 480},${mid + up} ${x + 720},${mid}`;
-  }
-  return `${d} L2880,120 L0,120 Z`;
-}
-const WAVES = [wavePath(44, 40, 1), wavePath(64, 34, 0), wavePath(82, 28, 1)];
-
-/**
- * Layered wavy divider drawn over the bottom of the section above it, in the next section's colour:
- * dark by default, `soft` for a tinted section, `light` for white. Decorative.
- */
-export function Wave({ soft, light }: { soft?: boolean; light?: boolean }) {
-  return (
-    <div className={[s.wave, soft && s.waveSoft, light && s.waveLight].filter(Boolean).join(" ")} aria-hidden="true">
-      <svg viewBox="0 0 2880 120" preserveAspectRatio="none">
-        {WAVES.map((d) => (
-          <path key={d} d={d} />
-        ))}
-      </svg>
-    </div>
-  );
-}
-
 /** The prototype's pillar icons: 24px outline, 1.6 stroke. */
 const ICONS: Record<string, ReactNode> = {
   "cloud-consulting": <path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17.2 9.1 4.5 4.5 0 0 1 17 18H7z" />,

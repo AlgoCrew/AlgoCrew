@@ -502,6 +502,8 @@ $header-height: 68px;
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
+/* A linked section stops with its heading below this bar; its own padding covers the rest. */
+.jump ~ section[id] { scroll-margin-top: 60px; }
 .jumpList {
   @include wrap;
   display: flex;
