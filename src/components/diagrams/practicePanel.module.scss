@@ -3,21 +3,7 @@
 
 @mixin line { border: 1px solid var(--line); }
 
-/* No box behind the document: a faint dot grid that fades out, into the page margin where there is one. */
-.stage {
-  position: relative;
-  width: 100%;
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -72px calc(-1 * max(var(--gutter), min(150px, 50vw - var(--wrap) / 2 - 16px))) -72px calc(-1 * var(--gutter));
-    background: radial-gradient(circle, color-mix(in srgb, var(--brand) 60%, transparent) 1.3px, transparent 1.8px) 0 0 / 22px 22px;
-    mask-image: linear-gradient(transparent, var(--ink) 25% 75%, transparent), linear-gradient(90deg, transparent, var(--ink) 15% 80%, transparent);
-    mask-composite: intersect;
-    opacity: var(--dots, 1);
-    pointer-events: none;
-  }
-}
+.stage { position: relative; width: 100%; }
 
 .tilt { min-width: 0; }
 .card {

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { DeliverableDocs } from "@/components/diagrams/DeliverableDocs";
 import { JumpLinks } from "@/components/layout";
 import { canonical } from "@/components/seo/JsonLd";
-import { EngagementPanels, OutputArtifacts, PageHero, homeStyles } from "@/components/sections";
+import { EngagementPanels, PageHero } from "@/components/sections";
 import {
-  Button, ButtonRow, Card, CtaBlock, Faq, Grid, Inset, Ledger, LedgerRow, Page, Section, SectionHead, Split, Steps, Checklist, TextLink,
+  Button, ButtonRow, Card, CtaBlock, Faq, Grid, Ledger, LedgerRow, Page, Section, SectionHead, Split, Steps, Checklist, TextLink,
 } from "@/components/ui";
 import { ENGAGEMENT_FAQ, ENGAGEMENT_MODELS } from "@/resources/engagement";
 import { site } from "@/resources/site";
@@ -94,7 +95,7 @@ export default function OurApproachPage() {
 
       <Section tone="soft" id="method">
         <SectionHead eyebrow="Our approach" title="A method you can picture before you sign." />
-        <Steps band="Secure · applied at every step" items={STEPS.map(({ title, text }) => ({ title, text }))} />
+        <Steps band="Security is applied at every step." items={STEPS.map(({ title, text }) => ({ title, text }))} />
       </Section>
 
       <Section id="steps">
@@ -109,29 +110,20 @@ export default function OurApproachPage() {
       </Section>
 
       {/* What you get (moved from the homepage, 2026-12-17) */}
-      <Section id="outputs" tight>
-        <Inset>
-          <div className={homeStyles.insetGrid}>
-          <div>
-            <SectionHead
-              eyebrow="What you get"
-              title="Specific outputs, not slideware."
-              lead="Typical outputs of our engagements."
-            />
-            {site.trustPageVerified && (
-              <TextLink href="/trust">Trust &amp; Security: how we handle access to your environment</TextLink>
-            )}
-          </div>
-          <OutputArtifacts
-            items={[
-              { label: "Design", title: "Landing-zone design", text: "Account or subscription structure, network, identity and guardrails, as diagrams and code." },
-              { label: "Controls", title: "Control map", text: "Framework requirements mapped to cloud configuration and the checks that enforce it." },
-              { label: "Evidence", title: "Evidence index", text: "Where each piece of audit evidence lives and how it is produced." },
-              { label: "Operations", title: "Operations report", text: "Incidents, changes, cost and posture, on an agreed schedule." },
-            ]}
-          />
-          </div>
-        </Inset>
+      <Section id="outputs">
+        <DeliverableDocs
+          slug="our-approach"
+          title="Specific outputs, not slideware."
+          items={[
+            "Landing-zone design: accounts, network, identity and guardrails, as diagrams and code.",
+            "Control map from framework requirements to configuration and checks.",
+            "Evidence index: where each record lives and how it is produced.",
+            "Operations report: incidents, changes, cost and posture, on an agreed schedule.",
+          ]}
+        />
+        {site.trustPageVerified && (
+          <TextLink href="/trust">Trust &amp; Security: how we handle access to your environment</TextLink>
+        )}
       </Section>
 
       <Section tone="soft" id="engagement-models">

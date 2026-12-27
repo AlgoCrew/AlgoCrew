@@ -56,7 +56,7 @@ export default function ContactPage() {
               <div className={sec.reach}>
                 <Eyebrow>Other ways to reach us</Eyebrow>
                 {site.bookingUrl && (
-                  <Button href={site.bookingUrl} arrow>
+                  <Button href={site.bookingUrl} variant="outline" arrow>
                     Book a 30-minute call
                   </Button>
                 )}

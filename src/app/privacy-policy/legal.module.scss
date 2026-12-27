@@ -1,77 +1,24 @@
-/* ================================================================
-   LEGAL PAGES — Privacy Policy, Terms
-   ================================================================ */
-
-.page {
-  background: var(--bg-page);
-  min-height: 100vh;
-  padding: 140px 60px 120px;
-
-  @media (max-width: 768px) { padding: 100px 24px 80px; }
-}
-
-.inner {
-  max-width: 780px;
-  margin: 0 auto;
-}
-
-.header {
-  margin-bottom: 64px;
-  padding-bottom: 40px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.label {
-  display: block;
-  font-size: 10px; font-weight: 700; letter-spacing: 0.25em;
-  text-transform: uppercase; color: var(--brand);
-  margin-bottom: 16px;
-}
-
-.title {
-  font-size: clamp(2.2rem, 5vw, 4rem);
-  font-weight: 900; letter-spacing: -0.04em;
-  color: var(--text-primary); margin: 0 0 16px; line-height: 1;
-}
-
-.meta {
-  font-size: 13px; color: var(--text-muted); margin: 0;
-}
-
-/* Body */
-.body {
-  display: flex; flex-direction: column; gap: 0;
-}
+// Privacy Policy and Terms: number and title on the left, text on the right. Tokens only.
+@use "../../styles/breakpoints" as bp;
 
 .section {
-  padding: 36px 0;
-  border-bottom: 1px solid var(--border-subtle);
-
-  &:last-child { border-bottom: none; }
+  display: grid;
+  gap: 12px clamp(32px, 6vw, 88px);
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+  &:first-child { border-top: 0; padding-top: 0; }
+  @include bp.up(lg) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
 }
-
-.sectionTitle {
-  font-size: 1rem; font-weight: 800; color: var(--text-primary);
-  letter-spacing: -0.02em; margin: 0 0 16px;
-}
-
+.sectionTitle { margin: 0; color: var(--ink); font-size: 1.25rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
 .sectionBody {
-  font-size: 14px; color: var(--text-muted); line-height: 1.8;
+  max-width: 68ch;
+  color: var(--ink-2);
+  line-height: 1.7;
 
   p { margin: 0 0 12px; &:last-child { margin-bottom: 0; } }
-
-  ul {
-    padding-left: 20px; margin: 8px 0 12px;
-    li { margin-bottom: 6px; }
-  }
-
-  strong { color: var(--text-primary); font-weight: 700; }
-
-  a {
-    color: var(--brand); text-decoration: none;
-    &:hover { text-decoration: underline; }
-  }
+  ul { margin: 0 0 16px; padding: 0 0 0 20px; list-style: disc; }
+  li { margin: 0 0 8px; padding: 0; }
+  strong { color: var(--ink); font-weight: 600; }
+  /* Underlined, not identified by colour alone (WCAG 1.4.1). */
+  a[href] { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
 }
-
-/* Links inside legal text are underlined, not identified by colour alone (WCAG 1.4.1). */
-.sectionBody a[href] { text-decoration: underline; text-underline-offset: 3px; }

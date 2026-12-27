@@ -1,43 +1,35 @@
 import Link from "next/link";
-import styles from "./not-found.module.scss";
+import sec from "@/components/sections/sections.module.scss";
+import { Button, ButtonRow, Eyebrow, Heading, Lead, Page, Section } from "@/components/ui";
+
+const LINKS = [
+  { href: "/services", label: "Services" },
+  { href: "/compliance", label: "Compliance" },
+  { href: "/blog", label: "Insights" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
 
 export default function NotFound() {
-  const links = [
-    { href: "/",         label: "Home" },
-    { href: "/services", label: "Services" },
-    { href: "/about",    label: "About" },
-    { href: "/contact",  label: "Contact" },
-    { href: "/compliance", label: "Compliance" },
-  ];
-
   return (
-    <div className={styles.page}>
-      <div className={styles.glow} aria-hidden="true" />
-
-      <div className={styles.inner}>
-        <div className={styles.code} aria-hidden="true">404</div>
-
-        <h1 className={styles.title}>
-          Page not <span className={styles.accent}>found.</span>
-        </h1>
-        <p className={styles.sub}>
-          Looks like this URL has been deprecated, moved, or never existed.
-          Here are some useful places to go instead:
-        </p>
-
-        <div className={styles.navGrid}>
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className={styles.navCard}>
-              <span className={styles.navLabel}>{l.label}</span>
-              <span className={styles.navArrow}>→</span>
-            </Link>
+    <Page>
+      <Section tone="soft">
+        <Eyebrow>Error 404</Eyebrow>
+        <Heading as="h1">Page not found.</Heading>
+        <Lead>This address has moved or never existed. These pages may have what you were looking for.</Lead>
+        <ul className={sec.quick}>
+          {LINKS.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href}>{l.label}</Link>
+            </li>
           ))}
-        </div>
-
-        <Link href="/" className={styles.homeCta}>
-          ← Back to home
-        </Link>
-      </div>
-    </div>
+        </ul>
+        <ButtonRow>
+          <Button href="/" arrow>
+            Back to home
+          </Button>
+        </ButtonRow>
+      </Section>
+    </Page>
   );
 }

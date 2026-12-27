@@ -1,5 +1,7 @@
 import { Meta } from "@once-ui-system/core";
 import { baseURL } from "@/resources";
+import { PageHero } from "@/components/sections";
+import { Page, Section as PageSection } from "@/components/ui";
 import styles from "./legal.module.scss";
 
 export async function generateMetadata() {
@@ -16,15 +18,14 @@ export async function generateMetadata() {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className={styles.page}>
-      <div className={styles.inner}>
-        <div className={styles.header}>
-          <span className={styles.label}>LEGAL</span>
-          <h1 className={styles.title}>Privacy Policy</h1>
-          <p className={styles.meta}>Last updated: December 2026 · AlgoCrew Inc.</p>
-        </div>
-
-        <div className={styles.body}>
+    <Page>
+      <PageHero
+        trail={[{ label: "Privacy Policy", href: "/privacy-policy" }]}
+        title="Privacy Policy"
+        lead="Last updated: December 2026 · AlgoCrew Inc."
+      />
+      <PageSection tight>
+        <div>
           <Section title="1. Who We Are">
             AlgoCrew Inc. (&ldquo;AlgoCrew&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is a cloud engineering, DevSecOps, security and compliance consultancy. Our website is algocrew.io. For privacy enquiries contact us at <a href="mailto:query@algocrew.io">query@algocrew.io</a>.
           </Section>
@@ -113,8 +114,8 @@ export default function PrivacyPolicyPage() {
             For privacy-related questions: <a href="mailto:query@algocrew.io">query@algocrew.io</a>
           </Section>
         </div>
-      </div>
-    </div>
+      </PageSection>
+    </Page>
   );
 }
 

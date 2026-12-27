@@ -66,11 +66,6 @@ export function Split({ children }: { children: ReactNode }) {
   return <div className={s.split}>{children}</div>;
 }
 
-/** A tinted, rounded panel inside a section, to break a run of plain bands (design refresh, 17). */
-export function Inset({ children }: { children: ReactNode }) {
-  return <div className={s.inset}>{children}</div>;
-}
-
 /* ---------- Type ---------- */
 
 export function Heading({

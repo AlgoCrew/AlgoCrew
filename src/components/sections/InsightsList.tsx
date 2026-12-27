@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { type Doc, SampleDoc } from "@/components/diagrams/DeliverableDocs";
 import { Heading } from "@/components/ui";
 import s from "./insights.module.scss";
 
@@ -22,60 +23,36 @@ export type InsightSummary = {
 const formatDate = (d: string) =>
   new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-/** A drawn cover per topic, so covers say what an article is about (decorative). */
-function Cover({ category, seed }: { category: string; seed: number }) {
-  // Per-article variation, so covers on the same topic still differ.
-  const shift = (seed % 5) * 6;
-  const lit = seed % 5;
-  let art;
-  if (category === "DevOps") {
-    art = (
-      <g transform={`translate(${shift - 12} 0)`}>
-        <path className={s.artLine} d="M24 90h272" />
-        {[40, 104, 168, 232, 296].map((x, i) => (
-          <g key={x}>
-            <circle className={i === lit ? s.artNodeOn : s.artNode} cx={x} cy="90" r="11" />
-            {i < 4 && <rect className={s.artGate} x={x + 26} y="83" width="14" height="14" rx="3" transform={`rotate(45 ${x + 33} 90)`} />}
-          </g>
-        ))}
-        <rect className={s.artBand} x="40" y="124" width="256" height="18" rx="9" />
-      </g>
-    );
-  } else if (category === "Security") {
-    art = (
-      <g transform={`translate(${160 + shift - 12} 90)`}>
-        {[78, 58, 38].map((r, i) => (
-          <rect key={r} className={i === lit % 3 ? s.artRingOn : s.artRing} x={-r} y={-r * 0.62} width={r * 2} height={r * 1.24} rx={14 - i * 3} />
-        ))}
-        <path className={s.artShield} d="M0-20l15 6v11c0 10-6.5 18-15 22-8.5-4-15-12-15-22v-11z" />
-        <path className={s.artTick} d="M-6 0l4 4 8-8" />
-      </g>
-    );
-  } else {
-    art = (
-      <g transform={`translate(${shift - 12} 0)`}>
-        {[0, 1, 2].map((i) => (
-          <g key={i} transform={`translate(${96 + i * 14} ${40 + i * 30})`}>
-            <rect className={i === lit % 3 ? s.artLayerOn : s.artLayer} width="152" height="44" rx="10" />
-            <rect className={s.artBar} x="14" y="17" width={[60, 84, 44][i]} height="10" rx="5" />
-            <circle className={s.artDot} cx="134" cy="22" r="4" />
-          </g>
-        ))}
-      </g>
-    );
-  }
-  return (
-    <svg className={s.cover} viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <pattern id={`grid-${seed}`} width="20" height="20" patternUnits="userSpaceOnUse">
-          <path className={s.artGrid} d="M20 0H0V20" />
-        </pattern>
-      </defs>
-      <rect width="320" height="180" fill={`url(#grid-${seed})`} />
-      {art}
-    </svg>
-  );
-}
+/** The latest article shows a sample document from its topic (decorative). */
+const TOPIC_DOC: Record<string, Doc> = {
+  DevOps: {
+    name: "Pipeline checks",
+    rows: [
+      ["Secret scan", "Every commit", "Passed"],
+      ["Dependency scan", "Every build", "Passed"],
+      ["Image signature", "Before deployment", "Passed"],
+      ["Production approval", "Service owner", "!Waiting"],
+    ],
+  },
+  Security: {
+    name: "Credential review",
+    rows: [
+      ["Deployment tokens", "Issued per run", "Passed"],
+      ["State access", "Platform team only", "Reviewed"],
+      ["Shared keys", "Two still in use", "!Rotating"],
+      ["Audit logs", "Stored apart", "Passed"],
+    ],
+  },
+  Compliance: {
+    name: "Evidence index",
+    rows: [
+      ["Access review", "Evidence store", "Quarterly"],
+      ["Log export", "Evidence store", "Daily"],
+      ["Restore record", "Evidence store", "Quarterly"],
+      ["Risk decision", "Waiting for its owner", "!Open"],
+    ],
+  },
+};
 
 const Meta = ({ post }: { post: InsightSummary }) => (
   <p className={s.meta}>
@@ -109,10 +86,10 @@ export function InsightsList({ posts }: { posts: readonly InsightSummary[] }) {
         <section className={s.featuredWrap} aria-labelledby="featured-title">
           <Link href={`/blog/${featured.slug}`} className={s.featured}>
             <div className={s.featuredCover}>
-              <Cover category={featured.category} seed={0} />
-              <span className={s.chip}>Latest · {featured.category}</span>
+              <SampleDoc doc={TOPIC_DOC[featured.category] ?? TOPIC_DOC.DevOps} />
             </div>
             <div className={s.featuredBody}>
+              <span className={s.label}>Latest · {featured.category}</span>
               <Meta post={featured} />
               <Heading as="h2" size="h2" id="featured-title">
                 {featured.title}
@@ -165,20 +142,12 @@ export function InsightsList({ posts }: { posts: readonly InsightSummary[] }) {
             {grid.map((post) => (
               <li key={post.slug}>
                 <Link href={`/blog/${post.slug}`} className={s.card}>
-                  <div className={s.cardCover}>
-                    <Cover category={post.category} seed={posts.indexOf(post) + 1} />
-                    <span className={s.chip}>{post.category}</span>
-                  </div>
-                  <div className={s.cardBody}>
-                    <Meta post={post} />
-                    <Heading as="h3" size="h3">
-                      {post.title}
-                    </Heading>
-                    <p className={s.excerpt}>{post.excerpt}</p>
-                    <span className={s.more}>
-                      Read <span aria-hidden="true">→</span>
-                    </span>
-                  </div>
+                  <span className={s.label}>{post.category}</span>
+                  <Heading as="h3" size="h3">
+                    {post.title}
+                  </Heading>
+                  <p className={s.excerpt}>{post.excerpt}</p>
+                  <Meta post={post} />
                 </Link>
               </li>
             ))}

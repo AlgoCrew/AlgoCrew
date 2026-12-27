@@ -4,7 +4,8 @@ import Link from "next/link";
 import { baseURL } from "@/resources";
 import { blogPosts, getPost, getRelated } from "@/resources/blog";
 import { isHiddenPost, isRetiredPost } from "@/resources/routeMigration";
-import { Button, CtaBlock, Section } from "@/components/ui";
+import { PageHero } from "@/components/sections";
+import { Button, CtaBlock, Heading, Page, Section, SectionHead } from "@/components/ui";
 import { ShareButton } from "./ShareButton";
 import styles from "../blog.module.scss";
 
@@ -80,144 +81,78 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     timeRequired: `PT${post.readTime}M`,
     inLanguage: "en-US",
     isPartOf: { "@type": "Blog", "@id": `${baseURL}/blog`, name: "AlgoCrew Blog" },
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: baseURL },
-        { "@type": "ListItem", position: 2, name: "Blog", item: `${baseURL}/blog` },
-        { "@type": "ListItem", position: 3, name: post.title, item: `${baseURL}/blog/${slug}` },
-      ],
-    },
   };
 
   return (
-    <div style={{ width: "100%", overflowX: "clip", background: "var(--bg-page)" }}>
+    <Page>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }}
       />
+      <PageHero
+        trail={[{ label: "Insights", href: "/blog" }, { label: post.title, href: `/blog/${slug}` }]}
+        tag={post.category}
+        title={post.title}
+        actions={
+          <p className={styles.byline}>
+            <span>{post.author.name}</span>
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            <span>{post.readTime} min read</span>
+          </p>
+        }
+      />
 
-      {/* ── Hero ── */}
-      <section className={styles.postHero}>
-        <div className={styles.postHeroBg} style={{ background: post.coverGradient }} />
-        <div className={styles.postHeroNoise} />
-        <div className={styles.postHeroOverlay} />
+      <Section tight>
+        <div className={styles.layout}>
+          <article className={styles.article} dangerouslySetInnerHTML={{ __html: withHeadingIds(post.body) }} />
 
-        <div className={styles.postHeroInner}>
-          <Link href="/blog" className={styles.postBackLink}>← All Articles</Link>
-
-          <div className={styles.postHeroMeta}>
-            <span className={styles.catPill} style={{
-              background: `color-mix(in srgb, ${post.accent} 15%, transparent)`,
-              color: post.accent,
-              border: `1px solid color-mix(in srgb, ${post.accent} 30%, transparent)`,
-            }}>
-              {post.category}
-            </span>
-            <span className={styles.metaDot} style={{ background: "rgba(255,255,255,0.3)" }} />
-            <span className={styles.metaText} style={{ color: "rgba(255,255,255,0.5)" }}>
-              {post.readTime} min read
-            </span>
-          </div>
-
-          <h1 className={styles.postTitle}>{post.title}</h1>
-
-          <div className={styles.postHeroFooter}>
-            <div className={styles.postAuthorRow}>
-              <div className={styles.postAuthorAvatar} style={{ background: post.author.color }}>
-                {post.author.initials}
-              </div>
-              <div>
-                <p className={styles.postAuthorName}>{post.author.name}</p>
-                <p className={styles.postAuthorRole}>{post.author.role}</p>
-              </div>
+          <aside className={styles.sidebar}>
+            {headings.length > 0 && (
+              <nav aria-labelledby="toc">
+                <p className={styles.sideTitle} id="toc">In this article</p>
+                <ul className={styles.toc}>
+                  {headings.map(h => (
+                    <li key={h}>
+                      <a href={`#${headingId(h)}`} dangerouslySetInnerHTML={{ __html: h }} />
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            <div>
+              <p className={styles.sideTitle}>Topics</p>
+              <p className={styles.tags}>{post.tags.join(", ")}</p>
             </div>
-            <div className={styles.postHeroMetaRight}>
-              <span>{formatDate(post.date)}</span>
+            <div className={styles.sideActions}>
+              <ShareButton />
+              <Button href="/contact" arrow>
+                Discuss Your Cloud Strategy
+              </Button>
             </div>
-          </div>
+          </aside>
         </div>
-      </section>
+      </Section>
 
-      {/* ── Body + Sidebar ── */}
-      <div className={styles.postLayout}>
-
-        {/* Article */}
-        <article
-          className={styles.article}
-          dangerouslySetInnerHTML={{ __html: withHeadingIds(post.body) }}
-        />
-
-        {/* Sidebar */}
-        <aside className={styles.sidebar}>
-
-          {headings.length > 0 && (
-            <div className={styles.sideCard}>
-              <p className={styles.sideCardTitle}>In this article</p>
-              <ul className={styles.tocList}>
-                {headings.map(h => (
-                  <li key={h} className={styles.tocItem}>
-                    <a href={`#${headingId(h)}`} dangerouslySetInnerHTML={{ __html: h }} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <div className={styles.sideCard}>
-            <p className={styles.sideCardTitle}>Tags</p>
-            <div className={styles.sideTagList}>
-              {post.tags.map(t => (
-                <span key={t} className={styles.sideTag}>{t}</span>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.sideCard}>
-            <p className={styles.sideCardTitle}>Share this article</p>
-            <ShareButton />
-          </div>
-
-          <div className={styles.sideCard}>
-            <p className={styles.sideCardTitle}>Talk to the team</p>
-            <p style={{ fontSize: 13, color: "var(--text-muted)", lineHeight: 1.65, margin: "0 0 14px" }}>
-              Cloud engineering, DevSecOps, security and compliance.
-            </p>
-            <Button href="/contact" arrow>
-              Discuss Your Cloud Strategy
-            </Button>
-          </div>
-
-        </aside>
-      </div>
-
-      {/* ── Related ── */}
       {related.length > 0 && (
-        <section className={styles.relatedSection}>
-          <div className={styles.sectionInner}>
-            <span className={styles.label}>KEEP READING</span>
-            <h2 style={{
-              fontSize: "clamp(1.6rem,3vw,2.4rem)", fontWeight: 900,
-              letterSpacing: "-0.04em", color: "var(--text-primary)", margin: "0 0 4px",
-            }}>
-              Related Articles
-            </h2>
-            <div className={styles.relatedGrid}>
-              {related.map(p => (
-                <Link key={p.slug} href={`/blog/${p.slug}`} className={styles.relatedCard}>
-                  <p className={styles.relatedCat}>{p.category}</p>
-                  <h3 className={styles.relatedTitle}>{p.title}</h3>
-                  <span className={styles.relatedMeta}>{p.readTime} min · {formatDate(p.date)}</span>
+        <Section tone="soft">
+          <SectionHead eyebrow="Keep reading" title="Related articles." />
+          <ul className={styles.related}>
+            {related.map(p => (
+              <li key={p.slug}>
+                <Link href={`/blog/${p.slug}`} className={styles.relatedCard}>
+                  <span className={styles.sideTitle}>{p.category}</span>
+                  <Heading as="h3">{p.title}</Heading>
+                  <span className={styles.relatedMeta}>{formatDate(p.date)} · {p.readTime} min read</span>
                 </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+              </li>
+            ))}
+          </ul>
+        </Section>
       )}
 
       <Section>
         <CtaBlock title="Talk to the team behind this article." text="Tell us what you run and where you are stuck." primary={{ label: "Discuss Your Cloud Strategy", href: "/contact" }} />
       </Section>
-    </div>
+    </Page>
   );
 }

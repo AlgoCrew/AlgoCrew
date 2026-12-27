@@ -11,8 +11,6 @@
 
 /* One accent for every stage: calmer than a colour per stage. */
 .root { --c: var(--sky); }
-/* The homepage section size (home.module.scss). */
-:has(+ .root) h2 { font-size: clamp(2.125rem, 4.4vw, 3.5rem); letter-spacing: -0.04em; line-height: 1.05; }
 
 /* ---------- Shared pieces ---------- */
 .ring {

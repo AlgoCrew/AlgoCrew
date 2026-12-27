@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { DefenseInDepth } from "@/components/diagrams/DefenseInDepth";
-import { PipelineGates } from "@/components/diagrams/PipelineGates";
+import { Lifecycle } from "@/components/diagrams/Lifecycle";
 import { JumpLinks } from "@/components/layout";
 import { JsonLd, serviceSchema } from "@/components/seo/JsonLd";
 import { CapabilityList, FrameworkQuickLinks, PageHero, ProblemPairs } from "@/components/sections";
@@ -66,8 +66,8 @@ export function PillarTemplate({
       />
       <JumpLinks items={jump} />
 
-      {/* One dark section per page: the security page already has its layers. */}
-      <Section tone={p.diagram === "defense-in-depth" ? "soft" : "dark"} id="deliverables">
+      {/* One dark section per page: a page with a diagram already has it. */}
+      <Section tone={p.diagram ? "soft" : "dark"} id="deliverables">
         <SectionHead eyebrow="Problems we solve" title="What gets in the way, and what you get instead." />
         <ProblemPairs problems={p.problems} deliverables={p.deliverables} />
       </Section>
@@ -113,12 +113,13 @@ export function PillarTemplate({
       )}
 
       {p.diagram === "pipeline" && (
-        <Section tone="soft" id="layers">
+        <Section tone="dark" id="layers">
           <SectionHead
             eyebrow="Security in delivery"
             title="Security is part of every stage, not a gate at the end."
+            lead="Select a stage to see the controls we build into it."
           />
-          <PipelineGates />
+          <Lifecycle />
           {isLinkLive("/services/devsecops") && (
             <p>
               <TextLink href="/services/devsecops">DevSecOps</TextLink>

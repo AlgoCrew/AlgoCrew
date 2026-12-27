@@ -8,7 +8,7 @@ import s from "./diagrams.module.scss";
  */
 export function DefenseInDepth() {
   return (
-    <ol className={s.rings} aria-label="Security layers, outermost first" data-ambient>
+    <ol className={s.rings} aria-label="Security layers, outermost first">
       <li>Identity</li>
       <li>Network</li>
       <li>Workload</li>

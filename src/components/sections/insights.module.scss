@@ -19,44 +19,7 @@
   white-space: nowrap;
 }
 
-/* ---------- Covers: drawn per topic, on a dark gradient ---------- */
-.cover { display: block; width: 100%; height: 100%; }
-.artGrid { fill: none; stroke: color-mix(in srgb, var(--sky) 9%, transparent); stroke-width: 1; }
-.artLine { fill: none; stroke: color-mix(in srgb, var(--sky) 45%, transparent); stroke-width: 2; stroke-dasharray: 4 6; }
-.artNode { fill: var(--dark); stroke: var(--sky-strong); stroke-width: 2.5; }
-.artNodeOn { fill: var(--sky-strong); stroke: var(--sky); stroke-width: 2.5; }
-.artGate { fill: color-mix(in srgb, var(--sky-strong) 25%, var(--dark)); stroke: var(--sky); stroke-width: 1.5; }
-.artBand { fill: none; stroke: color-mix(in srgb, var(--sky) 50%, transparent); stroke-width: 1.5; stroke-dasharray: 3 5; }
-.artRing { fill: none; stroke: color-mix(in srgb, var(--sky) 40%, transparent); stroke-width: 1.5; }
-.artRingOn { fill: color-mix(in srgb, var(--sky-strong) 16%, transparent); stroke: var(--sky-strong); stroke-width: 2; }
-.artShield { fill: color-mix(in srgb, var(--sky-strong) 30%, var(--dark)); stroke: var(--sky); stroke-width: 2; stroke-linejoin: round; }
-.artTick { fill: none; stroke: var(--sky); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.artLayer { fill: color-mix(in srgb, var(--dark-2) 85%, transparent); stroke: color-mix(in srgb, var(--sky) 40%, transparent); stroke-width: 1.5; }
-.artLayerOn { fill: color-mix(in srgb, var(--sky-strong) 18%, var(--dark-2)); stroke: var(--sky-strong); stroke-width: 2; }
-.artBar { fill: color-mix(in srgb, var(--sky) 55%, transparent); }
-.artDot { fill: var(--cyan); }
-
-%coverBox {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--brand) 55%, transparent), transparent 60%),
-    linear-gradient(160deg, var(--dark-2), var(--dark));
-
-  .cover { transition: transform var(--dur-3) var(--ease-out); }
-}
-.chip {
-  position: absolute;
-  left: 16px;
-  top: 16px;
-  padding: 7px 10px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--dark) 70%, transparent);
-  border: 1px solid color-mix(in srgb, var(--sky) 35%, transparent);
-  color: var(--sky);
-  backdrop-filter: blur(6px);
-  @include mono(var(--text-meta), 0.08em);
-}
+.label { @include mono; color: var(--ink-3); }
 
 /* ---------- Shared text ---------- */
 .meta {
@@ -101,22 +64,22 @@ a.featured.featured, a.card.card, a.featured.featured:hover, a.card.card:hover {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--bg);
-  transition: border-color var(--dur-2), box-shadow var(--dur-2), transform var(--dur-2) var(--ease-out);
+  transition: border-color var(--dur-2), box-shadow var(--dur-2);
   @include focus;
 
   &:hover {
-    border-color: var(--brand);
+    border-color: var(--line-strong);
     box-shadow: var(--shadow);
-    transform: translateY(-3px);
-    .cover { transform: scale(1.04); }
     .more span { transform: translateX(4px); }
   }
   @include bp.down(lg) { grid-template-columns: minmax(0, 1fr); }
 }
 .featuredCover {
-  @extend %coverBox;
-  min-height: 320px;
-  @include bp.down(lg) { min-height: 220px; }
+  display: grid;
+  align-items: end;
+  order: 1;
+  padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 48px) 0;
+  background: radial-gradient(520px 360px at 100% 0%, var(--dark-glow), transparent 70%), var(--dark);
 }
 .featuredBody {
   display: flex;
@@ -174,8 +137,8 @@ a.featured.featured, a.card.card, a.featured.featured:hover, a.card.card:hover {
   }
   &:hover { border-color: var(--brand); color: var(--ink); }
   &[aria-pressed="true"] {
-    background: var(--brand);
-    border-color: var(--brand);
+    background: var(--ink);
+    border-color: var(--ink);
     color: var(--on-brand);
     span { background: color-mix(in srgb, var(--on-brand) 20%, transparent); color: var(--on-brand); }
   }
@@ -222,39 +185,22 @@ a.featured.featured, a.card.card, a.featured.featured:hover, a.card.card:hover {
 
   @include bp.down(lg) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @include bp.down(md) { grid-template-columns: minmax(0, 1fr); }
-  li { display: flex; }
+  li { display: flex; margin: 0; padding: 0; }
 }
 .card {
   display: flex;
   flex-direction: column;
   width: 100%;
-  overflow: hidden;
+  gap: 14px;
+  padding: 28px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--bg);
-  transition: border-color var(--dur-2), box-shadow var(--dur-2), transform var(--dur-2) var(--ease-out);
+  transition: border-color var(--dur-2), box-shadow var(--dur-2);
   @include focus;
 
-  &:hover {
-    border-color: var(--brand);
-    box-shadow: var(--shadow);
-    transform: translateY(-3px);
-    .cover { transform: scale(1.05); }
-    .more span { transform: translateX(4px); }
-  }
-}
-.cardCover {
-  @extend %coverBox;
-  aspect-ratio: 16 / 9;
-}
-.cardBody {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 22px 24px 24px;
-
-  h3 { margin: 0; }
+  &:hover { border-color: var(--line-strong); box-shadow: var(--shadow); }
+  .meta { margin-top: auto; padding-top: 8px; }
 }
 .empty {
   display: grid;
@@ -269,7 +215,5 @@ a.featured.featured, a.card.card, a.featured.featured:hover, a.card.card:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .featured, .card, .topic, .featuredCover .cover, .cardCover .cover, .more span { transition: none; }
-  .featured:hover, .card:hover { transform: none; }
-  .featured:hover .cover, .card:hover .cover { transform: none; }
+  .featured, .card, .topic, .more span { transition: none; }
 }

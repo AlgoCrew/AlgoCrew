@@ -17,6 +17,8 @@
 
 /* ---------- Hero ---------- */
 /* The hero stays pinned while its track scrolls past; HeroSlider.tsx turns that scroll into --p and --q. */
+/* The homepage's sections use a larger heading than the inner pages. */
+:has(> .heroTrack) { --text-h2: clamp(2.125rem, 4.4vw, 3.5rem); }
 .heroTrack {
   margin-top: -69px; /* header height plus its border */
   background: var(--dark);
@@ -229,6 +231,12 @@
     div { display: grid; align-content: start; gap: 6px; }
     dd { font-size: 2rem; }
   }
+  /* Small phones: "Decades" and two labels in one row need the room. */
+  @media (max-width: 389px) {
+    gap: 12px;
+    dt { font-size: 0.75rem; }
+    dd { font-size: 1.625rem; }
+  }
 }
 
 @include bp.down(lg) { .factStack { width: 100%; } }
@@ -345,17 +353,6 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   font-size: var(--text-small);
 }
 
-/* Small drawings: tokens only, never text. */
-.art { width: 100%; height: auto; margin-top: 8px; }
-.artFill { fill: var(--bg); stroke: var(--line-strong); }
-.artFillStrong { fill: color-mix(in srgb, var(--brand) 14%, var(--bg)); stroke: color-mix(in srgb, var(--brand) 35%, var(--bg)); }
-.artChip { fill: var(--brand); }
-.artChipSoft { fill: color-mix(in srgb, var(--brand) 22%, var(--bg)); }
-.artDot { fill: var(--cyan); }
-.artLine { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-linecap: round; }
-.artGuard { fill: none; stroke: var(--cyan); stroke-width: 1.5; stroke-dasharray: 3 5; stroke-linecap: round; }
-.artTick { fill: none; stroke: var(--brand); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-
 /* ---------- Compliance: three neutral cards and a dark one for where it ends, each with the document of that step ---------- */
 .chain {
   list-style: none;
@@ -459,45 +456,6 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   @include bp.up(lg) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ---------- Outputs: inset tinted panel ---------- */
-.insetGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  gap: clamp(28px, 5vw, 64px);
-  align-items: start;
-  @include bp.down(lg) { grid-template-columns: minmax(0, 1fr); }
-}
-.artifacts {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-
-  li {
-    display: grid;
-    gap: 10px;
-    align-content: start;
-    padding: 20px;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2);
-    &:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-  }
-  p { margin: 0; color: var(--ink-2); font-size: var(--text-small); }
-  @include bp.down(md) { grid-template-columns: minmax(0, 1fr); }
-}
-.artifactArt {
-  width: 100%;
-  height: auto;
-  max-height: 120px;
-  margin-bottom: 6px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-soft);
-}
-
 /* ---------- Engagement models ---------- */
 .panels {
   display: grid;
@@ -515,22 +473,6 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   background: var(--bg);
 
   p { margin: 0; color: var(--ink-2); max-width: 46ch; }
-
-  /* The second model reads as the dark, ongoing one. */
-  &:last-child {
-    background: linear-gradient(150deg, var(--dark), var(--dark-2));
-    border-color: var(--dark-line);
-    color: var(--dark-ink);
-    p { color: var(--dark-ink-2); }
-    h3 { color: var(--dark-ink); }
-    // eyebrow: the light pill fill would leave the sky text unreadable here
-    > p:first-of-type {
-      color: var(--sky);
-      background: color-mix(in srgb, var(--sky) 12%, transparent);
-      border-color: color-mix(in srgb, var(--sky) 40%, transparent);
-    }
-    .panelMark { background: color-mix(in srgb, var(--sky) 14%, transparent); color: var(--sky); border-color: var(--dark-line); }
-  }
 }
 .panelMark {
   display: grid;
@@ -540,7 +482,6 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   margin-bottom: 8px;
   border-radius: 16px;
   background: var(--bg-tint);
-  border: 1px solid color-mix(in srgb, var(--brand) 18%, transparent);
   color: var(--brand);
 
   svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -616,8 +557,7 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .insights > li, .artifacts li, .arrow { transition: none; }
-  .artifacts li:hover { transform: none; }
+  .insights > li, .arrow { transition: none; }
 }
 
 /* ---------- Capabilities: one large row per practice (homepage) ---------- */
@@ -634,11 +574,6 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   display: grid;
   gap: 32px;
 }
-/*
- * Four clear levels, each well below the one above (wide screens): section 56, practice 32, point 24, text 18/16.
- * The other homepage sections use the same section size (lifecycle.module.scss has its own copy).
- */
-:has(+ .prows) h2, :has(+ .chain) h2, :has(+ .insights) h2 { font-size: clamp(2.125rem, 4.4vw, 3.5rem); letter-spacing: -0.04em; line-height: 1.05; }
 .prowText[id] { scroll-margin-top: 96px; }
 /* 02 / 05 and one bar per practice; the current bar fills when its practice is read. */
 .prowNo {
@@ -695,7 +630,6 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
     --seen: min(clamp(0, 1 + var(--k), 1), clamp(0, var(--tabs) + 1 - var(--k), 1));
     /* Falls upwards, on the document waiting behind this one. */
     --cast: 0 -3px 6px -2px color-mix(in srgb, var(--dark) 14%, transparent), 0 -12px 22px -8px color-mix(in srgb, var(--dark) 30%, transparent);
-    --dots: 0;
     grid-area: 1 / 2 / -1 / 3;
     align-self: start;
     position: sticky;
@@ -705,11 +639,9 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
     z-index: calc(10 - var(--k));
     pointer-events: none;
   }
-  .prow:last-child .prowArt { --dots: 1; } /* always the lowest, so the grid is behind every document */
   .prow[data-active] .prowArt { pointer-events: auto; }
   /* The dark 3D loop around the stack; the dot grid gives way to it once it runs. */
   .prowLoop { display: block; position: absolute; inset: -100px calc(-1 * max(var(--gutter), min(120px, 50vw - var(--wrap) / 2 - 16px))); pointer-events: none; }
-  .prow:last-child .prowArt:has([data-scene-ready]) { --dots: 0; }
   .prowLoop canvas { animation: loopIn 900ms var(--ease-out); }
   /* The copy changes as one block, number to button, at the moment its document comes forward. */
   .prowText { transition: opacity 400ms var(--ease-out); }

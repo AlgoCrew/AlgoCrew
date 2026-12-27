@@ -1,5 +1,4 @@
 import { DeliverableDocs } from "@/components/diagrams/DeliverableDocs";
-import { PipelineGates } from "@/components/diagrams/PipelineGates";
 import { JumpLinks } from "@/components/layout";
 import { JsonLd, serviceSchema } from "@/components/seo/JsonLd";
 import { GlanceRow, PageHero } from "@/components/sections";
@@ -69,17 +68,14 @@ export function CapabilityTemplate({
           </ButtonRow>
         }
         below={
-          <>
-            {c.diagram === "pipeline" && <PipelineGates />}
-            <GlanceRow
-              items={[
-                { term: "Practice", value: parent?.title },
-                { term: "Delivered on", value: shownPlatforms.map((pl) => pl.shortName).join(" · ") },
-                { term: "Supports programs for", value: shownFrameworks.map((f) => f.name).join(" · ") },
-                { term: "Typical outputs", value: c.outputs },
-              ]}
-            />
-          </>
+          <GlanceRow
+            items={[
+              { term: "Practice", value: parent?.title },
+              { term: "Delivered on", value: shownPlatforms.map((pl) => pl.shortName).join(" · ") },
+              { term: "Supports programs for", value: shownFrameworks.map((f) => f.name).join(" · ") },
+              { term: "Typical outputs", value: c.outputs },
+            ]}
+          />
         }
       />
       <JumpLinks items={jump} />

@@ -128,6 +128,21 @@ const DOCS: Record<string, readonly Doc[]> = {
     },
   ],
 };
+/* The approach page shows one document per kind of output. */
+DOCS["our-approach"] = [
+  DOCS["cloud-migration"][2],
+  DOCS.compliance[0],
+  DOCS.compliance[2],
+  {
+    name: "Operations report",
+    rows: [
+      ["Incidents", "Queue backlog", "Closed"],
+      ["Changes", "Database patch", "Applied"],
+      ["Cost", "Idle test servers", "!Scheduled"],
+      ["Posture", "Two findings", "!Open"],
+    ],
+  },
+];
 
 /** The top of one sample document; its lower edge is meant to be cut off by the card around it. */
 export function SampleDoc({ doc }: { doc: Doc }) {

@@ -34,7 +34,8 @@ export function HomeHero({
       title,
       lead,
       facts: [
-        { value: site.foundingYear, label: "Working\nsince" },
+        // The people's experience, not the company's age (working since 2024). Wording: owner, 2026-12-27.
+        { value: "Decades", label: "Of team\nexperience" },
         { value: practiceCount, label: "Practices, one\naccountable team" },
         { value: site.responseTime && 1, label: "Business day\nto reply" },
       ].filter((f) => f.value),

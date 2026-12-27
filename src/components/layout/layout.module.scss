@@ -476,12 +476,15 @@ $header-height: 68px;
   color: var(--ink-3);
 
   li { margin: 0; padding: 0; }
+  /* A long title (articles) stays on one line. */
+  li[aria-current] { max-width: 36ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 24px; }
   li + li::before {
     content: "/";
     margin-right: 8px;
     color: var(--line-strong);
   }
-  a {
+  /* a[href] outranks the link colour Once UI sets on `a:not(.button)`. */
+  a[href] {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
@@ -513,7 +516,9 @@ $header-height: 68px;
   overflow-x: auto;
   scrollbar-width: none;
 
-  a {
+  li { margin: 0; padding: 0; }
+  li:first-child a[href] { padding-left: 0; }
+  a[href] {
     display: block;
     flex: none;
     padding: 16px 12px;
