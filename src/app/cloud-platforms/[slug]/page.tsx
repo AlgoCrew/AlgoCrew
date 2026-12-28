@@ -5,6 +5,7 @@ import { PlatformTemplate } from "@/components/templates/PlatformTemplate";
 import { liveFrameworks } from "@/resources/frameworks";
 import { isServiceHrefLive } from "@/resources/pillars";
 import { getPlatform, livePlatforms } from "@/resources/platforms";
+import { openGraph } from "@/resources/share";
 
 /**
  * /cloud-platforms/{platform}. A platform page exists only when its copy is ready and
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: platform.seo.title,
     description: platform.seo.description,
     alternates: { canonical: url },
-    openGraph: { title: platform.seo.title, description: platform.seo.description, url, type: "website" },
+    openGraph: openGraph(platform.seo.title, platform.seo.description, url, "cloud-consulting"),
   };
 }
 

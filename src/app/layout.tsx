@@ -13,6 +13,7 @@ import { JsonLd, organizationSchema } from '@/components/seo/JsonLd';
 // site-v2 shell (roadmap T3.11). The old Header/Footer stay in the repo until the cleanup release.
 import { ConsentBanner, Footer, Header, MotionScope } from '@/components/layout';
 import { baseURL, effects, fonts, style, dataStyle, home } from '@/resources';
+import { openGraph } from '@/resources/share';
 
 
 // Site-wide defaults. Every page sets its own title and description; these apply only where one is missing.
@@ -34,30 +35,9 @@ export async function generateMetadata() {
     authors: [{ name: "AlgoCrew", url: baseURL }],
     creator: "AlgoCrew",
     publisher: "AlgoCrew",
-    openGraph: {
-      type: "website",
-      locale: "en_US",
-      siteName: "AlgoCrew",
-      title: SITE_TITLE,
-      description: SITE_DESCRIPTION,
-      url: `${baseURL}${home.path}`,
-      images: [
-        {
-          url: `${baseURL}${home.image}`,
-          width: 1200,
-          height: 630,
-          alt: SITE_TITLE,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      site: "@algocrew",
-      creator: "@algocrew",
-      title: SITE_TITLE,
-      description: SITE_DESCRIPTION,
-      images: [`${baseURL}${home.image}`],
-    },
+    openGraph: openGraph(SITE_TITLE, SITE_DESCRIPTION, `${baseURL}${home.path}`),
+    // Title, description and image come from each page's Open Graph entry.
+    twitter: { card: "summary_large_image", site: "@algocrew", creator: "@algocrew" },
     robots: {
       index: true,
       follow: true,

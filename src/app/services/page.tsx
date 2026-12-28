@@ -7,6 +7,7 @@ import { Button, ButtonRow, CtaBlock, Page, Section, SectionHead, Split } from "
 import { liveServices, pillars } from "@/resources/pillars";
 import { practiceRow } from "@/resources/practice-rows";
 import { livePlatforms } from "@/resources/platforms";
+import { openGraph } from "@/resources/share";
 
 /**
  * /services: the five practices on one page (docs/website-transformation/07 §6.1, 08 §12 wireframe).
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: canonical(PATH) },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: canonical(PATH), type: "website" },
+  openGraph: openGraph(TITLE, DESCRIPTION, canonical(PATH)),
 };
 
 export default function ServicesPage() {

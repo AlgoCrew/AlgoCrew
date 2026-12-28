@@ -44,7 +44,7 @@ export function HomeHero({
     },
     {
       src: "/images/hero/secure-rack.webp",
-      alt: "",
+      alt: "Server racks with network cabling in a data centre",
       word: "Zero Trust",
       title: "Zero Trust Security in Every Pipeline.",
       lead: "Least-privilege identities, signed artifacts and policy as code, checked before anything reaches production.",
@@ -56,7 +56,7 @@ export function HomeHero({
     },
     {
       src: "/images/hero/scale-city.webp",
-      alt: "",
+      alt: "Office towers with lit windows at dusk",
       word: "Kubernetes",
       title: "Kubernetes Platforms Built to Scale.",
       lead: "Hardened clusters, infrastructure as code and paved paths, so a team can ship a new service without opening a ticket.",

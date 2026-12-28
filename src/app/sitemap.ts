@@ -4,6 +4,7 @@ import { listedPosts } from "@/resources/blog";
 import { liveFrameworks } from "@/resources/frameworks";
 import { liveServices, servicePath } from "@/resources/pillars";
 import { livePlatforms } from "@/resources/platforms";
+import { SCREENSHOTS, shareImage } from "@/resources/share";
 import { site } from "@/resources/site";
 
 /**
@@ -12,17 +13,18 @@ import { site } from "@/resources/site";
  * `npm run check:sitemap` fails the build if this and the built pages ever disagree.
  */
 type Entry = MetadataRoute.Sitemap[number];
-const page = (path: string, priority: number, changeFrequency: Entry["changeFrequency"] = "monthly"): Entry => ({
+const page = (path: string, priority: number, changeFrequency: Entry["changeFrequency"] = "monthly", images?: string[]): Entry => ({
   url: path === "/" ? baseURL : `${baseURL}${path}`,
   changeFrequency,
   priority,
+  images,
 });
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    page("/", 1, "weekly"),
+    page("/", 1, "weekly", [shareImage(), ...SCREENSHOTS]),
     page("/services", 0.9),
-    ...liveServices().map((s) => page(servicePath(s), s.kind === "pillar" ? 0.9 : 0.8)),
+    ...liveServices().map((s) => page(servicePath(s), s.kind === "pillar" ? 0.9 : 0.8, "monthly", s.kind === "pillar" ? [shareImage(s.slug)] : undefined)),
     page("/cloud-platforms", 0.8),
     ...livePlatforms().map((p) => page(`/cloud-platforms/${p.slug}`, 0.8)),
     ...liveFrameworks().map((f) => page(`/compliance/${f.slug}`, 0.8)),

@@ -8,6 +8,7 @@ import {
 } from "@/components/ui";
 import { ENGAGEMENT_FAQ, ENGAGEMENT_MODELS } from "@/resources/engagement";
 import { site } from "@/resources/site";
+import { openGraph } from "@/resources/share";
 
 /**
  * /our-approach (docs/website-transformation/07 §6.9; method section of prototypes/index.html).
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: canonical(PATH) },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: canonical(PATH), type: "website" },
+  openGraph: openGraph(TITLE, DESCRIPTION, canonical(PATH)),
 };
 
 const STEPS = [

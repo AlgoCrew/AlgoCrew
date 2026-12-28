@@ -10,6 +10,7 @@ import {
 import { liveFrameworks } from "@/resources/frameworks";
 import { livePlatformIds } from "@/resources/gating";
 import { services } from "@/resources/pillars";
+import { openGraph } from "@/resources/share";
 
 /**
  * /compliance: the Compliance & Governance pillar and the framework hub in one page
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   title: pillar.seo.title,
   description: pillar.seo.description,
   alternates: { canonical: canonical(PATH) },
-  openGraph: { title: pillar.seo.title, description: pillar.seo.description, url: canonical(PATH), type: "website" },
+  openGraph: openGraph(pillar.seo.title, pillar.seo.description, canonical(PATH), "compliance"),
 };
 
 export default function CompliancePage() {

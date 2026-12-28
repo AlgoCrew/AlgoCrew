@@ -8,6 +8,10 @@ import { PageHero } from "@/components/sections";
 import { Button, CtaBlock, Heading, Page, Section, SectionHead } from "@/components/ui";
 import { ShareButton } from "./ShareButton";
 import styles from "../blog.module.scss";
+import { shareImage } from "@/resources/share";
+
+/** Article category to the practice whose image it shares. */
+const PRACTICE_OF: Record<string, string> = { DevOps: "devops", Security: "cloud-security", Compliance: "compliance" };
 
 // Retired posts are answered 410 by the middleware; hidden posts are built but noindex.
 export const dynamicParams = false;
@@ -26,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: post.metaDescription ?? post.excerpt,
       baseURL,
       path: `/blog/${slug}`,
-      image: "/images/og/home.jpg",
+      image: shareImage(PRACTICE_OF[post.category]),
     }),
     alternates: { canonical: `/blog/${slug}` },
     ...(isHiddenPost(slug) ? { robots: { index: false, follow: true } } : {}),
@@ -73,7 +77,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       url: baseURL,
       logo: { "@type": "ImageObject", url: `${baseURL}/images/LogoDark.png` },
     },
-    image: `${baseURL}/images/og/home.jpg`,
+    image: shareImage(PRACTICE_OF[post.category]),
     url: `${baseURL}/blog/${slug}`,
     mainEntityOfPage: { "@type": "WebPage", "@id": `${baseURL}/blog/${slug}` },
     keywords: post.tags.join(", "),

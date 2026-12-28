@@ -7,6 +7,7 @@ import { InsightsList } from "@/components/sections/InsightsList";
 import { CtaBlock, Page, Section } from "@/components/ui";
 import { baseURL } from "@/resources";
 import { listedPosts } from "@/resources/blog";
+import { openGraph } from "@/resources/share";
 
 /** /blog (Insights). Design refresh, docs/website-transformation/17. */
 const PATH = "/blog";
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: canonical(PATH) },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: canonical(PATH), type: "website", images: ["/images/og/home.jpg"] },
+  openGraph: openGraph(TITLE, DESCRIPTION, canonical(PATH)),
 };
 
 const blogListingSchema = {

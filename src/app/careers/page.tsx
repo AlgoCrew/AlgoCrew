@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { canonical } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections";
 import { Button, ButtonRow, Checklist, CtaBlock, Page, Section, SectionHead, Split } from "@/components/ui";
+import { openGraph } from "@/resources/share";
 
 /**
  * /careers (docs/website-transformation/07 §6.14, roadmap T8.07). Footer link only.
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: canonical(PATH) },
-  openGraph: { title: `${TITLE} | AlgoCrew`, description: DESCRIPTION, url: canonical(PATH), type: "website" },
+  openGraph: openGraph(`${TITLE} | AlgoCrew`, DESCRIPTION, canonical(PATH)),
 };
 
 export default function CareersPage() {

@@ -6,6 +6,7 @@ import { PillarTemplate } from "@/components/templates/PillarTemplate";
 import { liveFrameworks } from "@/resources/frameworks";
 import { getService, isServiceHrefLive, liveServices, servicePath, services } from "@/resources/pillars";
 import { livePlatforms } from "@/resources/platforms";
+import { openGraph } from "@/resources/share";
 
 /**
  * /services/{pillar or capability}. Only live services from src/resources/pillars.ts are built.
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: service.seo.title,
     description: service.seo.description,
     alternates: { canonical: url },
-    openGraph: { title: service.seo.title, description: service.seo.description, url, type: "website" },
+    openGraph: openGraph(service.seo.title, service.seo.description, url, service.parent ?? service.slug),
   };
 }
 

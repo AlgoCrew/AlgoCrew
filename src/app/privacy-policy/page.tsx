@@ -3,10 +3,12 @@ import { baseURL } from "@/resources";
 import { PageHero } from "@/components/sections";
 import { Page, Section as PageSection } from "@/components/ui";
 import styles from "./legal.module.scss";
+import { shareImage } from "@/resources/share";
 
 export async function generateMetadata() {
   return {
     ...Meta.generate({
+      image: shareImage(),
       title: "Privacy Policy",
       description: "How AlgoCrew collects, uses, and protects your personal data.",
       baseURL,

@@ -7,6 +7,7 @@ import {
 } from "@/components/ui";
 import { liveServices, pillars, servicePath } from "@/resources/pillars";
 import { site, showClientLogos } from "@/resources/site";
+import { openGraph } from "@/resources/share";
 
 /**
  * /about (docs/website-transformation/07 §6.8, 08 §12 wireframe).
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: canonical(PATH) },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: canonical(PATH), type: "website" },
+  openGraph: openGraph(TITLE, DESCRIPTION, canonical(PATH)),
 };
 
 export default function AboutPage() {

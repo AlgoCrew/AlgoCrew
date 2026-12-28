@@ -3,10 +3,12 @@ import { baseURL } from "@/resources";
 import { PageHero } from "@/components/sections";
 import { Page, Section as PageSection } from "@/components/ui";
 import styles from "../privacy-policy/legal.module.scss";
+import { shareImage } from "@/resources/share";
 
 export async function generateMetadata() {
   return {
     ...Meta.generate({
+      image: shareImage(),
       title: "Terms of Service",
       description: "Terms governing use of AlgoCrew's website and services.",
       baseURL,

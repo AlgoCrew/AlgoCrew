@@ -4,6 +4,7 @@ import { canonical } from "@/components/seo/JsonLd";
 import { FrameworkTemplate } from "@/components/templates/FrameworkTemplate";
 import { getFramework, liveFrameworks } from "@/resources/frameworks";
 import { livePlatforms } from "@/resources/platforms";
+import { openGraph } from "@/resources/share";
 
 /**
  * /compliance/{framework}. A framework page exists only when its copy is ready, delivery
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: framework.seo.title,
     description: framework.seo.description,
     alternates: { canonical: url },
-    openGraph: { title: framework.seo.title, description: framework.seo.description, url, type: "website" },
+    openGraph: openGraph(framework.seo.title, framework.seo.description, url, "compliance"),
   };
 }
 

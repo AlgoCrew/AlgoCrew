@@ -17,6 +17,7 @@ import { practiceRow } from "@/resources/practice-rows";
 import { livePlatforms } from "@/resources/platforms";
 import { site } from "@/resources/site";
 import { formatDate } from "@/utils/formatDate";
+import { openGraph } from "@/resources/share";
 
 /**
  * Homepage (roadmap T4.04; prototype: docs/website-transformation/prototypes/index.html).
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: canonical("/") },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: canonical("/"), type: "website" },
+  openGraph: openGraph(TITLE, DESCRIPTION, canonical("/")),
 };
 
 /** Three retained Insights posts, one per category (07 §9). */

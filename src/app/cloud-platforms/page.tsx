@@ -5,6 +5,7 @@ import { Button, ButtonRow, Card, CtaBlock, Grid, Ledger, LedgerRow, Page, Secti
 import { sentenceList } from "@/resources/gating";
 import { isServiceHrefLive, serviceTitleForHref } from "@/resources/pillars";
 import { PLATFORM_SECTIONS, PLATFORM_SECTION_SUMMARY, livePlatforms } from "@/resources/platforms";
+import { openGraph } from "@/resources/share";
 
 /**
  * /cloud-platforms: how we work across clouds, and the route to each published platform page
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: canonical(PATH) },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: canonical(PATH), type: "website" },
+  openGraph: openGraph(TITLE, DESCRIPTION, canonical(PATH), "cloud-consulting"),
 };
 
 export default function CloudPlatformsPage() {
