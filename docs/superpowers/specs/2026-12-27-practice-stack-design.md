@@ -59,11 +59,13 @@ two levels compete. This replaces the larger practice heading and hero-size word
 **One change, both sides** (after the owner's review). On wide screens the whole copy block, number to button, comes to
 full strength when its document comes forward; the other practices are dimmed. Points no longer arrive one by one.
 
-**Dark 3D ribbon behind the stack** (owner's request: the page was very white). One polished navy ribbon in three.js
-(`practiceLoopModel.ts`), tied to the scroll in both directions: a ring for the landing zone, a figure-eight for delivery,
-a shield for security, a soft square for compliance, a wave for operations. Widest on the right, thin next to the copy.
-1024px and wider with motion allowed; otherwise the dot grid stays. A first version made of thin plates was dropped: it
-read as a comb and framed the card.
+**Dark stage behind the stack** (2026-12-28, replaces the 3D ribbon after a motion review: the ribbon said nothing
+about the practice, competed with the document, and moved on a different beat). A dark panel runs from the right column
+to the edge of the screen. Beside the document stand four tools of the practice being read, as solid steel logos
+(`marksModel.ts`, list in `PracticeTools.tsx`); they turn in one after another when the practice changes. A first version
+with a field of moving blocks was dropped: too eye-catching. Waiting documents are dark tabs, the current one is white,
+and the one just read drops towards the reader so it never crosses the waiting titles. 1024px and wider; without motion
+or WebGL the logos are flat.
 
 **Reduced motion and no JavaScript.** Everything is simply there, finished; without JavaScript each document sits under
 its own copy.

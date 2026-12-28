@@ -117,7 +117,7 @@ export function CapabilityTemplate({
 
       {c.deliverables.length > 0 && (
         <Section id="deliverables">
-          <DeliverableDocs slug={c.slug} title="Artifacts you can maintain." items={c.deliverables} />
+          <DeliverableDocs slug={c.slug} title="What you receive." items={c.deliverables} />
         </Section>
       )}
 

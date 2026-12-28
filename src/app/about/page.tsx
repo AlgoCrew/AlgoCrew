@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { canonical } from "@/components/seo/JsonLd";
-import { PageHero, PracticeRows, homeStyles } from "@/components/sections";
+import { PageHero, homeStyles } from "@/components/sections";
 import {
-  BoundaryStatement, Button, ButtonRow, CtaBlock, DefinitionCard, LogoRow, Page, Section, SectionHead, Split, TextLink,
+  BoundaryStatement, Button, ButtonRow, CtaBlock, DefinitionCard, Ledger, LedgerRow, LogoRow, Page, Section, SectionHead, Split, TextLink,
 } from "@/components/ui";
-import { liveServices, pillars } from "@/resources/pillars";
-import { practiceRow } from "@/resources/practice-rows";
+import { liveServices, pillars, servicePath } from "@/resources/pillars";
 import { site, showClientLogos } from "@/resources/site";
 
 /**
@@ -57,7 +56,14 @@ export default function AboutPage() {
 
       <Section id="what-we-do">
         <SectionHead eyebrow="What we do" title={"Five practices, one\u00a0accountable team."} />
-        <PracticeRows practices={practices.map(practiceRow)} />
+        <Ledger>
+          {practices.map((p) => (
+            <LedgerRow key={p.slug} title={p.title}>
+              <p>{p.line}</p>
+              <TextLink href={servicePath(p)}>See {p.title}</TextLink>
+            </LedgerRow>
+          ))}
+        </Ledger>
       </Section>
 
       <Section tone="soft" id="what-we-do-not">

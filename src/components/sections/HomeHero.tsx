@@ -16,11 +16,13 @@ export function HomeHero({
   lead,
   actions,
   practiceCount,
+  certificationCount,
 }: {
   title: string;
   lead: ReactNode;
   actions: ReactNode;
   practiceCount: number;
+  certificationCount: number;
 }) {
   const { founder } = site;
   const caption = [founder.name, founder.title, site.brand].filter(Boolean).join(", ");
@@ -59,7 +61,9 @@ export function HomeHero({
       title: "Kubernetes Platforms Built to Scale.",
       lead: "Hardened clusters, infrastructure as code and paved paths, so a team can ship a new service without opening a ticket.",
       facts: [
-        { value: "K8s", label: "Hardened\nclusters" },
+        certificationCount > 0
+          ? { value: certificationCount, label: "Kubernetes\ncertifications" }
+          : { value: "K8s", label: "Hardened\nclusters" },
         { value: "IaC", label: "Environments\nin code" },
         { value: "CI/CD", label: "Security\nbuilt in" },
       ],

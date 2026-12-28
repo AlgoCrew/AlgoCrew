@@ -34,6 +34,7 @@
 
 .section {
   width: 100%;
+  overflow-x: clip; /* full-bleed panels are sized with vw, which includes the scrollbar */
   padding: var(--section) 0;
   background: var(--bg);
   color: var(--ink);
@@ -43,7 +44,7 @@
 }
 // Vertical rhythm between stacked blocks inside a section (block margins collapse with the section head's).
 .section > .container > * + * { margin-top: 32px; }
-.split > div:not(.grid) > * + * { margin-top: 24px; }
+.split > div:not(.grid, .sectionHead) > * + * { margin-top: 24px; }
 .tight { padding: var(--section-tight) 0; }
 .soft { background: var(--bg-soft); }
 /* Energetic pages: tinted sections carry one faint blue glow in a corner. */
@@ -101,7 +102,8 @@
   gap: clamp(32px, 6vw, 88px);
   align-items: start;
 
-  @include bp.down(lg) { grid-template-columns: minmax(0, 1fr); }
+  /* In one column the heading's own margin and the grid gap would add up. */
+  @include bp.down(lg) { grid-template-columns: minmax(0, 1fr); gap: 28px; > .sectionHead { margin-bottom: 0; } }
 }
 
 /* ---------- Type ---------- */
@@ -645,6 +647,21 @@
     grid-template-columns: minmax(0, 1fr);
     .btns { justify-content: flex-start; }
   }
+}
+.ctaSteps {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 32px;
+  margin: 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--dark-line);
+  list-style: none;
+
+  li { margin: 0; padding: 0; font-size: var(--text-small); line-height: 1.6; color: var(--dark-ink-2); }
+  strong { display: block; color: var(--dark-ink); }
+
+  @include bp.down(md) { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

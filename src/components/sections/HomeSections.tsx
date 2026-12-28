@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { PracticeLoop } from "@/components/diagrams/PracticeLoop";
+import { Marks } from "@/components/diagrams/Marks";
 import { PracticePanel } from "@/components/diagrams/PracticePanel";
+import { PracticeTools } from "@/components/diagrams/PracticeTools";
 import { SampleDoc, type Doc } from "@/components/diagrams/DeliverableDocs";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
@@ -47,7 +48,7 @@ export function PracticeRows({
   anchors?: boolean;
 }) {
   return (
-    <ol className={s.prows} data-steps="" style={{ "--rows": practices.length, "--at": 0 } as CSSProperties}>
+    <ol className={s.prows} data-steps="" data-marks="" style={{ "--rows": practices.length, "--at": 0 } as CSSProperties}>
       {practices.map((p, i) => (
         <li key={p.slug} className={s.prow} style={{ "--i": i } as CSSProperties} data-active={i === 0 ? "" : undefined}>
           <div className={s.prowText} id={anchors ? p.slug : undefined} data-step="">
@@ -76,8 +77,9 @@ export function PracticeRows({
           </div>
           <div className={s.prowArt}>
             {/* In the last cell, which is always the lowest: behind every document. */}
-            {i === practices.length - 1 && <PracticeLoop className={s.prowLoop} />}
+            {i === practices.length - 1 && <Marks className={s.prowStage} minWidth={1024} />}
             <PracticePanel slug={p.slug} no={i + 1} />
+            <PracticeTools slug={p.slug} className={s.prowTools} />
           </div>
         </li>
       ))}
@@ -138,10 +140,11 @@ const POLICY = [
 
 export function ComplianceChain({
   links,
-  foot,
+  children,
 }: {
   links: readonly { href: string; title: string; text: string }[];
-  foot?: ReactNode;
+  /** Shown between the documents and the links. */
+  children?: ReactNode;
 }) {
   return (
     <>
@@ -171,6 +174,7 @@ export function ComplianceChain({
           </li>
         ))}
       </ol>
+      {children}
       <ul className={s.topics}>
         {links.map((l) => (
           <li key={l.href} data-reveal="">
@@ -183,7 +187,6 @@ export function ComplianceChain({
           </li>
         ))}
       </ul>
-      {foot && <div className={s.chainFoot}>{foot}</div>}
     </>
   );
 }

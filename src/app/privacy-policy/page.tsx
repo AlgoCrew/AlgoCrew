@@ -113,6 +113,11 @@ export default function PrivacyPolicyPage() {
           <Section title="11. Contact">
             For privacy-related questions: <a href="mailto:query@algocrew.io">query@algocrew.io</a>
           </Section>
+
+          {/* TechBehemoths checks this link to confirm we own the site. It must stay a visible follow link. */}
+          <p className={styles.sectionBody}>
+            <a href="https://techbehemoths.com/company/algocrew" target="_blank" rel="noopener" data-techbehemoths-verification="">Verified on TechBehemoths</a>
+          </p>
         </div>
       </PageSection>
     </Page>

@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { Lifecycle } from "@/components/diagrams/Lifecycle";
 import { canonical } from "@/components/seo/JsonLd";
 import {
-  ComplianceChain, EngagementPanels, FrameworkCards, FrameworkList, HomeHero, InsightsFeature, PracticeRows,
-  ScopeStrip, homeStyles,
+  Certifications, ComplianceChain, EngagementPanels, FrameworkCards, FrameworkList, HomeHero, InsightsFeature, PracticeRows,
+  ScopeStrip,
 } from "@/components/sections";
 import {
   BoundaryStatement, Button, ButtonRow, Card, CtaBlock, Faq, Grid, Page, Section, SectionHead, Split, Steps, TextLink,
 } from "@/components/ui";
 import { blogPosts } from "@/resources/blog";
+import { validCertifications } from "@/resources/certifications";
 import { ENGAGEMENT_FAQ, ENGAGEMENT_MODELS } from "@/resources/engagement";
 import { liveFrameworks } from "@/resources/frameworks";
 import { sentenceList } from "@/resources/gating";
@@ -55,6 +56,7 @@ export default function HomePage() {
   const live = liveServices();
   const practices = pillars().filter((p) => live.includes(p));
   const platforms = livePlatforms();
+  const certifications = validCertifications();
   const frameworks = liveFrameworks();
   const posts = INSIGHTS.map((slug) => blogPosts.find((p) => p.slug === slug)).filter((p) => p !== undefined);
 
@@ -67,6 +69,7 @@ export default function HomePage() {
           platforms.length ? ` on ${sentenceList(platforms.map((p) => p.name))}` : ""
         }, with security controls and compliance evidence built in from the first pipeline.`}
         practiceCount={practices.length}
+        certificationCount={certifications.length}
         actions={
           <ButtonRow>
             <Button href="/contact" arrow>
@@ -83,23 +86,28 @@ export default function HomePage() {
         <ScopeStrip />
       </Section>
 
+      {/* 2b. Certifications: proof straight after the hero's Kubernetes slide. Said of the team, not of every engineer. */}
+      {certifications.length > 0 && (
+        <Section id="certifications">
+          <SectionHead
+            eyebrow="Certified engineering"
+            title="Kubernetes skills, proven in a live cluster."
+            lead="Our team holds these certifications. Each one is earned by solving real problems at the command line, not by answering multiple choice."
+          />
+          <Certifications items={certifications} />
+        </Section>
+      )}
+
       {/* 3. Capabilities */}
       <Section tone="soft" id="capabilities">
         <SectionHead
           eyebrow="Capabilities"
           title={"Five practices. One\u00a0accountable team."}
-          lead="Each practice has its own method and its own list of deliverables."
+          lead="Start with the one you need. Each shows what you receive at the end."
         />
         <PracticeRows
           practices={practices.map(practiceRow)}
         />
-        {/* Mid-page conversion point: the next CTA was otherwise at the end of the page. */}
-        <div className={homeStyles.midCta}>
-          <p>Not sure which practice fits your environment?</p>
-          <Button href="/contact" arrow>
-            Discuss Your Cloud Strategy
-          </Button>
-        </div>
       </Section>
 
       {/* 4. Cloud platforms: only verified platforms */}
@@ -133,7 +141,7 @@ export default function HomePage() {
         <SectionHead
           eyebrow="DevSecOps"
           title="Security is part of every stage, not a gate at the end."
-          lead="Select a stage to see the controls we build into it."
+          lead="Open a stage to see its checks."
         />
         <Lifecycle />
       </Section>
@@ -153,7 +161,7 @@ export default function HomePage() {
           <SectionHead
             eyebrow="Compliance & governance"
             title="Requirements turned into controls and evidence."
-            lead="One requirement, followed from its wording to its evidence."
+            lead="How one rule becomes proof your auditor can open, in four steps."
           />
           <ComplianceChain
             links={[
@@ -161,13 +169,10 @@ export default function HomePage() {
               { href: "/compliance#policy-controls", title: "Policy and control implementation", text: "Controls written as code and checked continuously." },
               { href: "/compliance#audit-readiness", title: "Audit readiness", text: "Organized, current evidence your assessor can use." },
             ]}
-            foot={
-              <>
-                <FrameworkList compact />
-                <BoundaryStatement />
-              </>
-            }
-          />
+          >
+            {/* No role statement here: "Clear role" under the hero says it, /compliance has it in full. */}
+            <FrameworkList compact />
+          </ComplianceChain>
         </Section>
       )}
 
@@ -244,6 +249,11 @@ export default function HomePage() {
             site.responseTime ? ` ${site.responseTime}` : ""
           }`}
           primary={{ label: "Discuss Your Cloud Strategy", href: "/contact" }}
+          steps={[
+            { title: "We read it.", text: "Your message goes to the practice that matches your topic." },
+            { title: "We reply by email.", text: "With questions, or a time to talk." },
+            { title: "We agree a scope.", text: "Before any work starts." },
+          ]}
           secondary={site.bookingUrl ? { label: "Book a 30-minute call", href: site.bookingUrl } : undefined}
         />
       </Section>

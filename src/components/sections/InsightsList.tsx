@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { type Doc, SampleDoc } from "@/components/diagrams/DeliverableDocs";
 import { Heading } from "@/components/ui";
 import s from "./insights.module.scss";
@@ -54,6 +54,8 @@ const TOPIC_DOC: Record<string, Doc> = {
   },
 };
 
+const FIRST = 6;
+
 const Meta = ({ post }: { post: InsightSummary }) => (
   <p className={s.meta}>
     <time dateTime={post.date}>{formatDate(post.date)}</time>
@@ -65,6 +67,8 @@ const Meta = ({ post }: { post: InsightSummary }) => (
 export function InsightsList({ posts }: { posts: readonly InsightSummary[] }) {
   const [topic, setTopic] = useState("All");
   const [query, setQuery] = useState("");
+  const [all, setAll] = useState(false);
+  const list = useRef<HTMLUListElement>(null);
 
   const topics = useMemo(() => {
     const counts = new Map<string, number>();
@@ -79,6 +83,8 @@ export function InsightsList({ posts }: { posts: readonly InsightSummary[] }) {
   );
   const [featured, ...rest] = posts;
   const grid = filtering ? matches : rest;
+  /** Phones only (CSS): the first FIRST cards, then a button. Every link is in the HTML either way. */
+  const short = !filtering && !all && grid.length > FIRST;
 
   return (
     <>
@@ -138,7 +144,7 @@ export function InsightsList({ posts }: { posts: readonly InsightSummary[] }) {
         </p>
 
         {grid.length > 0 ? (
-          <ul className={s.grid}>
+          <ul ref={list} className={s.grid} data-short={short || undefined}>
             {grid.map((post) => (
               <li key={post.slug}>
                 <Link href={`/blog/${post.slug}`} className={s.card}>
@@ -166,6 +172,19 @@ export function InsightsList({ posts }: { posts: readonly InsightSummary[] }) {
               Show all articles
             </button>
           </div>
+        )}
+        {short && (
+          <button
+            type="button"
+            className={s.showAll}
+            onClick={() => {
+              setAll(true);
+              // The button is about to go: keep the reader's place on the first new card.
+              requestAnimationFrame(() => list.current?.children[FIRST]?.querySelector("a")?.focus({ preventScroll: true }));
+            }}
+          >
+            Show all {grid.length} articles
+          </button>
         )}
       </section>
     </>

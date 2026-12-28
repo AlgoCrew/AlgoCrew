@@ -4,7 +4,7 @@ import { canonical } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections";
 import { ContactForm } from "@/components/sections/ContactForm";
 import sec from "@/components/sections/sections.module.scss";
-import { Button, Eyebrow, Page, Section } from "@/components/ui";
+import { Button, Eyebrow, Page, Section, TextLink } from "@/components/ui";
 import { site } from "@/resources/site";
 
 /**
@@ -32,6 +32,7 @@ export default function ContactPage() {
         trail={[{ label: "Contact", href: PATH }]}
         title="Discuss your cloud strategy."
         lead="Tell us what you run and what needs to change. The more specific you are, the more useful our first reply will be."
+        actions={site.bookingUrl && <TextLink href={site.bookingUrl}>Or book a 30-minute call</TextLink>}
       />
       <Section tight>
         <div className={sec.contactSplit}>

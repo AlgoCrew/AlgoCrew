@@ -445,12 +445,15 @@ export function CtaBlock({
   text,
   primary,
   secondary,
+  steps,
   as = "h2",
 }: {
   title: string;
   text?: string;
   primary: { label: string; href: string };
   secondary?: { label: string; href: string };
+  /** What happens after the click. */
+  steps?: readonly { title: string; text: string }[];
   as?: HeadingTag;
 }) {
   return (
@@ -471,6 +474,15 @@ export function CtaBlock({
           </Button>
         )}
       </div>
+      {steps && (
+        <ol className={s.ctaSteps} aria-label="What happens next">
+          {steps.map((step) => (
+            <li key={step.title}>
+              <strong>{step.title}</strong> {step.text}
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
   );
 }

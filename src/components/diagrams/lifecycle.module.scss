@@ -1,4 +1,4 @@
-// DevSecOps lifecycle: vertical timeline (phones, no-JS) and tabs over a white sheet (1024px+).
+// DevSecOps lifecycle: stages that open on tap (phones, no-JS) and tabs over a white sheet (1024px+).
 // Design refresh, docs/website-transformation/17. Tokens only: `npm run check:tokens`.
 // Its own module: the client component must not share a CSS module with server-only homepage sections.
 @use "../../styles/breakpoints" as bp;
@@ -13,18 +13,6 @@
 .root { --c: var(--sky); }
 
 /* ---------- Shared pieces ---------- */
-.ring {
-  position: relative;
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  color: var(--c);
-  background: var(--dark-2);
-  border: 1px solid var(--dark-line);
-}
 .icon {
   width: 28px;
   height: 28px;
@@ -33,17 +21,6 @@
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-.stageName {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin: 0;
-  font: 600 1.25rem/1.2 var(--font-sans);
-  letter-spacing: -0.01em;
-  color: var(--dark-ink);
-
-  span { @include mono(var(--text-label), 0.08em); color: var(--c); }
 }
 .purpose { margin: 8px 0 0; color: var(--dark-ink-2); font-size: var(--text-small); }
 .checks {
@@ -80,44 +57,64 @@
   }
 }
 
-/* ---------- Timeline: phones, and the view before the script loads ---------- */
-.timeline {
+/* ---------- Stages: phones and tablets, and the view before the script loads ---------- */
+.stages {
   list-style: none;
   margin: 0;
   padding: 0;
-  position: relative;
-  display: grid;
-  gap: 36px;
+  border: 1px solid var(--dark-line);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--dark-2);
 
-  /* The line through the rings. */
-  &::before {
-    content: "";
-    position: absolute;
-    left: 31px;
-    top: 32px;
-    bottom: 32px;
-    width: 2px;
-    background: var(--dark-line);
+  > li { margin: 0; padding: 0; }
+  > li + li { border-top: 1px solid var(--dark-line); }
+
+  details { interpolate-size: allow-keywords; }
+  details::details-content {
+    height: 0;
+    overflow: hidden;
+    transition: height 320ms var(--ease-out), content-visibility 320ms allow-discrete;
   }
-  > li {
-    position: relative;
-    padding: 0; /* the global `ol li` indent would move the rings off the line */
-    margin: 0;
-    display: grid;
-    grid-template-columns: 64px minmax(0, 1fr);
-    gap: 24px;
-    align-items: start;
+  details[open]::details-content { height: auto; }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 60px;
+    padding: 0 18px;
+    color: var(--dark-ink-2);
+    list-style: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    &::-webkit-details-marker { display: none; }
+    &:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; border-radius: 20px; }
+    h3 { margin: 0; font: 600 1.125rem/1.2 var(--font-sans); letter-spacing: -0.01em; color: var(--dark-ink); }
+    > span { margin-left: auto; @include mono(var(--text-label), 0.08em); }
+    .icon { flex: none; width: 22px; height: 22px; }
   }
-  > li > div { padding-top: 8px; }
-  @include bp.up(md) {
-    > li > div {
-      padding: 20px 24px;
-      border: 1px solid var(--dark-line);
-      border-radius: var(--radius);
-      background: var(--dark-2);
-    }
-    .checks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
-  }
+  details[open] summary .icon { color: var(--c); }
+  details[open] .chevron { transform: rotate(180deg); }
+}
+.chevron {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.stageBody {
+  padding: 0 18px 22px 54px; /* level with the stage's name */
+
+  .purpose { margin: 0; line-height: 1.55; }
+  .checks { margin-top: 14px; gap: 8px 24px; font-size: var(--text-small); }
+  @include bp.up(md) { .checks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 }
 .mobileOnly { @include bp.up(lg) { display: none; } }
 
@@ -235,6 +232,6 @@
 .note { margin: 0 0 0 auto; color: var(--dark-ink-2); font-size: var(--text-small); }
 
 @media (prefers-reduced-motion: reduce) {
-  .tab, .ctrl, .progress { transition: none; }
+  .tab, .ctrl, .progress, .chevron, .stages details::details-content { transition: none; }
   .panelBody { animation: none; }
 }

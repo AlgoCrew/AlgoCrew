@@ -14,8 +14,8 @@ import s from "./lifecycle.module.scss";
  * DevSecOps lifecycle (roadmap T4.02; design refresh, docs/website-transformation/17).
  *
  * Two views of the same seven stages:
- * - Timeline: a vertical list with icon rings and every stage's controls visible. The server HTML,
- *   the view without JavaScript, and the view below 1024px.
+ * - Stages: one row per stage that opens on its controls (native <details>), the first one open. The server
+ *   HTML, the view without JavaScript, and the view below 1024px.
  * - Tabs (1024px and wider, after hydration): the stages left to right, each under its own progress
  *   bar, and the chosen stage's controls on a white sheet like the page's other documents.
  *   An auto-advancing tabbed carousel per the WAI-ARIA APG carousel pattern: play/pause first
@@ -134,25 +134,30 @@ const Icon = ({ stage, className }: { stage: Stage; className: string }) => (
   </svg>
 );
 
-function Timeline() {
+function Stages() {
   return (
-    <ol className={s.timeline}>
+    <ol className={s.stages}>
       {LIFECYCLE.map((stage, i) => (
         <li key={stage.name}>
-          <span className={s.ring} aria-hidden="true">
-            <Icon stage={stage} className={s.icon} />
-          </span>
-          <div>
-            <h3 className={s.stageName}>
-              <span>{pad(i + 1)}</span> {stage.name}
-            </h3>
-            <p className={s.purpose}>{stage.purpose}</p>
-            <ul className={s.checks}>
-              {stage.controls.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-          </div>
+          {/* Not one-at-a-time: closing the stage above would move the one just tapped off the screen. */}
+          <details open={i === 0}>
+            <summary>
+              <Icon stage={stage} className={s.icon} />
+              <h3>{stage.name}</h3>
+              <span aria-hidden="true">{pad(i + 1)}</span>
+              <svg className={s.chevron} viewBox="0 0 16 16" aria-hidden="true">
+                <path d="m3.5 6 4.5 4.5L12.5 6" />
+              </svg>
+            </summary>
+            <div className={s.stageBody}>
+              <p className={s.purpose}>{stage.purpose}</p>
+              <ul className={s.checks}>
+                {stage.controls.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </div>
+          </details>
         </li>
       ))}
     </ol>
@@ -184,7 +189,7 @@ export function Lifecycle() {
   if (!hydrated) {
     return (
       <div className={s.root}>
-        <Timeline />
+        <Stages />
       </div>
     );
   }
@@ -214,7 +219,7 @@ export function Lifecycle() {
   return (
     <div className={s.root}>
       <div className={s.mobileOnly}>
-        <Timeline />
+        <Stages />
       </div>
 
       <div

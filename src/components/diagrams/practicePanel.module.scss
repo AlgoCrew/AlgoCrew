@@ -10,7 +10,8 @@
   container-type: inline-size;
   min-width: 0;
   border-radius: 18px;
-  background: var(--bg);
+  /* Waiting in the practice stack a document is a dark tab; in front, or alone, it is white. */
+  background: color-mix(in srgb, var(--dark-2) calc(var(--behind, 0) * 100%), var(--bg));
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 0.875rem;
@@ -24,7 +25,7 @@
 }
 /* Specific enough to win over Tilt's own rules for its child. */
 .stage .tilt .card {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 8%, transparent), 0 24px 48px -20px color-mix(in srgb, var(--brand-strong) 40%, transparent), var(--cast, 0 0 transparent);
+  box-shadow: 0 0 0 1px var(--edge, color-mix(in srgb, var(--brand) 8%, transparent)), 0 24px 48px -20px color-mix(in srgb, var(--brand-strong) 40%, transparent), var(--cast, 0 0 transparent);
   /* The document's place in the practice stack (.prowArt); alone, it simply sits there. */
   translate: 0 var(--y, 0);
   scale: var(--size, 1);
@@ -32,7 +33,7 @@
   clip-path: inset(-60px -60px var(--crop, -60px));
   transform-origin: 50% 0;
   transition: translate var(--dur-3) var(--ease-out), scale var(--dur-3) var(--ease-out), clip-path var(--dur-3) var(--ease-out),
-    opacity 280ms, transform 500ms var(--ease-out);
+    opacity 280ms, transform 500ms var(--ease-out), background-color 220ms;
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
 .title {
@@ -41,11 +42,16 @@
   align-items: center;
   padding: 16px clamp(16px, 5cqi, 26px);
   border-bottom: 1px solid var(--line);
-  b { font-size: 1.0625rem; letter-spacing: -0.01em; }
+  b {
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+    color: color-mix(in srgb, var(--dark-ink) calc(var(--behind, 0) * 100%), var(--ink));
+    transition: color 220ms;
+  }
   /* The number while it waits in the stack, "Sample" once it is in front. */
   span, i { grid-area: 1 / 2; transition: opacity var(--dur-2); }
   span { padding: 3px 10px; border-radius: 99px; background: var(--bg-soft); font-size: 0.75rem; opacity: var(--front, 1); }
-  i { justify-self: end; color: var(--brand); font: 500 0.875rem/1 var(--font-mono); opacity: calc(1 - var(--front, 1)); }
+  i { justify-self: end; color: var(--sky); font: 500 0.875rem/1 var(--font-mono); opacity: calc(1 - var(--front, 1)); }
 }
 .body { padding: clamp(16px, 5cqi, 26px); }
 

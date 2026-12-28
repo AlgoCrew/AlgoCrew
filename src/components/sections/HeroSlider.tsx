@@ -50,7 +50,9 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       if (room <= 0) { frame = 0; return; }
       const target = Math.min(Math.max((pin - track.getBoundingClientRect().top) / room, 0), 1);
       // Ease towards the scroll position so mouse-wheel notches look smooth.
-      q = q < 0 ? target : q + (target - q) * (1 - Math.exp(-Math.min(now - before, 50) / 90));
+      // On a busy page `now` (the frame's start) can be earlier than `before`; a negative step would overshoot the last slide.
+      const dt = Math.min(Math.max(now - before, 0), 50);
+      q = q < 0 ? target : q + (target - q) * (1 - Math.exp(-dt / 90));
       if (Math.abs(target - q) < 0.0005) q = target;
       before = now;
       hero.style.setProperty("--q", q.toFixed(4));

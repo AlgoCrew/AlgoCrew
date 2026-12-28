@@ -47,7 +47,13 @@
     background: linear-gradient(180deg, color-mix(in srgb, var(--dark-ink) 7%, transparent), color-mix(in srgb, var(--dark-ink) 2%, transparent));
     @include bp.down(md) { padding: 22px 18px 0; }
   }
-  h3 { font-size: 1.25rem; line-height: 1.35; max-width: 34ch; text-wrap: pretty; }
+  /* Phones: one document as the example, the rest as a short list. */
+  @include bp.down(md) {
+    gap: 10px;
+    > li:not(:first-child) { padding: 18px; }
+    > li:not(:first-child) .doc { display: none; }
+  }
+  h3 { font-size: 1.25rem; line-height: 1.35; max-width: 34ch; text-wrap: pretty; @include bp.down(md) { font-size: 1.0625rem; } }
 }
 
 /* The document's lower edge stays below the card, so it reads as the top of something longer. */

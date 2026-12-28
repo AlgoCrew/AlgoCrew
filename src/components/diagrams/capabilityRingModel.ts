@@ -6,7 +6,7 @@
 import { ExtrudeGeometry, Group, Mesh, MeshPhysicalMaterial, Shape, Vector2 } from "three";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import type { SceneHandle } from "./layeredPlatformScene";
-import { FOV, readingAt, studio, token } from "./practiceLoopModel";
+import { FOV, readingAt, studio, token } from "./studio";
 
 const TAU = Math.PI * 2;
 /** Slim, with a small round edge: a machined ring, neither slices of a chart nor beads. */

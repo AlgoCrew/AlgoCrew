@@ -53,7 +53,7 @@ export function FrameworkQuickLinks({
 
 type Named = { name: string; scope: string; href?: string };
 
-/** Named items as tiles (or chips); each tile is an anchor target, and links only when its page is live. */
+/** Named items as tiles, or as plain rows that do not look like buttons (compact); each tile is an anchor target, and links only when its page is live. */
 function NameTiles({ label, items, compact }: { label: string; items: readonly Named[]; compact?: boolean }) {
   return (
     <div className={compact ? `${s.fwList} ${s.fwCompact}` : s.fwList}>
@@ -63,11 +63,11 @@ function NameTiles({ label, items, compact }: { label: string; items: readonly N
           const body = (
             <>
               <b>{f.name}</b>
-              {!compact && <span>{f.scope}</span>}
+              <span>{f.scope}</span>
             </>
           );
           return (
-            <li key={f.name} id={compact ? undefined : nameAnchor(f.name)}>
+            <li key={f.name} id={compact ? undefined : nameAnchor(f.name)} data-reveal={compact ? "" : undefined}>
               {f.href ? <Link href={f.href}>{body}</Link> : body}
             </li>
           );

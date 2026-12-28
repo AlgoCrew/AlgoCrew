@@ -113,7 +113,7 @@ export default function OurApproachPage() {
       <Section id="outputs">
         <DeliverableDocs
           slug="our-approach"
-          title="Specific outputs, not slideware."
+          title="What you receive."
           items={[
             "Landing-zone design: accounts, network, identity and guardrails, as diagrams and code.",
             "Control map from framework requirements to configuration and checks.",
