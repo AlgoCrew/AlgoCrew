@@ -81,8 +81,8 @@ export function mountMarks(canvas: HTMLCanvasElement, host: HTMLElement): SceneH
         mark.group.position.set((r.left + r.width / 2 - at.left - at.width / 2) / 100, (at.top + at.height / 2 - r.top - r.height / 2) / 100, 0);
       }
       mark.wait = on ? mark.wait + dt : 0;
-      if (!on) mark.k += (0 - mark.k) * (1 - Math.exp(-dt * 14));
-      else if (mark.wait > mark.row * 0.09) mark.k += (1 - mark.k) * (1 - Math.exp(-dt * 5));
+      if (!on) mark.k += (0 - mark.k) * (1 - Math.exp(-dt * 8));
+      else if (mark.wait > mark.row * 0.09) mark.k += (1 - mark.k) * (1 - Math.exp(-dt * 3.5));
       mark.group.visible = mark.k > 0.02;
       mark.group.scale.setScalar(mark.size * Math.max(mark.k, 0.001));
       mark.group.rotation.set(

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Lifecycle } from "@/components/diagrams/Lifecycle";
 import { canonical } from "@/components/seo/JsonLd";
 import {
-  Certifications, ComplianceChain, EngagementPanels, FrameworkCards, FrameworkList, HomeHero, InsightsFeature, PracticeRows,
-  ScopeStrip,
+  Certifications, ComplianceChain, EngagementPanels, FrameworkCards, FrameworkList, HomeHero, InsightsFeature, LifecycleSection,
+  PracticeRows, ScopeStrip,
 } from "@/components/sections";
 import {
   BoundaryStatement, Button, ButtonRow, Card, CtaBlock, Faq, Grid, Page, Section, SectionHead, Split, Steps, TextLink,
@@ -137,14 +136,7 @@ export default function HomePage() {
       )}
 
       {/* 5. DevSecOps lifecycle */}
-      <Section tone="dark" id="lifecycle">
-        <SectionHead
-          eyebrow="DevSecOps"
-          title="Security is part of every stage, not a gate at the end."
-          lead="Open a stage to see its checks."
-        />
-        <Lifecycle />
-      </Section>
+      <LifecycleSection id="lifecycle" eyebrow="DevSecOps" />
 
       {/* 6. Security & compliance */}
       {frameworks.length > 0 ? (

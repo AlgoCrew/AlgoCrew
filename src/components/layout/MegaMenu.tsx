@@ -125,6 +125,7 @@ export function MegaMenu({ items }: { items: NavItem[] }) {
                 </a>
                 <div
                   className={s.panel}
+                  data-lenis-prevent=""
                   id={`mega-${item.id}`}
                   hidden={!open}
                   onMouseEnter={() => clearTimeout(timer.current)}

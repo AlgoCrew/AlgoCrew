@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { DefenseInDepth } from "@/components/diagrams/DefenseInDepth";
-import { Lifecycle } from "@/components/diagrams/Lifecycle";
 import { JumpLinks } from "@/components/layout";
 import { JsonLd, serviceSchema } from "@/components/seo/JsonLd";
-import { CapabilityList, FrameworkQuickLinks, PageHero, ProblemPairs } from "@/components/sections";
+import { CapabilityList, FrameworkQuickLinks, LifecycleSection, PageHero, ProblemPairs } from "@/components/sections";
 import sec from "@/components/sections/sections.module.scss";
 import {
   Button, ButtonRow, Checklist, CtaBlock, Eyebrow, Faq, Heading, Page, Section, SectionHead, Split, TextLink,
@@ -113,19 +112,7 @@ export function PillarTemplate({
       )}
 
       {p.diagram === "pipeline" && (
-        <Section tone="dark" id="layers">
-          <SectionHead
-            eyebrow="Security in delivery"
-            title="Security is part of every stage, not a gate at the end."
-            lead="Select a stage to see the controls we build into it."
-          />
-          <Lifecycle />
-          {isLinkLive("/services/devsecops") && (
-            <p>
-              <TextLink href="/services/devsecops">DevSecOps</TextLink>
-            </p>
-          )}
-        </Section>
+        <LifecycleSection id="layers" eyebrow="Security in delivery" />
       )}
 
       {deliveredOn.length > 0 && (

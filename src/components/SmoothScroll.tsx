@@ -1,38 +1,34 @@
 "use client";
-import { useEffect, useRef } from "react";
-import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const lenisRef = useRef<Lenis | null>(null);
+import { useEffect } from "react";
 
+/**
+ * Calmer mouse-wheel and trackpad scrolling for the whole site: each notch travels less and glides to a stop.
+ * Touch, keyboard and the scrollbar stay native. Off with reduced motion.
+ * A box that scrolls by itself needs `data-lenis-prevent`.
+ */
+export function SmoothScroll() {
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const lenis = new Lenis({
-      duration: 1.4,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      wheelMultiplier: 0.8,
-      touchMultiplier: 1.5,
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let lenis: import("lenis").default | undefined;
+    let gone = false;
+    void import("lenis").then(({ default: Lenis }) => {
+      if (!gone) lenis = new Lenis({ autoRaf: true, lerp: 0.085, wheelMultiplier: 0.7, stopInertiaOnNavigate: true });
     });
-
-    lenisRef.current = lenis;
-
-    // Sync Lenis with GSAP ScrollTrigger
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const ticker = gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
-
+    // A glide still running would drag the page back from where a link, a key or a script has just sent it.
+    const settle = () => {
+      lenis?.stop();
+      lenis?.start();
+    };
+    window.addEventListener("click", settle, true);
+    window.addEventListener("keydown", settle, true);
     return () => {
-      gsap.ticker.remove(ticker);
-      lenis.destroy();
+      gone = true;
+      window.removeEventListener("click", settle, true);
+      window.removeEventListener("keydown", settle, true);
+      lenis?.destroy();
     };
   }, []);
 
-  return <>{children}</>;
+  return null;
 }

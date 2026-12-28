@@ -624,14 +624,15 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
   .prowText { grid-column: 1; min-height: var(--stage); padding-block: 40px; align-content: center; } /* level with the document */
   .prowArt {
     --k: calc(var(--i) - var(--at));
-    --behind: clamp(0, var(--k), 1);
+    --gone: clamp(0, -1 * var(--k), 1); /* how far the read document has left */
+    --behind: clamp(0, (var(--k) - 0.7) / 0.3, 1); /* the next one is white before much of it shows */
     /* Fewer documents left: the stack moves up by half the missing titles, so it stays centred. */
     --lift: calc((var(--tabs) - min(var(--tabs), var(--rows) - 1 - var(--at))) * var(--tab) / -2);
-    --y: calc(var(--lift) - max(0, var(--k)) * var(--tab) + clamp(-1, var(--k), 0) * -72px); /* the read one drops towards the reader, clear of the waiting titles */
-    --size: calc(1 - max(0, var(--k)) * 0.05 - clamp(-1, var(--k), 0) * 0.03);
+    --y: calc(var(--lift) - max(0, var(--k)) * var(--tab) + var(--gone) * var(--stage)); /* the read one slides down off the stage, always solid: two see-through texts cannot be read */
+    --size: calc(1 - max(0, var(--k)) * 0.05);
     --crop: calc(var(--behind) * (100% - 100px) - 60px);
     --front: calc(1 - var(--behind));
-    --seen: min(clamp(0, 1 + var(--k), 1), clamp(0, var(--tabs) + 1 - var(--k), 1));
+    --seen: min(clamp(0, (1 - var(--gone)) * 99, 1), clamp(0, var(--tabs) + 1 - var(--k), 1));
     /* Falls upwards, on the document waiting behind this one. */
     --cast: 0 -10px 24px -6px color-mix(in srgb, var(--dark) 60%, transparent);
     --edge: var(--dark-line);
@@ -642,6 +643,7 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
     height: var(--stage);
     padding: calc((var(--stage) - var(--deck)) / 2 + var(--tabs) * var(--tab)) max(0px, var(--rail) - var(--out)) 0 clamp(28px, 3.4vw, 48px);
     z-index: calc(10 - var(--k));
+    clip-path: inset(-60px -100vw 0 -60px); /* a leaving document ends at the stage's lower edge */
     pointer-events: none;
   }
   .prow[data-active] .prowArt { pointer-events: auto; }
@@ -664,16 +666,16 @@ a:hover > .arrow, a:hover .more .arrow { transform: translateX(4px); }
     justify-content: center;
     gap: clamp(28px, 4.6svh, 44px);
     width: clamp(var(--rail), var(--out), 220px);
-    transition: opacity 280ms;
+    transition: opacity 600ms 200ms; /* in after the last ones have left */
 
     li { display: grid; justify-items: center; gap: 12px; margin: 0; padding: 0; color: var(--dark-ink-2); font: 500 var(--text-meta) / 1.2 var(--font-sans); }
     svg { width: clamp(46px, 4.6vw, 72px); height: auto; aspect-ratio: 1; }
   }
-  .prow:not([data-active]) .prowTools { opacity: 0; }
+  .prow:not([data-active]) .prowTools { opacity: 0; transition: opacity 300ms; }
   .prows:has([data-scene-ready]) .prowTools svg { visibility: hidden; } /* drawn in 3D in the same place */
   .prowStage canvas { animation: loopIn 900ms var(--ease-out); }
   /* The copy changes as one block, number to button, at the moment its document comes forward. */
-  .prowText { transition: opacity 400ms var(--ease-out); }
+  .prowText { transition: opacity 700ms var(--ease-out); }
   .prow:not([data-active]) .prowText:not(:focus-within) { opacity: 0.3; }
 }
 @media (min-width: 1024px) and (max-height: 799px) and (scripting: enabled) { .prows { --tabs: 2; } }

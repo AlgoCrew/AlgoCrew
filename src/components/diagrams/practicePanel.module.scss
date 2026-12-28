@@ -32,8 +32,8 @@
   opacity: var(--seen, 1);
   clip-path: inset(-60px -60px var(--crop, -60px));
   transform-origin: 50% 0;
-  transition: translate var(--dur-3) var(--ease-out), scale var(--dur-3) var(--ease-out), clip-path var(--dur-3) var(--ease-out),
-    opacity 280ms, transform 500ms var(--ease-out), background-color 220ms;
+  /* Only the tilt eases here: the place in the stack already follows the scroll (MotionScope). */
+  transition: transform 500ms var(--ease-out);
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
 .title {
@@ -46,10 +46,9 @@
     font-size: 1.0625rem;
     letter-spacing: -0.01em;
     color: color-mix(in srgb, var(--dark-ink) calc(var(--behind, 0) * 100%), var(--ink));
-    transition: color 220ms;
   }
   /* The number while it waits in the stack, "Sample" once it is in front. */
-  span, i { grid-area: 1 / 2; transition: opacity var(--dur-2); }
+  span, i { grid-area: 1 / 2; }
   span { padding: 3px 10px; border-radius: 99px; background: var(--bg-soft); font-size: 0.75rem; opacity: var(--front, 1); }
   i { justify-self: end; color: var(--sky); font: 500 0.875rem/1 var(--font-mono); opacity: calc(1 - var(--front, 1)); }
 }

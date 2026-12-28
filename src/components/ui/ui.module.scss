@@ -222,6 +222,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  &:has(> .link) { column-gap: 24px; }
+  > .link { min-height: 44px; }
 
   @include bp.down(md) {
     .btn { width: 100%; }

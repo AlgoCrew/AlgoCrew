@@ -101,6 +101,7 @@ export function MobileDrawer({ items, cta }: { items: NavItem[]; cta: NavLink })
         ref={drawer}
         id="site-drawer"
         className={s.drawer}
+        data-lenis-prevent=""
         hidden={!open}
         style={{ "--drawer-top": `${top}px` } as CSSProperties}
         onKeyDown={trap}

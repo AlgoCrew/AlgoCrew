@@ -8,6 +8,7 @@ import './global.scss'
 
 import { Background, Column, Flex, Meta, opacity, SpacingToken } from "@once-ui-system/core";
 import { Providers } from '@/components';
+import { SmoothScroll } from '@/components/SmoothScroll';
 import { JsonLd, organizationSchema } from '@/components/seo/JsonLd';
 // site-v2 shell (roadmap T3.11). The old Header/Footer stay in the repo until the cleanup release.
 import { ConsentBanner, Footer, Header, MotionScope } from '@/components/layout';
@@ -228,6 +229,7 @@ export default async function RootLayout({
             {/* Google Analytics loads only after consent (roadmap T3.08). */}
             <ConsentBanner />
             <MotionScope />
+            <SmoothScroll />
 
           </Column>
         </Providers>
