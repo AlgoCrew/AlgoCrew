@@ -55,7 +55,7 @@
   overflow: hidden;
 
   /* Anchored to the top so no screen crops the head; the face stays clear of the copy and thumbnails. */
-  img { object-fit: cover; object-position: 40% 0; }
+  img { object-fit: cover; object-position: 66% 0; }
   /* Readability: shade under the header, the copy and the word; the photo stays visible everywhere. */
   &::after {
     content: "";
@@ -115,6 +115,7 @@
   @include bp.down(lg) { display: none; }
   @media (max-height: 719px) { display: none; }
 }
+/* Large enough to read as pictures. Phones and tablets have the photo itself, and scrolling changes it. */
 .heroThumbs {
   position: absolute;
   z-index: 2;
@@ -127,23 +128,27 @@
 
   button {
     position: relative;
-    width: clamp(76px, 7.4vw, 132px);
+    width: clamp(104px, min(10.8vw, 19svh), 200px);
     aspect-ratio: 1;
     padding: 0;
     border: 0;
-    border-radius: 8px;
+    border-radius: 10px;
     background: var(--dark-2);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--on-brand) 28%, transparent), 0 12px 32px color-mix(in srgb, var(--dark) 45%, transparent);
     cursor: pointer;
     &:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
   }
-  img { object-fit: cover; object-position: 78% 0; border-radius: inherit; opacity: 0.72; transition: opacity var(--dur-2); }
-  button:hover img, button[aria-pressed="true"] img { opacity: 1; }
+  img { object-fit: cover; object-position: 78% 0; border-radius: inherit; transition: filter var(--dur-2); }
+  button:nth-child(2) img { filter: brightness(1.7); } /* the server room is too dark at this size */
+  button:hover img { filter: brightness(1.15); }
+  button:nth-child(2):hover img { filter: brightness(1.9); }
   /* Progress rail: each line fills as its slide arrives. */
   i {
     position: absolute;
-    left: -10px;
+    left: -13px;
     top: 0;
-    width: 2px;
+    width: 3px;
+    border-radius: 99px;
     height: 100%;
     background: var(--on-brand);
     transform: scaleY(clamp(0, 1 - var(--i) + var(--p, 0), 1));
@@ -159,14 +164,7 @@
     transform: none;
     p { grid-column: 1 / -1; }
   }
-  @include bp.down(lg) {
-    top: 88px;
-    gap: 10px;
-    transform: none;
-    button { width: 48px; }
-    i { left: -7px; }
-    p { display: none; }
-  }
+  @include bp.down(lg) { display: none; }
 }
 .heroInner {
   @include wrap;
@@ -203,7 +201,8 @@
 .heroStack:not(.factStack) { gap: inherit; }
 .factStack { width: fit-content; min-width: min(100%, 47vw); border-top: 1px solid color-mix(in srgb, var(--on-brand) 40%, transparent); }
 /* The one hero action: white, so it stands out on the blue photo. */
-[data-energy] .heroCopy > div:not(.heroStack) { align-items: center; gap: 16px 28px; }
+/* Above the other slides' invisible copy, which lies over the buttons and swallowed their clicks. */
+[data-energy] .heroCopy > div:not(.heroStack) { position: relative; z-index: 1; align-items: center; gap: 16px 28px; }
 [data-energy] .heroCopy > div:not(.heroStack) > a:first-child {
   min-height: 60px;
   padding: 0 30px;

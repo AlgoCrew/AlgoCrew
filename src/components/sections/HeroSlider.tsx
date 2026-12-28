@@ -114,7 +114,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             aria-pressed={i === active}
             onClick={() => goTo.current(i)}
           >
-            <Image src={slide.src} alt="" fill sizes="140px" />
+            <Image src={slide.src} alt="" fill sizes="360px" /> {/* a wide photo cropped to a square needs almost twice the square's width */}
             <i />
           </button>
         ))}

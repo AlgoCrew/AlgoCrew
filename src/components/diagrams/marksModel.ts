@@ -1,8 +1,8 @@
 /**
  * Logos as solid objects: each `svg[data-mark]` is extruded from its own outline and stands where the svg is laid out,
  * so the page's CSS decides size and place. A mark turns in when its block becomes current (data-active, MotionScope)
- * or has arrived on screen (data-reveal), and out again; at rest it only sways. `data-mark="plate"` closes the cut-outs with a white
- * plate and uses the brand blue; the others are satin steel.
+ * or has arrived on screen (data-reveal), and out again; at rest it only sways. Each takes its svg's own
+ * colour; `data-mark="plate"` also closes the cut-outs with a white plate.
  */
 import { DirectionalLight, ExtrudeGeometry, Group, Mesh, MeshPhysicalMaterial, Shape } from "three";
 import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
@@ -24,8 +24,6 @@ export function mountMarks(canvas: HTMLCanvasElement, host: HTMLElement): SceneH
   key.position.set(-3, 5, 6);
   scene.add(key);
 
-  const steel = new MeshPhysicalMaterial({ color: token("--dark-ink-2"), roughness: 0.38, metalness: 0.55, clearcoat: 0.4 });
-  const blue = new MeshPhysicalMaterial({ color: token("--brand"), roughness: 0.35, metalness: 0.1, clearcoat: 0.8 });
   const white = new MeshPhysicalMaterial({ color: token("--on-brand"), roughness: 0.5 });
 
   const loader = new SVGLoader();
@@ -35,7 +33,8 @@ export function mountMarks(canvas: HTMLCanvasElement, host: HTMLElement): SceneH
     const shapes = loader.parse(`<svg xmlns="http://www.w3.org/2000/svg">${paths}</svg>`).paths.flatMap((p) => SVGLoader.createShapes(p));
     const plate = svg.dataset.mark === "plate";
     const group = new Group();
-    group.add(new Mesh(solid(shapes, DEPTH), plate ? blue : steel));
+    const own = new MeshPhysicalMaterial({ color: getComputedStyle(svg).color, roughness: 0.42, metalness: 0.1, clearcoat: 0.4 });
+    group.add(new Mesh(solid(shapes, DEPTH), own));
     if (plate) {
       const back = new Mesh(solid(shapes.map((shape) => new Shape(shape.getPoints(8))), DEPTH * 0.5), white);
       back.scale.set(0.96, 0.96, 1);
@@ -44,7 +43,7 @@ export function mountMarks(canvas: HTMLCanvasElement, host: HTMLElement): SceneH
     scene.add(group);
     // Place in its own row of marks: they follow each other in, and leave together.
     const row = [...(svg.closest("ul")?.querySelectorAll("svg[data-mark]") ?? [])].indexOf(svg);
-    return { svg, group, size: 0, row, wait: 0, k: isOn(svg) ? 1 : 0 };
+    return { svg, group, own, size: 0, row, wait: 0, k: isOn(svg) ? 1 : 0 };
   });
 
   const resize = () => {
@@ -99,7 +98,7 @@ export function mountMarks(canvas: HTMLCanvasElement, host: HTMLElement): SceneH
       ro.disconnect();
       io.disconnect();
       for (const { group } of marks) for (const mesh of group.children) (mesh as Mesh).geometry.dispose();
-      for (const material of [steel, blue, white]) material.dispose();
+      for (const material of [...marks.map((mark) => mark.own), white]) material.dispose();
       dispose();
     },
   };
