@@ -25,12 +25,12 @@ export const site = {
   responseTime: "We reply within one business day." as string | undefined,
   /** V-11: only profiles the business confirms it owns. */
   social: { linkedin: "https://www.linkedin.com/company/algocrew" } as Partial<Record<"linkedin" | "github" | "x" | "facebook", string>>, // owner-confirmed company page, 2026-12-24
-  /** V-05: `name` is unset until the owner confirms how it should appear. `heroPhoto` is an AI-edited version of the same photo (Gemini, 2026-12-27): new light, background and smile. */
+  /** V-05: `name` is unset until the owner confirms how it should appear. `heroPhoto` is an AI-edited version of the same photo (Gemini, 2026-12-27): new light, background and smile; 2026-12-29: wider scene around the same face. */
   founder: {
     name: undefined as string | undefined,
     title: "Founder",
     photo: { src: "/images/team/founder.webp", width: 800, height: 800 },
-    heroPhoto: "/images/team/founder-hero-v5.webp",
+    heroPhoto: "/images/team/founder-hero-v6.webp",
   },
   /**
    * V-02: logos with written permission. Shown on /about only (07 §7, amended),

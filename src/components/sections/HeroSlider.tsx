@@ -98,6 +98,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             />
           </div>
         ))}
+        {slides.map((slide, i) => slide.caption && <p key={slide.src} style={at(i)} aria-hidden={i !== active}>{slide.caption}</p>)}
       </div>
       {slides.map((slide, i) => (
         <span key={slide.word} className={s.heroWord} style={at(i)} aria-hidden="true">
@@ -118,7 +119,6 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             <i />
           </button>
         ))}
-        <p>{slides[active].caption}</p>
       </div>
     </Fragment>
   );

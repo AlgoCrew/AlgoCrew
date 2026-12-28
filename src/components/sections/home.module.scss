@@ -63,8 +63,15 @@
     inset: 0;
     background:
       linear-gradient(180deg, color-mix(in srgb, var(--dark) 72%, transparent), transparent 20%),
-      linear-gradient(0deg, color-mix(in srgb, var(--dark) 88%, transparent), transparent 42%),
-      linear-gradient(90deg, color-mix(in srgb, var(--dark) 74%, transparent), color-mix(in srgb, var(--dark) 62%, transparent) 47%, transparent 68%);
+      linear-gradient(0deg, color-mix(in srgb, var(--dark) 64%, transparent), transparent 42%),
+      linear-gradient(90deg, color-mix(in srgb, var(--dark) 74%, transparent), color-mix(in srgb, var(--dark) 60%, transparent) 44%, transparent 62%);
+    /* Narrow laptops: the copy reaches the person, so the shade does too. */
+    @include bp.down(xl) {
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--dark) 72%, transparent), transparent 20%),
+        linear-gradient(0deg, color-mix(in srgb, var(--dark) 80%, transparent), color-mix(in srgb, var(--dark) 36%, transparent) 32%, transparent 48%),
+        linear-gradient(90deg, color-mix(in srgb, var(--dark) 74%, transparent), color-mix(in srgb, var(--dark) 62%, transparent) 52%, transparent 70%);
+    }
   }
 
   @include bp.down(lg) {
@@ -92,6 +99,23 @@
     transform-origin: 70% 0;
     will-change: transform;
   }
+}
+/* Who is in the photo, on the jacket beside the tie. The photo is as wide or as high as the screen, whichever is larger. */
+.heroPhoto > p {
+  --d: calc(var(--i) - var(--p, 0));
+  position: absolute;
+  z-index: 1; /* above the shade */
+  left: 69%;
+  top: max(42vw, 75svh);
+  margin: 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--on-brand);
+  color: var(--on-brand);
+  font-size: var(--text-small);
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: calc(1 - 2.4 * max(var(--d), -1 * var(--d)));
+  @include bp.down(lg) { left: auto; right: var(--edge); top: 59%; }
 }
 /* The large word along the bottom edge; words cross sideways, faster than the photos. */
 .heroWord {
@@ -139,9 +163,7 @@
     &:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
   }
   img { object-fit: cover; object-position: 78% 0; border-radius: inherit; transition: filter var(--dur-2); }
-  button:nth-child(2) img { filter: brightness(1.7); } /* the server room is too dark at this size */
   button:hover img { filter: brightness(1.15); }
-  button:nth-child(2):hover img { filter: brightness(1.9); }
   /* Progress rail: each line fills as its slide arrives. */
   i {
     position: absolute;
@@ -154,7 +176,6 @@
     transform: scaleY(clamp(0, 1 - var(--i) + var(--p, 0), 1));
     transform-origin: top;
   }
-  p { min-height: 1.4em; margin: 0; color: var(--on-brand); font-size: var(--text-small); line-height: 1.4; }
 
   /* Narrow desktops: a row on the jacket, clear of the face. */
   @media (min-width: 1024px) and (max-width: 1279px) {
@@ -162,7 +183,6 @@
     bottom: 28px;
     grid-template-columns: repeat(3, auto);
     transform: none;
-    p { grid-column: 1 / -1; }
   }
   @include bp.down(lg) { display: none; }
 }

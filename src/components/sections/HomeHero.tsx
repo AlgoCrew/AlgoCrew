@@ -9,7 +9,8 @@ import s from "./home.module.scss";
  * Homepage hero (docs/website-transformation/18-hero-upgrade-plan.md): full-screen photos (the
  * founder first), each with its own headline and three facts, and one action. `data-hero` makes the site header clear over the photos.
  * Scrolling moves through the photos.
- * Photos 2 and 3 are generated places, never people: no invented team.
+ * Photo 1 is the founder. Photos 2 and 3 are free stock (Unsplash License: photos mXz64B8-3h0 by Christian Velitchkov
+ * and HNkT0aXEUyQ by Andreea Avramescu): never give the people in them a name, title or caption, or show them as staff.
  */
 export function HomeHero({
   title,
@@ -43,8 +44,8 @@ export function HomeHero({
       ].filter((f) => f.value),
     },
     {
-      src: "/images/hero/secure-rack.webp",
-      alt: "Server racks with network cabling in a data centre",
+      src: "/images/hero/man-at-laptop.webp",
+      alt: "A man in a dark jumper typing on a laptop in an office at night",
       word: "Zero Trust",
       title: "Zero Trust Security in Every Pipeline.",
       lead: "Least-privilege identities, signed artifacts and policy as code, checked before anything reaches production.",
@@ -55,8 +56,8 @@ export function HomeHero({
       ],
     },
     {
-      src: "/images/hero/scale-city.webp",
-      alt: "Office towers with lit windows at dusk",
+      src: "/images/hero/woman-in-office.webp",
+      alt: "A woman in a dark blue shirt behind a screen in a dark office, holding notes",
       word: "Kubernetes",
       title: "Kubernetes Platforms Built to Scale.",
       lead: "Hardened clusters, infrastructure as code and paved paths, so a team can ship a new service without opening a ticket.",
