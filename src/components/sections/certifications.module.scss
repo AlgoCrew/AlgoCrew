@@ -1,104 +1,78 @@
-/* Homepage: certifications held on the team. One white panel, three engraved seals. */
+/* Homepage: certifications held on the team. Three equal columns, one per provider; no box around them. */
 @use "../../styles/breakpoints" as bp;
 
-.wrap {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--bg);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-.row { position: relative; }
-.scene { position: absolute; inset: 0; pointer-events: none; }
-.certs {
+/* Title and its one sentence share the width, on one bottom line. */
+.intro {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: 7fr 5fr;
+  gap: 16px clamp(32px, 5vw, 72px);
+  align-items: end;
+  margin-bottom: clamp(32px, 4vw, 48px);
+
+  > :first-child { margin-bottom: 0; }
+  @include bp.down(lg) { grid-template-columns: minmax(0, 1fr); }
+}
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(28px, 4vw, 56px);
   margin: 0;
   padding: 0;
   list-style: none;
 
   @include bp.down(lg) { grid-template-columns: minmax(0, 1fr); }
-  /* On the items, so a card that has not arrived yet leaves white, not a grey block. */
-  > li + li { border: 0 solid var(--line); border-left-width: 1px; @include bp.down(lg) { border-width: 1px 0 0; } }
 }
-.cert.cert {
-  display: grid;
-  justify-items: center;
-  align-content: start;
+.group.group {
   margin: 0;
-  padding: clamp(32px, 4vw, 56px) clamp(20px, 3vw, 40px);
-  background: var(--bg);
-  text-align: center;
-
-  h3 { margin-top: 28px; max-width: 16em; text-wrap: balance; }
-  h3 b { display: block; margin-bottom: 6px; font-size: 1.75rem; font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; }
-  p { margin: 10px 0 0; max-width: 34ch; font-size: var(--text-small); line-height: 1.6; color: var(--ink-2); }
-
-  /* Phones and tablets: the seal beside its text, so three of them stay on about one screen. */
-  @include bp.down(lg) {
-    grid-template-columns: clamp(104px, 22vw, 168px) minmax(0, 1fr);
-    column-gap: clamp(18px, 4vw, 40px);
-    justify-items: start;
-    padding: 24px clamp(18px, 4vw, 40px);
-    text-align: left;
-
-    h3 { margin-top: 0; align-self: end; }
-    p { margin-top: 6px; align-self: start; }
-  }
-  /* Phones: a small seal beside the title, and the text gets the full width. */
-  @include bp.down(md) {
-    grid-template-columns: 80px minmax(0, 1fr);
-    column-gap: 16px;
-    padding: 20px;
-
-    h3 { align-self: center; font-size: 1.0625rem; line-height: 1.3; }
-    h3 b { margin-bottom: 4px; font-size: 1.375rem; }
-    p { grid-column: 1 / -1; margin-top: 12px; max-width: none; }
-  }
+  padding: 0;
+  /* Tablets: provider on the left, its list on the right. */
+  @include bp.down(lg) { display: grid; grid-template-columns: 5fr 7fr; gap: 0 32px; align-items: center; }
+  @include bp.down(md) { display: block; }
 }
-.seal {
+.head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+
+  img { flex: none; width: 48px; height: 48px; object-fit: contain; }
+
+  @include bp.down(lg) { padding-bottom: 0; }
+  @include bp.down(md) { gap: 14px; padding-bottom: 14px; }
+}
+.items {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: min(100%, 248px);
-  aspect-ratio: 1;
-
-  > svg:first-child { width: 100%; height: 100%; overflow: visible; fill: none; stroke-width: 0.7; }
-  .mark { position: absolute; width: 50%; height: 50%; color: var(--brand); }
-
-  @include bp.down(lg) {
-    grid-row: span 2;
-    align-self: center;
-    > svg:first-child { stroke-width: 1; }
-  }
-  @include bp.down(md) { grid-row: auto; }
-}
-.rim { stroke: var(--line-strong); }
-.ring { stroke: var(--brand); opacity: 0.55; }
-.row:has([data-scene-ready]) .mark { visibility: hidden; } /* drawn in 3D in the same place */
-
-.facts {
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  justify-content: space-between;
-  gap: 16px 32px;
   margin: 0;
-  padding: 20px clamp(20px, 3vw, 40px);
-  border-top: 1px solid var(--line);
-  background: var(--bg-soft);
+  padding: 0;
+  list-style: none;
 
-  dt { font-size: var(--text-label); color: var(--ink-3); }
-  dd { margin: 2px 0 0; font-size: var(--text-small); font-weight: 600; color: var(--ink); }
+  /* The rule under the provider's name: the one strong line of the column. */
+  &::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--ink); transform-origin: left; }
 
-  @include bp.down(lg) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin: 0;
+    padding: 13px 0;
+    font-size: var(--text-body);
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  li + li { border-top: 1px solid var(--line); }
 }
+.level { flex: none; font-size: var(--text-small); color: var(--ink-3); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ring { animation: turn 90s linear infinite; }
-  .seal[data-offscreen] .ring { animation-play-state: paused; }
+  /* Left to right, then down: the rule first, rows after. All settled in under a second. */
+  .group { --at: calc(var(--g) * 90ms); }
+  .items::before { transition: transform var(--dur-3) var(--ease-out) var(--at); }
+  .items li { transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out); transition-delay: calc(var(--at) + 160ms + var(--i) * 60ms); }
 
-  /* Drawn once as the card arrives. Only while MotionScope controls the card, so it is never left blank. */
-  .ring { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s var(--ease-out) calc(var(--n) * 180ms); }
-  .cert[data-reveal="wait"] .ring { stroke-dashoffset: 1; }
+  /* Only while MotionScope holds the column back, so it is never left blank. */
+  .group[data-reveal="wait"] {
+    .items::before { transform: scaleX(0); }
+    .items li { opacity: 0; transform: translateY(8px); }
+  }
 }
-@keyframes turn { to { transform: rotate(1turn); } }

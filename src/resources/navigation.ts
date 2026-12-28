@@ -187,6 +187,16 @@ export const headerNav = (options?: NavOptions): NavItem[] => {
   return items;
 };
 
+/** Shorter names for the footer, so each link stays on one line. */
+const FOOTER_LABELS: Record<string, string> = {
+  "cloud-consulting": "Cloud Consulting",
+  "cloud-migration": "Cloud Migration",
+  devops: "DevOps",
+  "cloud-security": "Cloud Security",
+  "managed-cloud-services": "Managed Cloud",
+  "policy-controls": "Policy & Controls",
+};
+
 /** Footer columns (04 §9). Gated pages that are not live are left out, never shown disabled. */
 export const footerNav = (options?: NavOptions): NavColumn[] => {
   const p = pick(options);
@@ -196,7 +206,7 @@ export const footerNav = (options?: NavOptions): NavColumn[] => {
     {
       heading: "Services",
       links: [
-        ...live.filter((s) => s.slug !== "compliance").map((s) => ({ label: s.title, href: servicePath(s) })),
+        ...live.filter((s) => s.slug !== "compliance").map((s) => ({ label: FOOTER_LABELS[s.slug] ?? s.title, href: servicePath(s) })),
         { label: "All services", href: "/services" },
       ],
     },
@@ -206,7 +216,6 @@ export const footerNav = (options?: NavOptions): NavColumn[] => {
       links: [
         ...platformLinks(p).map(({ label, href }) => ({ label, href })),
         { label: "Multi-cloud overview", href: "/cloud-platforms" },
-        { label: "One method across clouds", href: "/cloud-platforms#method" },
         { label: "Landing zones", href: "/cloud-platforms#architecture" },
         ...(live.some((s) => s.slug === "cloud-consulting")
           ? [{ label: "Hybrid & Multi-Cloud", href: "/services/cloud-consulting#hybrid-multi-cloud" }]
@@ -220,12 +229,11 @@ export const footerNav = (options?: NavOptions): NavColumn[] => {
       heading: "Compliance",
       // Verified frameworks first, then the governance services the menu also lists.
       links: [
-        { label: compliance.title, href: "/compliance" },
+        { label: "Compliance overview", href: "/compliance" },
         ...frameworkLinks(p).map(({ label, href }) => ({ label, href })),
         ...compliance.capabilities
           .filter((c) => GOVERNANCE_IDS.includes(c.id))
-          .map((c) => ({ label: c.title, href: `/compliance#${c.id}` })),
-        { label: "Our role", href: "/compliance#boundaries" },
+          .map((c) => ({ label: FOOTER_LABELS[c.id] ?? c.title, href: `/compliance#${c.id}` })),
       ],
     });
   }

@@ -26,6 +26,14 @@ export function Footer({ navOptions }: { navOptions?: NavOptions }) {
               {site.brand}
             </Link>
             <p>Specialist cloud engineering, DevSecOps, security and compliance.</p>
+            {site.bookingUrl && (
+              <div>
+                <a className={s.footerCall} href={site.bookingUrl}>
+                  Book a 30-minute call <span aria-hidden="true">→</span>
+                </a>
+                {site.responseTime && <p>{site.responseTime}</p>}
+              </div>
+            )}
             {(site.email || site.phone || site.city) && (
               <address>
                 {site.email && (

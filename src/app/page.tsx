@@ -68,7 +68,7 @@ export default function HomePage() {
           platforms.length ? ` on ${sentenceList(platforms.map((p) => p.name))}` : ""
         }, with security controls and compliance evidence built in from the first pipeline.`}
         practiceCount={practices.length}
-        certificationCount={certifications.length}
+        certificationCount={certifications.find((g) => g.logo === "kubernetes")?.items.length ?? 0}
         actions={
           <ButtonRow>
             <Button href="/contact" arrow>
@@ -85,15 +85,10 @@ export default function HomePage() {
         <ScopeStrip />
       </Section>
 
-      {/* 2b. Certifications: proof straight after the hero's Kubernetes slide. Said of the team, not of every engineer. */}
+      {/* 2b. Certifications: proof straight after the hero. Said of the team, not of every engineer. */}
       {certifications.length > 0 && (
-        <Section id="certifications">
-          <SectionHead
-            eyebrow="Certified engineering"
-            title="Kubernetes skills, proven in a live cluster."
-            lead="Our team holds these certifications. Each one is earned by solving real problems at the command line, not by answering multiple choice."
-          />
-          <Certifications items={certifications} />
+        <Section tight id="certifications">
+          <Certifications groups={certifications} />
         </Section>
       )}
 

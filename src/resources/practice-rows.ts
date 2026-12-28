@@ -2,16 +2,21 @@ import { type Service, servicePath } from "./pillars";
 
 /**
  * Copy for the large practice rows (homepage, /services).
- * The pillar's own line is the tagline; these add the sentence under the name.
+ * The pillar's own line is the tagline; these add the text under the name.
  * The points are deliverables from pillars.ts, shortened to two lines, each behind one large word.
  */
-/** The sentence under each practice name; the pillar's own line is the tagline above it. */
+/** Two sentences under each practice name: what we do, then what it changes for the client. Keep them about equally long. */
 const ROW_TEXT: Record<string, string> = {
-  "cloud-consulting": "Strategy, target architecture and landing zones, then migration in planned waves, with every decision written down.",
-  devops: "Pipelines, infrastructure as code and platform engineering, with security checks built into each stage rather than added at the end.",
-  "cloud-security": "Identity, segmentation, detection and remediation, designed around how your cloud is actually used.",
-  compliance: "Each requirement mapped once to a shared control, and each control producing dated evidence your assessor can open.",
-  "managed-cloud-services": "Monitoring, cost control, backup and recovery, run to an agreed scope with clear, regular reporting.",
+  "cloud-consulting":
+    "Strategy, target architecture and landing zones, then migration in planned waves. Every decision is written down with its reasons, so your team can run and extend the platform without us.",
+  devops:
+    "Pipelines, infrastructure as code and platform engineering, with security checks built into each stage. Releases become small and routine, and more problems surface before they reach production.",
+  "cloud-security":
+    "Identity, segmentation, detection and remediation, designed around how your cloud is actually used. You see which risks matter most, who owns each fix, and when it is due.",
+  compliance:
+    "Each requirement is mapped once to a shared control, and each control produces dated evidence your assessor can open. Audit preparation becomes a routine instead of a yearly scramble.",
+  "managed-cloud-services":
+    "Monitoring, cost control, backup and recovery, run to an agreed scope. You get regular reporting on incidents, changes and spend, and a tested way back when something fails.",
 };
 
 const ROW_POINTS: Record<string, readonly (readonly [word: string, deliverable: string])[]> = {
