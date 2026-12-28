@@ -10,6 +10,8 @@ const nextConfig = {
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   transpilePackages: ["next-mdx-remote"],
   sassOptions: {
+    // No byte-order mark: PostCSS 8.5.35 keeps it mid-file, and browsers then drop the rule after it.
+    charset: false,
     compiler: "modern",
     silenceDeprecations: ["legacy-js-api"],
   },

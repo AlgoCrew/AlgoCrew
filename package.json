@@ -17,19 +17,19 @@
     "@calcom/embed-react": "^1.5.3",
     "@emailjs/browser": "^4.4.1",
     "@mdx-js/loader": "^3.1.0",
-    "@next/mdx": "^15.3.1",
-    "@once-ui-system/core": "^1.2.4",
+    "@next/mdx": "^15.5.31",
+    "@once-ui-system/core": "1.3.10",
     "@tailwindcss/postcss": "^4.1.11",
     "cookie": "^1.0.2",
     "gray-matter": "^4.0.3",
     "gsap": "^3.13.0",
     "lenis": "^1.3.23",
-    "next": "^15.3.1",
+    "next": "^15.5.31",
     "next-mdx-remote": "^6.0.0",
-    "postcss": "^8.5.6",
+    "postcss": "^8.5.35",
     "react": "19.0.0",
     "react-dom": "19.0.0",
-    "react-icons": "^5.5.0",
+    "react-icons": "~5.5.0",
     "sass": "^1.86.3",
     "three": "^0.187.0"
   },
@@ -40,7 +40,13 @@
     "@types/react-dom": "^18.3.6",
     "@types/three": "^0.180.0",
     "eslint": "^9.25.0",
-    "eslint-config-next": "^15.3.5",
+    "eslint-config-next": "^15.5.31",
     "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "sharp": "^0.35.6",
+    "next": {
+      "postcss": "$postcss"
+    }
   }
 }
