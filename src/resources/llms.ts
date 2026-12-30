@@ -1,4 +1,4 @@
-import { baseURL } from "./once-ui.config";
+import { baseURL } from "./base";
 import { listedPosts } from "./blog";
 import { BOUNDARY_STATEMENT, FRAMEWORK_NAMES } from "./frameworks";
 import { liveServices, pillars, servicePath } from "./pillars";
@@ -10,9 +10,6 @@ import { site } from "./site";
  * llms.txt and llms-full.txt (https://llmstxt.org): a plain summary of the site for AI search and assistants.
  * Built from the same gated data as the pages, so it never names a page that is not live.
  */
-const SUMMARY =
-  "AlgoCrew is a specialist cloud engineering partner: cloud consulting and migration, DevOps and DevSecOps, cloud security, compliance readiness and managed cloud services.";
-
 const url = (path: string) => (path === "/" ? baseURL : `${baseURL}${path}`);
 const byDate = () => [...listedPosts()].sort((a, b) => b.date.localeCompare(a.date));
 
@@ -44,7 +41,7 @@ export function llmsTxt(): string {
   const services = liveServices();
   return `# ${site.brand}
 
-> ${SUMMARY}
+> ${site.summary}
 
 ${BOUNDARY_STATEMENT}
 
@@ -99,7 +96,7 @@ export function llmsFullTxt(): string {
   );
   return `# ${site.brand}: full text
 
-> ${SUMMARY}
+> ${site.summary}
 
 ${BOUNDARY_STATEMENT}
 

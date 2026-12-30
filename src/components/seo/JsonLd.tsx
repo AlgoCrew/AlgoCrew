@@ -1,4 +1,4 @@
-import { baseURL } from "@/resources";
+import { baseURL } from "@/resources/base";
 import { site } from "@/resources/site";
 
 /**
@@ -32,6 +32,7 @@ export const organizationSchema = () =>
     "@id": `${baseURL}/#organization`,
     name: site.brand,
     legalName: site.legalName,
+    description: site.summary,
     url: baseURL,
     logo: `${baseURL}/icon-512.png`,
     address: site.city ? { "@type": "PostalAddress", addressLocality: site.city } : undefined,

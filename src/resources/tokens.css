@@ -50,7 +50,7 @@
   --bad-line: #fca5a5;
   --bad-ink: #7f1d1d;
 
-  /* Type: Geist and Geist Mono are already loaded by next/font in once-ui.config.js */
+  /* Type: Geist and Geist Mono are already loaded by next/font in base.ts */
   --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--font-code), ui-monospace, SFMono-Regular, Menlo, monospace;
   --text-display: clamp(2.5rem, 6.2vw, 4.75rem);
@@ -85,13 +85,4 @@
 :root {
   /* Faint grid behind tinted heroes and diagrams (brand at 5%) */
   --grid-line: rgba(29, 78, 216, 0.05);
-}
-
-
-
-/* Once UI shrinks the root font to 15px below 1024px; the prototypes keep 16px at every width,
-   so every rem size (headings, text, spacing) matches them on phones and tablets too. */
-html[data-scaling] {
-  --font-scaling-tablet: 16px;
-  --font-scaling-mobile: 16px;
 }

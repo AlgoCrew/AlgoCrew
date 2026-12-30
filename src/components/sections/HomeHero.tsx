@@ -6,11 +6,11 @@ import { HeroSlider } from "./HeroSlider";
 import s from "./home.module.scss";
 
 /**
- * Homepage hero (docs/website-transformation/18-hero-upgrade-plan.md): full-screen photos (the
- * founder first), each with its own headline and three facts, and one action. `data-hero` makes the site header clear over the photos.
+ * Homepage hero (docs/website-transformation/18-hero-upgrade-plan.md): full-screen
+ * photos, each with its own headline and two facts, and one action. `data-hero` makes the site header clear over the photos.
  * Scrolling moves through the photos.
- * Photo 1 is the founder. Photos 2 and 3 are free stock (Unsplash License: photos mXz64B8-3h0 by Christian Velitchkov
- * and HNkT0aXEUyQ by Andreea Avramescu): never give the people in them a name, title or caption, or show them as staff.
+ * The photos are free stock (Unsplash License: BoJYXB7ufn8 by Mushvig Niftaliyev and
+ * _Fx34KeqIEw by Mohammad Rahmani, both darkened, logos removed; HNkT0aXEUyQ by Andreea Avramescu): never give the people in them a name, title or caption, or show them as staff.
  */
 export function HomeHero({
   title,
@@ -25,34 +25,28 @@ export function HomeHero({
   practiceCount: number;
   certificationCount: number;
 }) {
-  const { founder } = site;
-  const caption = [founder.name, founder.title, site.brand].filter(Boolean).join(", ");
   // Slides 2 and 3 only name work described on the live practice pages (pillars.ts).
   const slides = [
     {
-      src: founder.heroPhoto,
-      alt: founder.name ? caption : `The founder of ${site.brand}`,
-      caption,
+      src: "/images/hero/crew-at-monitors.webp",
+      alt: "Four people working together around monitors in an office",
       word: "DevSecOps",
       title,
       lead,
       facts: [
-        // The people's experience, not the company's age (working since 2024). Wording: owner, 2026-12-27.
-        { value: "Decades", label: "Of team\nexperience" },
         { value: practiceCount, label: "Practices, one\naccountable team" },
         { value: site.responseTime && 1, label: "Business day\nto reply" },
       ].filter((f) => f.value),
     },
     {
-      src: "/images/hero/man-at-laptop.webp",
-      alt: "A man in a dark jumper typing on a laptop in an office at night",
+      src: "/images/hero/engineer-at-code.webp",
+      alt: "A person typing in front of two monitors full of code in a dark room",
       word: "Zero Trust",
       title: "Zero Trust Security in Every Pipeline.",
       lead: "Least-privilege identities, signed artifacts and policy as code, checked before anything reaches production.",
       facts: [
         { value: "IAM", label: "Time-bound\naccess" },
         { value: "SBOM", label: "For every\nbuild" },
-        { value: "IaC", label: "Scanned\nbefore deploy" },
       ],
     },
     {
@@ -65,7 +59,6 @@ export function HomeHero({
         certificationCount > 0
           ? { value: certificationCount, label: "Kubernetes\ncertifications" }
           : { value: "K8s", label: "Hardened\nclusters" },
-        { value: "IaC", label: "Environments\nin code" },
         { value: "CI/CD", label: "Security\nbuilt in" },
       ],
     },
@@ -75,7 +68,7 @@ export function HomeHero({
   return (
     <div className={s.heroTrack}>
       <div className={`${ui.dark} ${s.hero}`} data-hero>
-        <HeroSlider slides={slides.map(({ src, alt, word, caption }) => ({ src, alt, word, caption }))} />
+        <HeroSlider slides={slides.map(({ src, alt, word }) => ({ src, alt, word }))} />
         <div className={s.heroInner}>
           <div className={s.heroCopy}>
             {/* Every slide's copy stays in the page for search engines and screen readers; CSS shows one. */}

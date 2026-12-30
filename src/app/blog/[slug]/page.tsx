@@ -1,14 +1,14 @@
 import { notFound } from "next/navigation";
-import { Meta } from "@once-ui-system/core";
 import Link from "next/link";
-import { baseURL } from "@/resources";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { baseURL } from "@/resources/base";
 import { blogPosts, getPost, getRelated } from "@/resources/blog";
 import { isHiddenPost, isRetiredPost } from "@/resources/routeMigration";
 import { PageHero } from "@/components/sections";
 import { Button, CtaBlock, Heading, Page, Section, SectionHead } from "@/components/ui";
 import { ShareButton } from "./ShareButton";
 import styles from "../blog.module.scss";
-import { shareImage } from "@/resources/share";
+import { openGraph, shareImage } from "@/resources/share";
 
 /** Article category to the practice whose image it shares. */
 const PRACTICE_OF: Record<string, string> = { DevOps: "devops", Security: "cloud-security", Compliance: "compliance" };
@@ -24,14 +24,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
+  const title = post.metaTitle ?? post.title;
+  const description = post.metaDescription ?? post.excerpt;
   return {
-    ...Meta.generate({
-      title: post.metaTitle ?? post.title,
-      description: post.metaDescription ?? post.excerpt,
-      baseURL,
-      path: `/blog/${slug}`,
-      image: shareImage(PRACTICE_OF[post.category]),
-    }),
+    title,
+    description,
+    openGraph: {
+      ...openGraph(title, description, `${baseURL}/blog/${slug}`, PRACTICE_OF[post.category]),
+      type: "article" as const,
+      publishedTime: new Date(post.date).toISOString(),
+      modifiedTime: new Date(post.updated ?? post.date).toISOString(),
+    },
     alternates: { canonical: `/blog/${slug}` },
     ...(isHiddenPost(slug) ? { robots: { index: false, follow: true } } : {}),
   };
@@ -66,13 +69,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     description: post.excerpt,
     datePublished: new Date(post.date).toISOString(),
     dateModified: new Date(post.updated ?? post.date).toISOString(),
-    author: {
-      "@type": "Person",
-      name: post.author.name,
-      worksFor: { "@type": "Organization", name: "AlgoCrew", url: baseURL },
-    },
+    // Posts are signed by the team, so the author is the organization, not a person.
+    author: { "@type": "Organization", "@id": `${baseURL}/#organization`, name: "AlgoCrew", url: baseURL },
     publisher: {
       "@type": "Organization",
+      "@id": `${baseURL}/#organization`,
       name: "AlgoCrew",
       url: baseURL,
       logo: { "@type": "ImageObject", url: `${baseURL}/images/LogoDark.png` },
@@ -89,10 +90,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <Page>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }}
-      />
+      <JsonLd data={blogPostingSchema} />
       <PageHero
         trail={[{ label: "Insights", href: "/blog" }, { label: post.title, href: `/blog/${slug}` }]}
         tag={post.category}
@@ -110,7 +108,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div className={styles.layout}>
           <article className={styles.article} dangerouslySetInnerHTML={{ __html: withHeadingIds(post.body) }} />
 
-          <aside className={styles.sidebar}>
+          <div className={styles.sidebar}>
             {headings.length > 0 && (
               <nav aria-labelledby="toc">
                 <p className={styles.sideTitle} id="toc">In this article</p>
@@ -133,7 +131,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 Discuss Your Cloud Strategy
               </Button>
             </div>
-          </aside>
+          </div>
         </div>
       </Section>
 

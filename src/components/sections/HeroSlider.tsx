@@ -4,7 +4,7 @@ import Image from "next/image";
 import { type CSSProperties, Fragment, useEffect, useRef, useState } from "react";
 import s from "./home.module.scss";
 
-export type HeroSlide = { src: string; alt: string; word: string; caption?: string };
+export type HeroSlide = { src: string; alt: string; word: string };
 
 /** Slide position for a scroll progress of 0–1: each slide rests a little, then eases to the next. */
 function slideAt(progress: number, last: number) {
@@ -93,12 +93,11 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
               src={slide.src}
               alt={slide.alt}
               fill
-              sizes="(max-width: 1023px) 840px, 100vw"
-              {...(i === 0 ? { priority: true } : { fetchPriority: "low" as const })}
+              sizes="(max-width: 639px) 640px, (max-width: 1023px) 840px, 100vw"
+              {...(i === 0 ? { priority: true, fetchPriority: "high" as const } : { fetchPriority: "low" as const })}
             />
           </div>
         ))}
-        {slides.map((slide, i) => slide.caption && <p key={slide.src} style={at(i)} aria-hidden={i !== active}>{slide.caption}</p>)}
       </div>
       {slides.map((slide, i) => (
         <span key={slide.word} className={s.heroWord} style={at(i)} aria-hidden="true">

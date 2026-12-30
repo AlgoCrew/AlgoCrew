@@ -82,9 +82,8 @@ export function ConsentBanner() {
         <div ref={banner} className={s.consent} role="region" aria-labelledby="consent-title" tabIndex={-1}>
           <h2 id="consent-title">Cookies</h2>
           <p>
-            We would like to use Google Analytics to understand how the site is used. It sets cookies and sends data to
-            Google. It does not load unless you accept. See our{" "}
-            <Link href="/privacy-policy">privacy policy</Link>.
+            Google Analytics sets cookies and sends usage data to Google. It loads only if you accept.{" "}
+            <Link href="/privacy-policy">Privacy policy</Link>
           </p>
           <div className={s.consentActions}>
             <button type="button" onClick={() => decide("denied")}>

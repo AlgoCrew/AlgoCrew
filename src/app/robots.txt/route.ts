@@ -1,4 +1,4 @@
-import { baseURL } from "@/resources";
+import { baseURL } from "@/resources/base";
 
 export const dynamic = "force-static";
 

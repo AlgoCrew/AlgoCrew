@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { baseURL } from "@/resources";
+import { baseURL } from "@/resources/base";
 import { listedPosts } from "@/resources/blog";
 import { liveFrameworks } from "@/resources/frameworks";
 import { liveServices, servicePath } from "@/resources/pillars";

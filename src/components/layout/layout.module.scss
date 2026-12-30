@@ -144,7 +144,7 @@ $header-height: 68px;
  * Without JavaScript it is white throughout. Menus stay light.
  */
 :global(body:has([data-hero])) .header {
-  --wrap: clamp(1200px, 84vw, 1600px); // same width as the hero (home.module.scss)
+  --wrap: clamp(1200px, 89vw, 1600px); // same width as the hero (home.module.scss)
   transition: background-color var(--dur-2), border-color var(--dur-2);
 }
 @media (scripting: enabled) {
@@ -556,10 +556,10 @@ $header-height: 68px;
   right: 16px;
   bottom: 16px;
   z-index: 70;
-  max-width: 560px;
+  max-width: 400px;
   display: grid;
-  gap: 16px;
-  padding: 20px 24px;
+  gap: 12px;
+  padding: 16px 18px;
   background: var(--bg);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);

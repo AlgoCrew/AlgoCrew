@@ -1,8 +1,6 @@
 import { home } from "./content";
 
-// IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema.
-// Canonical host is the bare apex; middleware 301s www and *.vercel.app -> apex.
-const baseURL = "https://algocrew.io";
+import { baseURL } from "./base";
 
 // Routes the site publishes (roadmap T10.10). Kept for Once UI; RouteGuard is no longer used.
 const routes = {
@@ -29,41 +27,6 @@ const display = {
 // Set password in the .env file, refer to .env.example
 // The only protected page was a /work case study, now retired (410).
 const protectedRoutes = {};
-
-// Import and set font for each variant
-import { Geist } from "next/font/google";
-import { Geist_Mono } from "next/font/google";
-
-const heading = Geist({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const body = Geist({
-  variable: "--font-body",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const label = Geist({
-  variable: "--font-label",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const code = Geist_Mono({
-  variable: "--font-code",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const fonts = {
-  heading: heading,
-  body: body,
-  label: label,
-  code: code,
-};
 
 // default customization applied to the HTML in the main layout.tsx
 const style = {
@@ -194,4 +157,4 @@ const sameAs = {
   discord: "https://discord.com/invite/5EyAQ4eNdS",
 };
 
-export { display, mailchimp, routes, protectedRoutes, baseURL, fonts, style, schema, sameAs, effects, dataStyle };
+export { display, mailchimp, routes, protectedRoutes, baseURL, style, schema, sameAs, effects, dataStyle };

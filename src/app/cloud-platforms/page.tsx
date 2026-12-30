@@ -14,14 +14,15 @@ import { openGraph } from "@/resources/share";
  */
 const PATH = "/cloud-platforms";
 const TITLE = "Cloud Platforms";
+const SEO_TITLE = "Cloud Platform Engineering & Operations";
 const DESCRIPTION =
   "One method across your clouds: strategy, landing zones, migration, DevSecOps, security, operations and governance, built on native services.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: SEO_TITLE,
   description: DESCRIPTION,
   alternates: { canonical: canonical(PATH) },
-  openGraph: openGraph(TITLE, DESCRIPTION, canonical(PATH), "cloud-consulting"),
+  openGraph: openGraph(SEO_TITLE, DESCRIPTION, canonical(PATH), "cloud-consulting"),
 };
 
 export default function CloudPlatformsPage() {

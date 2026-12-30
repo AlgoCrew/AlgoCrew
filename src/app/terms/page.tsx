@@ -1,22 +1,19 @@
-import { Meta } from "@once-ui-system/core";
-import { baseURL } from "@/resources";
+import type { Metadata } from "next";
+import { canonical } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections";
 import { Page, Section as PageSection } from "@/components/ui";
 import styles from "../privacy-policy/legal.module.scss";
-import { shareImage } from "@/resources/share";
+import { openGraph } from "@/resources/share";
 
-export async function generateMetadata() {
-  return {
-    ...Meta.generate({
-      image: shareImage(),
-      title: "Terms of Service",
-      description: "Terms governing use of AlgoCrew's website and services.",
-      baseURL,
-      path: "/terms",
-    }),
-    alternates: { canonical: "/terms" },
-  };
-}
+const TITLE = "Terms of Service";
+const DESCRIPTION = "Terms governing use of AlgoCrew's website and services.";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: canonical("/terms") },
+  openGraph: openGraph(TITLE, DESCRIPTION, canonical("/terms")),
+};
 
 export default function TermsPage() {
   return (

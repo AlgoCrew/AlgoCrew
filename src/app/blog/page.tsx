@@ -5,13 +5,13 @@ import { canonical } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections";
 import { InsightsList } from "@/components/sections/InsightsList";
 import { CtaBlock, Page, Section } from "@/components/ui";
-import { baseURL } from "@/resources";
+import { baseURL } from "@/resources/base";
 import { listedPosts } from "@/resources/blog";
 import { openGraph } from "@/resources/share";
 
 /** /blog (Insights). Design refresh, docs/website-transformation/17. */
 const PATH = "/blog";
-const TITLE = "Insights";
+const TITLE = "Cloud, DevSecOps & Security Insights";
 const DESCRIPTION =
   "Practical articles on cloud architecture, DevOps and DevSecOps, and cloud security, from the engineers who build and run these platforms.";
 

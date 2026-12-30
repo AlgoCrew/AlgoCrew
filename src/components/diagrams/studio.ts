@@ -6,6 +6,9 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 export const FOV = 24;
 
+/** Lets the browser draw a frame before the next piece of work. */
+export const breathe = () => new Promise<void>((done) => requestAnimationFrame(() => setTimeout(done)));
+
 export const token = (name: string) => new Color(getComputedStyle(document.documentElement).getPropertyValue(name).trim());
 
 /** Renderer, camera and the lit room a dark polished object reflects. */

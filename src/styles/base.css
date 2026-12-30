@@ -1,0 +1,49 @@
+/*
+ * Element defaults and the page shell. Replaces the Once UI stylesheets and its layout components, which cost
+ * every page about 260 KB of JavaScript. Imported before the tokens, so every later rule may override it.
+ */
+:root {
+  --page-background: #f8fafc;
+  --link: #0e4878;
+  --link-hover: #020810;
+  --marker: #1060a8;
+}
+html {
+  font-size: 100%; /* the reader's own browser size (WCAG 1.4.4) */
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: #0f172a;
+}
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+}
+body.body-overflow-overlay { background-color: var(--page-background); }
+#main-content {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+h1, h2, h3, h4, h5, h6, p, ul, ol { margin: 0; }
+ul, ol { width: 100%; }
+li { margin-bottom: 0.75rem; line-height: 175%; }
+ul li { padding-left: 0.5rem; }
+ol li { padding-left: 1rem; }
+li::marker { color: var(--marker); }
+/* `.button` never matches; it keeps the specificity the site's link styles were written against. */
+a:not(.button) {
+  color: var(--link);
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: #ccd2e8 !important;
+  transition: all 0.2s ease-in-out;
+}
+a:not(.button):hover { color: var(--link-hover); text-decoration: none; }

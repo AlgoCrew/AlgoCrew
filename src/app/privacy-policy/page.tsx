@@ -1,22 +1,19 @@
-import { Meta } from "@once-ui-system/core";
-import { baseURL } from "@/resources";
+import type { Metadata } from "next";
+import { canonical } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections";
 import { Page, Section as PageSection } from "@/components/ui";
 import styles from "./legal.module.scss";
-import { shareImage } from "@/resources/share";
+import { openGraph } from "@/resources/share";
 
-export async function generateMetadata() {
-  return {
-    ...Meta.generate({
-      image: shareImage(),
-      title: "Privacy Policy",
-      description: "How AlgoCrew collects, uses, and protects your personal data.",
-      baseURL,
-      path: "/privacy-policy",
-    }),
-    alternates: { canonical: "/privacy-policy" },
-  };
-}
+const TITLE = "Privacy Policy";
+const DESCRIPTION = "How AlgoCrew collects, uses, and protects your personal data.";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: canonical("/privacy-policy") },
+  openGraph: openGraph(TITLE, DESCRIPTION, canonical("/privacy-policy")),
+};
 
 export default function PrivacyPolicyPage() {
   return (

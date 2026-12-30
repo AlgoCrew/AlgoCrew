@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { baseURL } from "@/resources";
+import { baseURL } from "@/resources/base";
 
 /**
  * Images for link previews (og:image) and Google Images (sitemap.ts). Files: public/images/algocrew, 1200 × 630 for previews.

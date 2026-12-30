@@ -6,7 +6,7 @@
 import { ExtrudeGeometry, Group, Mesh, MeshPhysicalMaterial, Shape, Vector2 } from "three";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import type { SceneHandle } from "./layeredPlatformScene";
-import { FOV, readingAt, studio, token } from "./studio";
+import { breathe, FOV, readingAt, studio, token } from "./studio";
 
 const TAU = Math.PI * 2;
 /** Slim, with a small round edge: a machined ring, neither slices of a chart nor beads. */
@@ -56,13 +56,14 @@ function part(count: number) {
   return smooth;
 }
 
-export function mountCapabilityRing(canvas: HTMLCanvasElement, host: HTMLElement): SceneHandle {
+export async function mountCapabilityRing(canvas: HTMLCanvasElement, host: HTMLElement): Promise<SceneHandle> {
   const steps = [...(host.closest("[data-capabilities]")?.querySelectorAll("[data-step]") ?? [])];
   const count = Math.max(steps.length, 3);
   const { renderer, scene, camera, dispose } = studio(canvas);
 
   const dark = token("--dark-2").lerp(token("--brand"), 0.12);
   const lit = token("--brand").lerp(token("--sky-strong"), 0.22);
+  await breathe();
   const geometry = part(count);
   const ring = new Group();
   const parts = Array.from({ length: count }, (_, i) => {
@@ -96,6 +97,7 @@ export function mountCapabilityRing(canvas: HTMLCanvasElement, host: HTMLElement
   });
   io.observe(host);
 
+  await renderer.compileAsync(scene, camera); // the graphics chip prepares off the main thread
   let progress = readingAt(steps);
   let last = 0;
   renderer.setAnimationLoop((ms: number) => {

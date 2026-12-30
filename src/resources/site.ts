@@ -9,6 +9,9 @@
 export type ClientLogo = { name: string; src: string; width: number; height: number };
 
 export const site = {
+  /** One sentence that says what the company is: llms.txt and the Organization schema quote it. */
+  summary:
+    "AlgoCrew is a specialist cloud engineering partner: cloud consulting and migration, DevOps and DevSecOps, cloud security, compliance readiness and managed cloud services.",
   brand: "AlgoCrew",
   /** V-06: legal entity name ("Inc." vs "Ltd." is unresolved). */
   legalName: "AlgoCrew Inc." as string | undefined, // federal registry, registered 21 Jul 2025
@@ -25,12 +28,11 @@ export const site = {
   responseTime: "We reply within one business day." as string | undefined,
   /** V-11: only profiles the business confirms it owns. */
   social: { linkedin: "https://www.linkedin.com/company/algocrew" } as Partial<Record<"linkedin" | "github" | "x" | "facebook", string>>, // owner-confirmed company page, 2026-12-24
-  /** V-05: `name` is unset until the owner confirms how it should appear. `heroPhoto` is an AI-edited version of the same photo (Gemini, 2026-12-27): new light, background and smile; 2026-12-29: wider scene around the same face. */
+  /** V-05: `name` is unset until the owner confirms how it should appear. */
   founder: {
     name: undefined as string | undefined,
     title: "Founder",
     photo: { src: "/images/team/founder.webp", width: 800, height: 800 },
-    heroPhoto: "/images/team/founder-hero-v6.webp",
   },
   /**
    * V-02: logos with written permission. Shown on /about only (07 §7, amended),

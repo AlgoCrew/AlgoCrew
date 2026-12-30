@@ -37,4 +37,4 @@ export {
   offeringTechnologies,
 } from "./offeringTechnologies";
 
-export { display, mailchimp, routes, protectedRoutes, baseURL, fonts, style, schema, sameAs, effects, dataStyle } from "./once-ui.config";
+export { display, mailchimp, routes, protectedRoutes, baseURL, style, schema, sameAs, effects, dataStyle } from "./once-ui.config";

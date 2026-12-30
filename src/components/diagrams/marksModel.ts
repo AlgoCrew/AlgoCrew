@@ -7,7 +7,7 @@
 import { DirectionalLight, ExtrudeGeometry, Group, Mesh, MeshPhysicalMaterial, Shape } from "three";
 import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
 import type { SceneHandle } from "./layeredPlatformScene";
-import { FOV, studio, token } from "./studio";
+import { breathe, FOV, studio, token } from "./studio";
 
 /** The icons' drawing size, and how thick a mark is in the same units. */
 const BOX = 24;
@@ -18,7 +18,8 @@ const solid = (shapes: Shape[], depth: number) =>
     .translate(-BOX / 2, -BOX / 2, -depth / 2)
     .rotateX(Math.PI); // svg y points down
 
-export function mountMarks(canvas: HTMLCanvasElement, host: HTMLElement): SceneHandle {
+export async function mountMarks(canvas: HTMLCanvasElement, host: HTMLElement): Promise<SceneHandle> {
+  await breathe();
   const { renderer, scene, camera, dispose } = studio(canvas, 0.35);
   const key = new DirectionalLight(token("--on-brand"), 2.4);
   key.position.set(-3, 5, 6);
@@ -28,7 +29,7 @@ export function mountMarks(canvas: HTMLCanvasElement, host: HTMLElement): SceneH
 
   const loader = new SVGLoader();
   const isOn = (svg: Element) => !!svg.closest('[data-active], [data-reveal="in"], [data-reveal=""]');
-  const marks = [...(host.closest("[data-marks]")?.querySelectorAll<SVGElement>("svg[data-mark]") ?? [])].map((svg) => {
+  const build = (svg: SVGElement) => {
     const paths = [...svg.querySelectorAll("path")].map((p) => `<path d="${p.getAttribute("d")}"/>`).join("");
     const shapes = loader.parse(`<svg xmlns="http://www.w3.org/2000/svg">${paths}</svg>`).paths.flatMap((p) => SVGLoader.createShapes(p));
     const plate = svg.dataset.mark === "plate";
@@ -44,7 +45,12 @@ export function mountMarks(canvas: HTMLCanvasElement, host: HTMLElement): SceneH
     // Place in its own row of marks: they follow each other in, and leave together.
     const row = [...(svg.closest("ul")?.querySelectorAll("svg[data-mark]") ?? [])].indexOf(svg);
     return { svg, group, own, size: 0, row, wait: 0, k: isOn(svg) ? 1 : 0 };
-  });
+  };
+  const marks: ReturnType<typeof build>[] = [];
+  for (const svg of host.closest("[data-marks]")?.querySelectorAll<SVGElement>("svg[data-mark]") ?? []) {
+    await breathe(); // one mark at a time, so scrolling never waits for all of them
+    marks.push(build(svg));
+  }
 
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = host;
@@ -64,6 +70,7 @@ export function mountMarks(canvas: HTMLCanvasElement, host: HTMLElement): SceneH
   });
   io.observe(host);
 
+  await renderer.compileAsync(scene, camera); // the graphics chip prepares off the main thread
   let last = 0;
   renderer.setAnimationLoop((ms: number) => {
     const s = ms / 1000;

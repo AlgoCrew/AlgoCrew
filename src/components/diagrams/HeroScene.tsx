@@ -5,7 +5,7 @@ import type { SceneHandle } from "./layeredPlatformScene";
 import s from "./heroScene.module.scss";
 
 /** Loads a scene's mount function; the import inside keeps three.js in its own chunk. */
-export type SceneLoader = () => Promise<(canvas: HTMLCanvasElement, host: HTMLElement) => SceneHandle>;
+export type SceneLoader = () => Promise<(canvas: HTMLCanvasElement, host: HTMLElement) => SceneHandle | Promise<SceneHandle>>;
 const loadLayeredPlatform: SceneLoader = () => import("./layeredPlatformScene").then((m) => m.mountLayeredPlatform);
 
 /**
@@ -14,7 +14,7 @@ const loadLayeredPlatform: SceneLoader = () => import("./layeredPlatformScene").
  * - only at 860 px and wider (`minWidth`),
  * - never with reduced motion (the CSS stack is already static then),
  * - only when WebGL is available,
- * - the three.js code is a separate chunk, fetched after first paint.
+ * - the three.js code is a separate chunk, fetched when the scene is within a screen and a half of view.
  * Until the scene is ready, and whenever any check fails, the CSS stack stays.
  */
 const MIN_WIDTH = 860;
@@ -63,7 +63,10 @@ export function HeroScene({
       try {
         const mount = await load();
         if (cancelled || !canvas.current || !host.current || !wide.matches || reduced.matches) return;
-        handle = mount(canvas.current, host.current);
+        const scene = await mount(canvas.current, host.current);
+        // The page, the width or the motion setting may have changed while the scene was being built.
+        if (cancelled || !wide.matches || reduced.matches) return scene.dispose();
+        handle = scene;
         setReady(true);
       } finally {
         starting = false;
@@ -71,13 +74,19 @@ export function HeroScene({
     };
     const sync = () => (wide.matches && !reduced.matches ? start() : stop());
 
-    // Wait for the browser to be idle so the scene never competes with first paint.
+    // Starting a scene blocks the page for a moment: never at page load, only once the reader is on the way to it.
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
-    idle(() => void sync());
-    wide.addEventListener("change", sync);
-    reduced.addEventListener("change", sync);
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      idle(() => void sync());
+      wide.addEventListener("change", sync);
+      reduced.addEventListener("change", sync);
+    }, { rootMargin: "150% 0px" });
+    if (host.current) near.observe(host.current);
     return () => {
       cancelled = true;
+      near.disconnect();
       wide.removeEventListener("change", sync);
       reduced.removeEventListener("change", sync);
       stop();

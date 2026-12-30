@@ -64,7 +64,7 @@ export default function HomePage() {
     <Page>
       {/* 1. Hero */}
       <HomeHero
-        title="Engineering Secure, Scalable Cloud Infrastructure."
+        title="Secure, Scalable Cloud Infrastructure."
         lead={`We design, build and run cloud platforms${
           platforms.length ? ` on ${sentenceList(platforms.map((p) => p.name))}` : ""
         }, with security controls and compliance evidence built in from the first pipeline.`}
@@ -75,8 +75,6 @@ export default function HomePage() {
             <Button href="/contact" arrow>
               Discuss Your Cloud Strategy
             </Button>
-            {/* Secondary as a quiet link so the primary CTA is the only button competing for the click. */}
-            <TextLink href="#capabilities">See what we do</TextLink>
           </ButtonRow>
         }
       />
